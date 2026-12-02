@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 import { render } from 'vitest-browser-svelte'
 import Harness from './NavigationRailHarness.test.svelte'
 import { motionOf } from '#lib/animation.js'
@@ -10,6 +10,8 @@ const keyframes = (element: Element) =>
 	element.getAnimations()[0]?.effect instanceof KeyframeEffect
 		? (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes()
 		: []
+const animations = () => rail().getAnimations({ subtree: true })
+const cancelAll = () => animations().forEach((animation) => animation.cancel())
 
 describe('morph', async () => {
 	test('reads the motion token into Web Animations timing', async () => {
@@ -56,9 +58,36 @@ describe('morph', async () => {
 		const icon = items()[0].querySelector('.np-navigation-action-icon')!
 		expect(keyframes(icon)[0].transform).toBe('translate(0px, -6px)')
 
-		rail()
-			.getAnimations({ subtree: true })
-			.forEach((animation) => animation.cancel())
+		cancelAll()
+		await done
+	})
+
+	test('in a right to left page, the indicator starts where it was', async () => {
+		document.documentElement.dir = 'rtl'
+		onTestFinished(() => document.documentElement.removeAttribute('dir'))
+		await render(Harness)
+		const indicator = items()[0].querySelector('.np-navigation-action-indicator')!
+		const before = indicator.getBoundingClientRect()
+
+		const done = morph(
+			rail(),
+			() => {
+				rail().classList.add('np-navigation-rail-expanded')
+				items().forEach((item) => item.classList.add('np-navigation-action-expanded'))
+			},
+			{ duration: 100_000 },
+		)
+		await expect.poll(() => indicator.getAnimations().length).toBe(1)
+		animations().forEach((animation) => {
+			animation.pause()
+			animation.currentTime = 0
+		})
+
+		const start = indicator.getBoundingClientRect()
+		expect(start.left).toBeCloseTo(before.left, 0)
+		expect(start.width).toBeCloseTo(before.width, 0)
+
+		cancelAll()
 		await done
 	})
 
@@ -79,9 +108,7 @@ describe('morph', async () => {
 
 		expect(appearing.getAnimations()).toHaveLength(0)
 
-		rail()
-			.getAnimations({ subtree: true })
-			.forEach((animation) => animation.cancel())
+		cancelAll()
 		await done
 	})
 })

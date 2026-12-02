@@ -8,13 +8,18 @@
 		labelBehavior = 'always',
 		asLinks = false,
 		arrangement = 'equal-weight',
-		orientation = 'vertical',
+		orientation,
+		barOrientation,
+		dir,
 	}: {
 		selected?: string
 		labelBehavior?: 'always' | 'selected'
 		asLinks?: boolean
 		arrangement?: 'equal-weight' | 'centered'
+		/** Set on every item, the deprecated way. */
 		orientation?: 'vertical' | 'horizontal'
+		barOrientation?: 'vertical' | 'horizontal'
+		dir?: 'ltr' | 'rtl'
 	} = $props()
 
 	const items = [
@@ -24,7 +29,7 @@
 	]
 </script>
 
-<NavigationBar {arrangement} aria-label="Main">
+<NavigationBar {arrangement} orientation={barOrientation} {dir} aria-label="Main">
 	{#each items as item (item.value)}
 		<NavigationBarItem
 			{labelBehavior}

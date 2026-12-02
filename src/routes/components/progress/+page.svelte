@@ -188,9 +188,9 @@
 	variant.
 </p>
 <h3 id="circular-progress-example">
-	Circular progress example<a href="#circular-progress-example" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Circular progress example<a href="#circular-progress-example" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <DemoContainer>
 	<CircularProgressExample />
@@ -258,8 +258,10 @@
 	Circular progress attributes<a
 		href="#circular-progress-attributes"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <table>
 	<thead>
@@ -299,10 +301,10 @@
 			<td><code>track</code></td>
 			<td><code>boolean</code></td>
 			<td><code>true</code></td>
-			<td
-				>Whether to show the inactive track. Set to <code>false</code> for indicators on top of another
-				component, such as a button's loading state.</td
-			>
+			<td>
+				Whether to show the inactive track. Set to <code>false</code> for indicators on top of another
+				component, such as a button's loading state.
+			</td>
 		</tr>
 		<tr>
 			<td><code>wavy</code></td>
@@ -314,9 +316,9 @@
 </table>
 
 <h3 id="linear-progress-attributes">
-	Linear progress attributes<a href="#linear-progress-attributes" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Linear progress attributes<a href="#linear-progress-attributes" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <table>
 	<thead>
@@ -356,10 +358,10 @@
 			<td><code>track</code></td>
 			<td><code>boolean</code></td>
 			<td><code>true</code></td>
-			<td
-				>Whether to show the inactive track. Set to <code>false</code> for indicators on top of another
-				component, such as a button's loading state.</td
-			>
+			<td>
+				Whether to show the inactive track. Set to <code>false</code> for indicators on top of another
+				component, such as a button's loading state.
+			</td>
 		</tr>
 		<tr>
 			<td><code>wavy</code></td>
@@ -371,19 +373,19 @@
 			<td><code>buffer</code></td>
 			<td><code>number</code></td>
 			<td><code>0</code></td>
-			<td
-				>Buffer amount, a fraction between 0 and <code>max</code>. A value of 0 or less hides the
-				buffer.</td
-			>
+			<td>
+				Buffer amount, a fraction between 0 and <code>max</code>. A value of 0 or less hides the
+				buffer.
+			</td>
 		</tr>
 		<tr>
 			<td><code>stopIndicator</code></td>
 			<td><code>boolean</code></td>
 			<td><code>true</code></td>
-			<td
-				>Shows the 4dp dot at the end of a determinate track. Only turn it off where the indicator
-				has 3:1 contrast with its surroundings.</td
-			>
+			<td>
+				Shows the 4dp dot at the end of a determinate track. Only turn it off where the indicator
+				has 3:1 contrast with its surroundings.
+			</td>
 		</tr>
 	</tbody>
 </table>

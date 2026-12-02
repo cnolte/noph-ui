@@ -86,8 +86,8 @@
 					aria-label={iconAriaLabel}
 					onclick={oniconclick}
 				>
-					{@render icon()}</IconButton
-				>
+					{@render icon()}
+				</IconButton>
 			</div>
 		{/if}
 	</div>

@@ -79,11 +79,11 @@
 		<tr><td><code>--np-toolbar-color</code></td><td>Icon and text color.</td></tr>
 		<tr><td><code>--np-toolbar-shape</code></td><td>Corner radius when floating.</td></tr>
 		<tr><td><code>--np-toolbar-elevation</code></td><td>Shadow when floating.</td></tr>
-		<tr
-			><td><code>--np-toolbar-gap</code></td><td
-				>Space between actions, 32dp docked and 4dp floating.</td
-			></tr
-		>
+		<tr>
+			<td><code>--np-toolbar-gap</code></td><td>
+				Space between actions, 32dp docked and 4dp floating.
+			</td>
+		</tr>
 		<tr><td><code>--np-toolbar-inset</code></td><td>Distance from the edge when floating.</td></tr>
 	</tbody>
 </table>
@@ -128,9 +128,9 @@
 			<td><code>orientation</code></td>
 			<td><code>'horizontal' | 'vertical'</code></td>
 			<td><code>'horizontal'</code></td>
-			<td
-				>Direction of the actions and of the arrow keys. Only a floating toolbar can be vertical.</td
-			>
+			<td>
+				Direction of the actions and of the arrow keys. Only a floating toolbar can be vertical.
+			</td>
 		</tr>
 		<tr>
 			<td><code>color</code></td>

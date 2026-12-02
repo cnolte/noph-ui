@@ -107,7 +107,8 @@
 		start={option.start}
 		end={option.end}
 		supportingText={option.supportingText}
-		>{option.label}
+	>
+		{option.label}
 	</Item>
 {/snippet}
 

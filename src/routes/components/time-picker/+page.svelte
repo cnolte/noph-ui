@@ -226,9 +226,9 @@
 	Colours and shapes come from the theme. Each part also has a custom property for cases the theme
 	does not cover. Set them on the picker. They inherit into the dial, the fields and the period
 	selector. The docked variant's text field also takes every
-	<a class="link" href="{resolve('/components/text-field')}#theming"
-		><code>--np-text-field-*</code> token</a
-	>.
+	<a class="link" href="{resolve('/components/text-field')}#theming">
+		<code>--np-text-field-*</code> token
+	</a>.
 </p>
 <table>
 	<thead>
@@ -517,11 +517,11 @@
 			<td><code>issues</code></td>
 			<td><code>&#123; message: string &#125;[]</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Error messages shown instead of the supporting text. Pass a remote form field's <code
-					>issues()</code
-				>.</td
-			>
+			<td>
+				Error messages shown instead of the supporting text. Pass a remote form field's <code>
+					issues()
+				</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>name</code> / <code>form</code></td>
@@ -816,9 +816,9 @@
 <p>
 	The maths behind the picker is exported too, so an app can use the same handling. The
 	<code>Date</code> based versions are documented with the
-	<a class="link" href="{resolve('/components/date-time-picker')}#time-helpers"
-		>date and time picker</a
-	>.
+	<a class="link" href="{resolve('/components/date-time-picker')}#time-helpers">
+		date and time picker
+	</a>.
 </p>
 <table>
 	<thead>

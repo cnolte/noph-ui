@@ -126,18 +126,18 @@
 		</tr>
 		<tr>
 			<td><code>options</code></td>
-			<td
-				><code
-					>&#123; value?: string | number, label?: string, labelIcon?: Snippet, icon?: Snippet,
+			<td>
+				<code>
+					&#123; value?: string | number, label?: string, labelIcon?: Snippet, icon?: Snippet,
 					selected?: boolean, disabled?: boolean, onclick?: &#40;event: Event&#41; =&gt; void
-					&#125;&#91;&#93;</code
-				></td
-			>
+					&#125;&#91;&#93;
+				</code>
+			</td>
 			<td></td>
-			<td
-				>The options to display. <code>value</code> goes into <code>group</code> and the form data.
-				Without it, the option uses its <code>label</code>.</td
-			>
+			<td>
+				The options to display. <code>value</code> goes into <code>group</code> and the form data.
+				Without it, the option uses its <code>label</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>multiSelect</code></td>

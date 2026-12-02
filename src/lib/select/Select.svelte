@@ -226,9 +226,9 @@
 		onkeydown={handleKeydown}
 	>
 		{#snippet labelText()}
-			<span id={labelId} class={['np-field-label', !noAsterisk && required && 'np-field-required']}
-				>{label}</span
-			>
+			<span id={labelId} class={['np-field-label', !noAsterisk && required && 'np-field-required']}>
+				{label}
+			</span>
 		{/snippet}
 		<div class="np-field-box">
 			{#if variant === 'filled'}
@@ -326,7 +326,8 @@
 		start={multiple ? check : option.start}
 		end={option.end}
 		supportingText={option.supportingText}
-		>{option.label}
+	>
+		{option.label}
 	</Item>
 {/snippet}
 

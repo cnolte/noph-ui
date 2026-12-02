@@ -54,9 +54,9 @@
 	<IconButton aria-label="Icon button" selected toggle><Icon>bookmark</Icon></IconButton>
 	<IconButton aria-label="Filled icon button" variant="filled"><Icon>videocam</Icon></IconButton>
 	<IconButton aria-label="Tonal icon button" variant="tonal"><Icon>settings</Icon></IconButton>
-	<IconButton aria-label="Outlined icon button" variant="outlined"
-		><Icon>more_vert</Icon></IconButton
-	>
+	<IconButton aria-label="Outlined icon button" variant="outlined">
+		<Icon>more_vert</Icon>
+	</IconButton>
 </DemoContainer>
 <h2 id="icon-button">Icon button<a href="#icon-button" aria-hidden="true" tabindex="-1">#</a></h2>
 <DemoContainer>
@@ -163,9 +163,9 @@
 </DemoContainer>
 <Code value={IconButtonThemingExampleSource} />
 <h3 id="filled-icon-button-tokens">
-	Filled icon button tokens<a href="#filled-icon-button-tokens" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Filled icon button tokens<a href="#filled-icon-button-tokens" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <table>
 	<thead>
@@ -191,9 +191,9 @@
 </table>
 
 <h3 id="filled-icon-button-example">
-	Filled icon button example<a href="#filled-icon-button-example" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Filled icon button example<a href="#filled-icon-button-example" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <DemoContainer>
 	<FilledIconButtonThemingExample />
@@ -203,8 +203,10 @@
 	Filled toggle icon button tokens<a
 		href="#filled-toggle-icon-button-tokens"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <p>
 	A <code>toggle</code> filled icon button switches between an unselected and a selected container. Each
@@ -241,17 +243,19 @@
 	Filled toggle icon button example<a
 		href="#filled-toggle-icon-button-example"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <DemoContainer>
 	<FilledToggleIconButtonThemingExample />
 </DemoContainer>
 <Code value={FilledToggleIconButtonThemingExampleSource} />
 <h3 id="tonal-icon-buttons-tokens">
-	Tonal icon buttons tokens<a href="#tonal-icon-buttons-tokens" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Tonal icon buttons tokens<a href="#tonal-icon-buttons-tokens" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <table>
 	<thead>
@@ -285,18 +289,22 @@
 </table>
 
 <h3 id="tonal-icon-button-example">
-	Tonal icon button example<a href="#tonal-icon-button-example" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Tonal icon button example<a href="#tonal-icon-button-example" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <DemoContainer>
 	<TonalIconButtonThemingExample />
 </DemoContainer>
 <Code value={TonalIconButtonThemingExampleSource} />
 <h3 id="outlined-icon-button-tokens">
-	Outlined icon button tokens<a href="#outlined-icon-button-tokens" aria-hidden="true" tabindex="-1"
-		>#</a
+	Outlined icon button tokens<a
+		href="#outlined-icon-button-tokens"
+		aria-hidden="true"
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <table>
 	<thead>
@@ -321,8 +329,10 @@
 	Outlined icon button example<a
 		href="#outlined-icon-button-example"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <DemoContainer>
 	<OutlinedIconButtonThemingExample />
@@ -431,14 +441,14 @@
 			<td><code>...attributes</code></td>
 			<td><code>HTMLButtonAttributes &amp; HTMLAnchorAttributes</code></td>
 			<td></td>
-			<td
-				>One set of <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> attributes. Setting
+			<td>
+				One set of <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> attributes. Setting
 				<code>href</code>
 				renders an <code>&lt;a&gt;</code>, otherwise a
 				<code>&lt;button&gt;</code>. Event handlers such as <code>onclick</code> receive
 				<code>event.currentTarget</code> typed as
-				<code>HTMLButtonElement | HTMLAnchorElement</code>.</td
-			>
+				<code>HTMLButtonElement | HTMLAnchorElement</code>.
+			</td>
 		</tr>
 	</tbody>
 </table>

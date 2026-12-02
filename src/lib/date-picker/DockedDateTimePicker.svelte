@@ -274,15 +274,16 @@
 
 		<Divider --np-divider-color="var(--np-color-outline-variant)" />
 		<div class="np-docked-date-time-picker-actions">
-			<Button type="button" variant="text" onclick={() => field?.closePicker()}
-				>{cancelLabel}</Button
-			>
+			<Button type="button" variant="text" onclick={() => field?.closePicker()}>
+				{cancelLabel}
+			</Button>
 			<Button
 				type="button"
 				variant="text"
 				onclick={() => field?.confirm(pendingDate ? toISODateTime(pendingDate) : undefined)}
-				>{confirmLabel}</Button
 			>
+				{confirmLabel}
+			</Button>
 		</div>
 	</div>
 </DockedPickerField>

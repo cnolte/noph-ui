@@ -53,9 +53,9 @@
 			{/if}
 			{#if label}
 				<div class="np-field-label-wrapper">
-					<label for={selectId} class={['np-field-label', asterisk && 'np-field-required']}
-						>{label}</label
-					>
+					<label for={selectId} class={['np-field-label', asterisk && 'np-field-required']}>
+						{label}
+					</label>
 				</div>
 			{/if}
 			<select

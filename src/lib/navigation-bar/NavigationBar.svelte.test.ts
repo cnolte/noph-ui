@@ -196,4 +196,85 @@ describe('NavigationBarItem orientation', async () => {
 		expect(iconBox.top).toBeLessThan(labelBox.bottom)
 		expect(labelBox.top).toBeLessThan(iconBox.bottom)
 	})
+
+	const horizontal = () =>
+		items().map((item) => item.classList.contains('np-navigation-bar-item-horizontal'))
+
+	test('orientation on the bar lays out every item', async () => {
+		await render(Harness, { barOrientation: 'horizontal' })
+
+		expect(horizontal()).toEqual([true, true, true])
+	})
+
+	test("an item's own orientation wins over the bar's", async () => {
+		await render(Harness, { barOrientation: 'horizontal', orientation: 'vertical' })
+
+		expect(horizontal()).toEqual([false, false, false])
+	})
+
+	test("the items follow a change of the bar's orientation", async () => {
+		const { rerender } = await render(Harness)
+
+		await rerender({ barOrientation: 'horizontal' })
+		await expect.poll(horizontal).toEqual([true, true, true])
+		await rerender({ barOrientation: 'vertical' })
+		await expect.poll(horizontal).toEqual([false, false, false])
+	})
+
+	test('the items follow a change of their own orientation', async () => {
+		const { rerender } = await render(Harness, { orientation: 'vertical' })
+
+		await rerender({ orientation: 'horizontal' })
+		await expect.poll(horizontal).toEqual([true, true, true])
+	})
+
+	/** A part of the first item, by class: indicator, icon, label or the touch target. */
+	const part = (selector: string) => items()[0].querySelector(selector)!.getBoundingClientRect()
+	const middle = (box: DOMRect) => box.left + box.width / 2
+
+	test('vertical: a 56 by 32px indicator centred around the icon', async () => {
+		await render(Harness)
+
+		const item = items()[0].getBoundingClientRect()
+		const indicator = part('.np-navigation-bar-item-indicator')
+		const icon = part('.np-navigation-bar-item-icon')
+		expect([indicator.width, indicator.height]).toEqual([56, 32])
+		expect(indicator.top).toBe(item.top)
+		expect(middle(indicator)).toBeCloseTo(middle(item), 0)
+		expect(middle(icon)).toBeCloseTo(middle(item), 0)
+		expect(icon.top - indicator.top).toBe(4)
+	})
+
+	test('horizontal: the indicator spans the item, 16px around the icon and label', async () => {
+		await render(Harness, { barOrientation: 'horizontal' })
+
+		const item = items()[0].getBoundingClientRect()
+		const icon = part('.np-navigation-bar-item-icon')
+		const label = part('.np-navigation-bar-item-label')
+		expect(part('.np-navigation-bar-item-indicator').toJSON()).toEqual(item.toJSON())
+		expect(icon.left - item.left).toBe(16)
+		expect(label.left - icon.right).toBe(4)
+		expect(item.right - label.right).toBe(16)
+	})
+
+	test('an item narrower than its indicator keeps the indicator and touch target centred', async () => {
+		await render(Harness)
+		document.querySelector<HTMLElement>('nav')!.style.width = '180px'
+
+		const center = middle(items()[0].getBoundingClientRect())
+		expect(middle(part('.np-navigation-bar-item-indicator'))).toBeCloseTo(center, 0)
+		expect(middle(part('.np-touch'))).toBeCloseTo(center, 0)
+	})
+
+	test('in a box that fits its content, vertical items are wide enough for indicator and label', async () => {
+		const { container } = await render(Harness)
+		container.style.width = 'fit-content'
+
+		for (const item of items()) {
+			const content = item.clientWidth - 12
+			expect(content).toBeGreaterThanOrEqual(56)
+			const label = item.querySelector('.np-navigation-bar-item-label')!
+			expect(label.getBoundingClientRect().height).toBe(16)
+		}
+	})
 })

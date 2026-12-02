@@ -382,11 +382,11 @@
 			<td><code>trailingIcon</code></td>
 			<td><code>Snippet | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Trailing icon, such as an arrow for a chip that opens a menu. Not shown when <code
-					>removable</code
-				>.</td
-			>
+			<td>
+				Trailing icon, such as an arrow for a chip that opens a menu. Not shown when <code>
+					removable
+				</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>icon</code></td>

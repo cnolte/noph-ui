@@ -21,8 +21,10 @@
 		class="link"
 		href="https://svelte.dev/docs/kit/remote-functions"
 		target="_blank"
-		rel="noreferrer">Remote functions</a
+		rel="noreferrer"
 	>
+		Remote functions
+	</a>
 	are SvelteKit's way to call server code from a component without writing an API route. A
 	<code>form</code> remote function runs on the server, validates the submission and reports which
 	fields failed and why. The report for each field is a
@@ -33,8 +35,10 @@
 <p>
 	The form below connects five components to one remote function: two <a
 		class="link"
-		href={resolve('/components/text-field')}>TextFields</a
-	>, a <a class="link" href={resolve('/components/select')}>Select</a>, a
+		href={resolve('/components/text-field')}
+	>
+		TextFields
+	</a>, a <a class="link" href={resolve('/components/select')}>Select</a>, a
 	<a class="link" href={resolve('/components/date-picker')}>DockedDatePicker</a>
 	and a <a class="link" href={resolve('/components/checkbox')}>Checkbox</a>. It validates against a
 	<a class="link" href="https://valibot.dev/" target="_blank" rel="noreferrer">Valibot</a>

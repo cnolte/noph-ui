@@ -8,7 +8,6 @@
 
 	let {
 		kind,
-		// eslint-disable-next-line no-useless-assignment
 		value = $bindable(),
 		current,
 		resetValue,

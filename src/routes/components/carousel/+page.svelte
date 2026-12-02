@@ -151,9 +151,9 @@
 	Set carousel properties on <code>Carousel</code> and item properties on
 	<code>CarouselItem</code>. Item properties also inherit when you set them on the carousel. State
 	layer opacities come from the
-	<a class="link" href="{resolve('/components/ripple')}#theming"
-		><code>--np-ripple-*</code> tokens</a
-	>.
+	<a class="link" href="{resolve('/components/ripple')}#theming">
+		<code>--np-ripple-*</code> tokens
+	</a>.
 </p>
 <table>
 	<thead>
@@ -282,9 +282,9 @@
 		</tr>
 		<tr>
 			<td>Shape on press</td>
-			<td
-				><code>--np-motion-expressive-fast-effects</code>, held 100ms after the pointer is released</td
-			>
+			<td>
+				<code>--np-motion-expressive-fast-effects</code>, held 100ms after the pointer is released
+			</td>
 		</tr>
 		<tr>
 			<td>State layers</td>

@@ -251,10 +251,10 @@
 			<td><code>anchor</code></td>
 			<td><code>HTMLElement | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>The element the menu belongs to. The menu measures the room on screen against it to set its
-				height and where it moves when a side is too small.</td
-			>
+			<td>
+				The element the menu belongs to. The menu measures the room on screen against it to set its
+				height and where it moves when a side is too small.
+			</td>
 		</tr>
 		<tr>
 			<td><code>open</code></td>
@@ -266,19 +266,19 @@
 			<td><code>coverAnchor</code></td>
 			<td><code>boolean</code></td>
 			<td><code>true</code></td>
-			<td
-				>Whether the menu may sit over its anchor when neither side of it is tall enough. With
-				<code>false</code> the menu stays on the side with more room and scrolls there.</td
-			>
+			<td>
+				Whether the menu may sit over its anchor when neither side of it is tall enough. With
+				<code>false</code> the menu stays on the side with more room and scrolls there.
+			</td>
 		</tr>
 		<tr>
 			<td><code>popover</code></td>
 			<td><code>'auto' | 'manual' | null</code></td>
 			<td><code>'auto'</code></td>
-			<td
-				>Popover behaviour. <code>auto</code> closes on an outside click and on
-				<kbd>Escape</kbd>. Use <code>manual</code> to control closing yourself.</td
-			>
+			<td>
+				Popover behaviour. <code>auto</code> closes on an outside click and on
+				<kbd>Escape</kbd>. Use <code>manual</code> to control closing yourself.
+			</td>
 		</tr>
 		<tr>
 			<td><code>element</code></td>

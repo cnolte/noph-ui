@@ -285,11 +285,11 @@
 			<td><code>issues</code></td>
 			<td><code>&#123; message: string &#125;[]</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Error messages shown instead of the supporting text. Pass a remote form field's <code
-					>issues()</code
-				>.</td
-			>
+			<td>
+				Error messages shown instead of the supporting text. Pass a remote form field's <code>
+					issues()
+				</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>required</code></td>
@@ -376,10 +376,10 @@
 		<tr>
 			<td><code>start</code> / <code>end</code></td>
 			<td><code>Snippet | undefined</code>, <code>end</code> also <code>string</code></td>
-			<td
-				>Leading and trailing content of the option. With <code>multiple</code> the check box takes
-				the place of <code>start</code>.</td
-			>
+			<td>
+				Leading and trailing content of the option. With <code>multiple</code> the check box takes
+				the place of <code>start</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>class</code> / <code>style</code></td>
@@ -449,11 +449,11 @@
 			<td><code>issues</code></td>
 			<td><code>&#123; message: string &#125;[] | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Error messages shown instead of the supporting text. Pass a remote form field's <code
-					>issues()</code
-				>.</td
-			>
+			<td>
+				Error messages shown instead of the supporting text. Pass a remote form field's <code>
+					issues()
+				</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>required</code></td>
@@ -483,18 +483,18 @@
 			<td><code>children</code></td>
 			<td><code>Snippet | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>The <code>&lt;option&gt;</code> / <code>Option</code> elements to render inside the select.</td
-			>
+			<td>
+				The <code>&lt;option&gt;</code> / <code>Option</code> elements to render inside the select.
+			</td>
 		</tr>
 		<tr>
 			<td><code>...attributes</code></td>
 			<td><code>HTMLSelectAttributes</code></td>
 			<td></td>
-			<td
-				>The rest, such as <code>name</code>, <code>form</code>, and <code>autofocus</code>, are
-				forwarded to the underlying <code>&lt;select&gt;</code>.</td
-			>
+			<td>
+				The rest, such as <code>name</code>, <code>form</code>, and <code>autofocus</code>, are
+				forwarded to the underlying <code>&lt;select&gt;</code>.
+			</td>
 		</tr>
 	</tbody>
 </table>

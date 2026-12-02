@@ -63,9 +63,9 @@
 	<tbody>
 		<tr>
 			<td><code>--np-loading-indicator-color</code></td>
-			<td
-				><code>--np-color-primary</code>, <code>--np-color-on-primary-container</code> when contained</td
-			>
+			<td>
+				<code>--np-color-primary</code>, <code>--np-color-on-primary-container</code> when contained
+			</td>
 		</tr>
 		<tr>
 			<td><code>--np-loading-indicator-container-color</code></td>

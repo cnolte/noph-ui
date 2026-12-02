@@ -4,6 +4,6 @@
 </script>
 
 <IconButton aria-label="Outlined icon button" variant="outlined"><Icon>check</Icon></IconButton>
-<IconButton aria-label="Disabled outlined icon button" variant="outlined" disabled
-	><Icon>check</Icon></IconButton
->
+<IconButton aria-label="Disabled outlined icon button" variant="outlined" disabled>
+	<Icon>check</Icon>
+</IconButton>

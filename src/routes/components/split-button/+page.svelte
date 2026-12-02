@@ -37,9 +37,12 @@
 
 <h2 id="variants">Variants<a href="#variants" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
-	Both halves use the same variant. Four of the <a class="link" href={resolve('/components/button')}
-		>Button</a
-	> variants are available.
+	Both halves use the same variant. Four of the <a
+		class="link"
+		href={resolve('/components/button')}
+	>
+		Button
+	</a> variants are available.
 </p>
 <DemoContainer>
 	<Variants />
@@ -98,10 +101,10 @@
 			<td><code>iconOnly</code></td>
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>
-			<td
-				>Shows only <code>icon</code> on the leading button. <code>label</code> then names it and becomes
-				its tooltip.</td
-			>
+			<td>
+				Shows only <code>icon</code> on the leading button. <code>label</code> then names it and becomes
+				its tooltip.
+			</td>
 		</tr>
 		<tr>
 			<td><code>icon</code></td>
@@ -113,10 +116,9 @@
 			<td><code>menu</code></td>
 			<td><code>Snippet | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Menu items, rendered inside a <a class="link" href={resolve('/components/menu')}>Menu</a
-				>.</td
-			>
+			<td>
+				Menu items, rendered inside a <a class="link" href={resolve('/components/menu')}>Menu</a>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>onclick</code></td>

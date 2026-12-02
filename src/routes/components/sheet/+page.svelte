@@ -153,9 +153,9 @@
 			<td><code>modal</code></td>
 			<td><code>boolean</code></td>
 			<td><code>true</code></td>
-			<td
-				>When true, blocks the page behind it and adds a scrim. When false, sits beside the page.</td
-			>
+			<td>
+				When true, blocks the page behind it and adds a scrim. When false, sits beside the page.
+			</td>
 		</tr>
 		<tr>
 			<td><code>placement</code></td>

@@ -90,9 +90,14 @@
 	Horizontal items<a href="#horizontal-items" aria-hidden="true" tabindex="-1">#</a>
 </h2>
 <p>
-	<code>orientation="horizontal"</code> puts the icon beside the label, inside the active indicator.
-	M3 uses it on medium windows. Horizontal items always keep their own width and sit centred with
-	32dp between them, whatever the <code>arrangement</code>.
+	<code>orientation="horizontal"</code> on the bar puts each icon beside its label, inside the
+	active indicator. M3 uses it on medium windows. Horizontal items always keep their own width and
+	sit centred with 32dp between them, whatever the <code>arrangement</code>.
+</p>
+<p>
+	When <code>orientation</code> changes, the items morph to their new places. To switch at the
+	medium window size, use a <code>MediaQuery</code> from <code>svelte/reactivity</code>:
+	<code>orientation=&lbrace;medium.current ? 'horizontal' : 'vertical'&rbrace;</code>.
 </p>
 <DemoContainer>
 	<HorizontalItems />
@@ -162,10 +167,18 @@
 			<td><code>arrangement</code></td>
 			<td><code>'equal-weight' | 'centered'</code></td>
 			<td><code>'equal-weight'</code></td>
-			<td
-				>Whether vertical items stretch to share the bar equally, or keep their own width and group
-				in the middle. Horizontal items are always centred.</td
-			>
+			<td>
+				Whether vertical items stretch to share the bar equally, or keep their own width and group
+				in the middle. Horizontal items are always centred.
+			</td>
+		</tr>
+		<tr>
+			<td><code>orientation</code></td>
+			<td><code>'vertical' | 'horizontal'</code></td>
+			<td><code>'vertical'</code></td>
+			<td>
+				Whether each icon sits above its label, or beside it. The items morph when it changes.
+			</td>
 		</tr>
 	</tbody>
 </table>
@@ -174,8 +187,10 @@
 	NavigationBarItem attributes<a
 		href="#navigationbaritem-attributes"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <p>
 	Renders a <code>&lt;button&gt;</code>, or an <code>&lt;a&gt;</code> with an <code>href</code>, and
@@ -220,9 +235,12 @@
 		</tr>
 		<tr>
 			<td><code>orientation</code></td>
-			<td><code>'vertical' | 'horizontal'</code></td>
-			<td><code>'vertical'</code></td>
-			<td>Whether the icon sits above the label, or beside it.</td>
+			<td><code>'vertical' | 'horizontal' | undefined</code></td>
+			<td><code>undefined</code></td>
+			<td>
+				Deprecated, set <code>orientation</code> on <code>NavigationBar</code> instead. Set here, it wins
+				over the bar's.
+			</td>
 		</tr>
 		<tr>
 			<td><code>badge</code></td>

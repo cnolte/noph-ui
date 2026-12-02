@@ -90,17 +90,17 @@
 		</tr>
 		<tr>
 			<td><code>--np-switch-unselected-hover-handle-color</code></td>
-			<td
-				><code>--np-switch-unselected-handle-color</code>, then
-				<code>--np-color-on-surface-variant</code></td
-			>
+			<td>
+				<code>--np-switch-unselected-handle-color</code>, then
+				<code>--np-color-on-surface-variant</code>
+			</td>
 		</tr>
 		<tr>
 			<td><code>--np-switch-unselected-pressed-handle-color</code></td>
-			<td
-				><code>--np-switch-unselected-handle-color</code>, then
-				<code>--np-color-on-surface-variant</code></td
-			>
+			<td>
+				<code>--np-switch-unselected-handle-color</code>, then
+				<code>--np-color-on-surface-variant</code>
+			</td>
 		</tr>
 		<tr>
 			<td><code>--np-switch-handle-shape</code></td>
@@ -201,8 +201,8 @@
 			<td>
 				Which icons show. <code>'selected'</code> shows an icon only when selected.
 				<code>'both'</code> shows icons in both states and makes the unselected handle larger. Leave it
-				out for no icons.</td
-			>
+				out for no icons.
+			</td>
 		</tr>
 	</tbody>
 </table>
@@ -225,10 +225,9 @@
 		<tr>
 			<td><code>element</code></td>
 			<td><code>HTMLDivElement</code></td>
-			<td
-				>A reference to the root DOM element of the component, bound with <code>bind:this</code
-				>.</td
-			>
+			<td>
+				A reference to the root DOM element of the component, bound with <code>bind:this</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>inputElement</code></td>

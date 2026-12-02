@@ -88,8 +88,10 @@
 			<span
 				id={labelId}
 				class={['np-field-label', !noAsterisk && attributes.required && 'np-field-required']}
-				aria-disabled={attributes.disabled}>{label}</span
+				aria-disabled={attributes.disabled}
 			>
+				{label}
+			</span>
 		{/snippet}
 		<div class="np-field-box">
 			{#if variant === 'filled'}

@@ -29,8 +29,10 @@
 			commandfor="mobile-drawer"
 			variant="text"
 			title="Open"
-			class="menu-btn"><Icon>menu</Icon></IconButton
+			class="menu-btn"
 		>
+			<Icon>menu</Icon>
+		</IconButton>
 		<a href={resolve('/')} class="logo">
 			<Logo />
 			<div class="logo-label">Noph UI</div>

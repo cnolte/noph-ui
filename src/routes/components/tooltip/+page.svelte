@@ -241,10 +241,10 @@
 			<td><code>id</code></td>
 			<td><code>string | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Connects the tooltip to its anchor, the element with a matching
-				<code>aria-describedby</code>.</td
-			>
+			<td>
+				Connects the tooltip to its anchor, the element with a matching
+				<code>aria-describedby</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>open</code></td>
@@ -281,10 +281,10 @@
 			<td><code>id</code></td>
 			<td><code>string | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Connects the tooltip to its control, the element with a matching
-				<code>commandfor</code>.</td
-			>
+			<td>
+				Connects the tooltip to its control, the element with a matching
+				<code>commandfor</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>subhead</code></td>

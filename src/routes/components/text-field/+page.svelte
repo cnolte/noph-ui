@@ -199,9 +199,9 @@
 	</tbody>
 </table>
 <h3 id="filled-text-field-example">
-	Filled text field example<a href="#filled-text-field-example" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Filled text field example<a href="#filled-text-field-example" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <DemoContainer>
 	<FilledTextFieldExample />
@@ -209,9 +209,9 @@
 <Code value={FilledTextFieldExampleSource} />
 
 <h3 id="outlined-text-field-tokens">
-	Outlined text field tokens<a href="#outlined-text-field-tokens" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Outlined text field tokens<a href="#outlined-text-field-tokens" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <table>
 	<thead>
@@ -257,9 +257,13 @@
 	picker button. Set <code>--np-picker-indicator-display</code> to <code>block</code> to show it.
 </p>
 <h3 id="outlined-text-field-example">
-	Outlined text field example<a href="#outlined-text-field-example" aria-hidden="true" tabindex="-1"
-		>#</a
+	Outlined text field example<a
+		href="#outlined-text-field-example"
+		aria-hidden="true"
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <DemoContainer>
 	<OutlinedTextFieldExample />
@@ -303,12 +307,12 @@
 	<tbody>
 		<tr>
 			<td><code>type</code></td>
-			<td
-				><code
-					>'text' | 'password' | 'email' | 'number' | 'search' | 'tel' | 'url' | 'date' | 'time' |
-					'datetime-local' | 'datetime' | 'textarea'</code
-				></td
-			>
+			<td>
+				<code>
+					'text' | 'password' | 'email' | 'number' | 'search' | 'tel' | 'url' | 'date' | 'time' |
+					'datetime-local' | 'datetime' | 'textarea'
+				</code>
+			</td>
 			<td><code>'text'</code></td>
 			<td>Specifies the type of the field.</td>
 		</tr>
@@ -373,11 +377,11 @@
 			<td><code>issues</code></td>
 			<td><code>&#123; message: string &#125;[]</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Error messages shown instead of the supporting text. Pass a remote form field's <code
-					>issues()</code
-				>.</td
-			>
+			<td>
+				Error messages shown instead of the supporting text. Pass a remote form field's <code>
+					issues()
+				</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>prefixText</code></td>
@@ -413,19 +417,19 @@
 			<td><code>defaultValue</code></td>
 			<td><code>string | number | null | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Value the field starts with and that a form reset returns it to, without taking control of
-				<code>value</code>.</td
-			>
+			<td>
+				Value the field starts with and that a form reset returns it to, without taking control of
+				<code>value</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>populated</code></td>
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>
-			<td
-				>Keeps the label in its floating position even while the input is empty. Set it when
-				something other than the value fills the field, such as chips.</td
-			>
+			<td>
+				Keeps the label in its floating position even while the input is empty. Set it when
+				something other than the value fills the field, such as chips.
+			</td>
 		</tr>
 	</tbody>
 </table>

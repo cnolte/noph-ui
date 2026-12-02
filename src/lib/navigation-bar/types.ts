@@ -3,6 +3,8 @@ import type { HTMLAnchorAttributes, HTMLAttributes, HTMLButtonAttributes } from 
 
 export interface NavigationBarProps extends HTMLAttributes<HTMLElement> {
 	arrangement?: 'equal-weight' | 'centered'
+	/** Whether each item's icon sits above its label, or beside it. The items morph when it changes. */
+	orientation?: 'vertical' | 'horizontal'
 	element?: HTMLElement
 }
 
@@ -20,6 +22,7 @@ export interface NavigationBarItemProps
 	badgeLabel?: string | number
 	badgeAriaLabel?: string
 	labelBehavior?: 'always' | 'selected'
+	/** @deprecated Set `orientation` on `NavigationBar`. Set here, it wins over the bar's. */
 	orientation?: 'vertical' | 'horizontal'
 	type?: 'submit' | 'reset' | 'button' | (string & {}) | null
 	element?: NavigationBarItemElement

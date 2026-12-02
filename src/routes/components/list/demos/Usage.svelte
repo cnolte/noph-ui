@@ -8,15 +8,15 @@
 	<Divider />
 	<ListItem>Chrome</ListItem>
 	<ListItem>Safari</ListItem>
-	<ListItem supportingText="Firefox is the spiritual successor of Netscape Navigator."
-		>Firefox</ListItem
-	>
-	<ListItem href="https://browserbench.org" target="_blank"
-		>{#snippet end()}
+	<ListItem supportingText="Firefox is the spiritual successor of Netscape Navigator.">
+		Firefox
+	</ListItem>
+	<ListItem href="https://browserbench.org" target="_blank">
+		{#snippet end()}
 			<Icon>open_in_new</Icon>
 		{/snippet}
 		{#snippet supportingText()}
 			This will open a new tab
-		{/snippet}Compare benchmarks</ListItem
-	>
+		{/snippet}Compare benchmarks
+	</ListItem>
 </List>

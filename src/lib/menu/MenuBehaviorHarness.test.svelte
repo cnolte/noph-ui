@@ -19,9 +19,9 @@
 	<MenuItem disabled onclick={() => onpick('Blueberry')}>Blueberry</MenuItem>
 	<MenuItem href="#cherry" onclick={() => onpick('Cherry')}>Cherry</MenuItem>
 	{#each ['Small', 'Large'] as option (option)}
-		<MenuItem role="menuitemradio" selected={size === option} onclick={() => (size = option)}
-			>{option}</MenuItem
-		>
+		<MenuItem role="menuitemradio" selected={size === option} onclick={() => (size = option)}>
+			{option}
+		</MenuItem>
 	{/each}
 	<MenuItem role="menuitemcheckbox" selected={bold} onclick={() => (bold = !bold)}>Bold</MenuItem>
 </Menu>

@@ -94,19 +94,19 @@
 			<td><code>forceHover</code></td>
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>
-			<td
-				>When <code>true</code>, shows the hover effect even if the pointer is not over the element.
-				When <code>false</code>, the hover effect shows only on real user hover.</td
-			>
+			<td>
+				When <code>true</code>, shows the hover effect even if the pointer is not over the element.
+				When <code>false</code>, the hover effect shows only on real user hover.
+			</td>
 		</tr>
 		<tr>
 			<td><code>forElement</code></td>
 			<td><code>HTMLElement | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Element the ripple listens on, instead of its own parent. Use it when the touch target is
-				larger than the surface the ripple is drawn on.</td
-			>
+			<td>
+				Element the ripple listens on, instead of its own parent. Use it when the touch target is
+				larger than the surface the ripple is drawn on.
+			</td>
 		</tr>
 	</tbody>
 </table>

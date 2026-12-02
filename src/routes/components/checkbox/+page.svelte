@@ -25,8 +25,9 @@
 <h1>Checkbox</h1>
 <p>
 	A checkbox turns one option on or off. A group of them lets people pick any number of options. For
-	a single choice out of several, use a <a class="link" href={resolve('/components/radio')}>radio</a
-	>. For a setting that applies at once, use a
+	a single choice out of several, use a <a class="link" href={resolve('/components/radio')}>
+		radio
+	</a>. For a setting that applies at once, use a
 	<a class="link" href={resolve('/components/switch')}>switch</a>.
 </p>
 <h2 id="usage">Usage<a href="#usage" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -130,11 +131,11 @@
 			<td><code>issues</code></td>
 			<td><code>&#123; message: string &#125;[]</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>When non-empty, draws the checkbox in the error color and sets <code>aria-invalid</code> on
+			<td>
+				When non-empty, draws the checkbox in the error color and sets <code>aria-invalid</code> on
 				the input. Pass a remote form field's <code>issues()</code>. A disabled checkbox keeps its
-				disabled styling instead.</td
-			>
+				disabled styling instead.
+			</td>
 		</tr>
 		<tr>
 			<td><code>...attributes</code></td>

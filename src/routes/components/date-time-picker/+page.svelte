@@ -118,46 +118,51 @@
 <Code value={FormsAndValidationSource} />
 
 <h2 id="shared-with-the-date-picker">
-	Shared with the date picker<a href="#shared-with-the-date-picker" aria-hidden="true" tabindex="-1"
-		>#</a
+	Shared with the date picker<a
+		href="#shared-with-the-date-picker"
+		aria-hidden="true"
+		tabindex="-1"
 	>
+		#
+	</a>
 </h2>
 <p>
 	The calendar half is the docked date picker, so its documentation applies here. See
-	<a class="link" href="{resolve('/components/date-picker')}#reacting-to-a-change"
-		>reacting to a change</a
-	>,
-	<a class="link" href="{resolve('/components/date-picker')}#text-field-variants"
-		>text field variants</a
-	>,
-	<a class="link" href="{resolve('/components/date-picker')}#disabling-individual-days"
-		>disabling individual days</a
-	>,
-	<a class="link" href="{resolve('/components/date-picker')}#restricting-the-year-menu"
-		>restricting the year menu</a
-	>,
-	<a class="link" href="{resolve('/components/date-picker')}#days-of-neighbouring-months"
-		>days of neighbouring months</a
-	>
+	<a class="link" href="{resolve('/components/date-picker')}#reacting-to-a-change">
+		reacting to a change
+	</a>,
+	<a class="link" href="{resolve('/components/date-picker')}#text-field-variants">
+		text field variants
+	</a>,
+	<a class="link" href="{resolve('/components/date-picker')}#disabling-individual-days">
+		disabling individual days
+	</a>,
+	<a class="link" href="{resolve('/components/date-picker')}#restricting-the-year-menu">
+		restricting the year menu
+	</a>,
+	<a class="link" href="{resolve('/components/date-picker')}#days-of-neighbouring-months">
+		days of neighbouring months
+	</a>
 	,
-	<a class="link" href="{resolve('/components/date-picker')}#controlling-the-calendar"
-		>controlling the calendar</a
-	>
+	<a class="link" href="{resolve('/components/date-picker')}#controlling-the-calendar">
+		controlling the calendar
+	</a>
 	and the
-	<a class="link" href="{resolve('/components/date-picker')}#methods">show() and close() methods</a
-	>. For a day on its own, a modal, or a start and an end day, use
-	<a class="link" href={resolve('/components/date-picker')}
-		>DockedDatePicker, DatePickerDialog or DateRangePicker</a
-	>.
+	<a class="link" href="{resolve('/components/date-picker')}#methods">
+		show() and close() methods
+	</a>. For a day on its own, a modal, or a start and an end day, use
+	<a class="link" href={resolve('/components/date-picker')}>
+		DockedDatePicker, DatePickerDialog or DateRangePicker
+	</a>.
 </p>
 
 <h2 id="theming">Theming<a href="#theming" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
 	Colours and shapes come from the theme. Each part also has its own custom property. Set them on
 	the picker. They inherit into the calendar and the columns. The calendar half also takes every
-	<a class="link" href="{resolve('/components/date-picker')}#theming"
-		><code>--np-date-picker-*</code> token</a
-	>.
+	<a class="link" href="{resolve('/components/date-picker')}#theming">
+		<code>--np-date-picker-*</code> token
+	</a>.
 </p>
 <table>
 	<thead>
@@ -241,8 +246,10 @@
 <p>
 	The calendar keeps its own <a
 		class="link"
-		href="{resolve('/components/date-picker')}#accessibility">grid keyboard model</a
-	>, and every label string is a prop, so a localised app can translate the whole control.
+		href="{resolve('/components/date-picker')}#accessibility"
+	>
+		grid keyboard model
+	</a>, and every label string is a prop, so a localised app can translate the whole control.
 </p>
 
 <h2 id="api">API<a href="#api" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -256,9 +263,9 @@
 	DockedDateTimePicker<a href="#dockeddatetimepicker" aria-hidden="true" tabindex="-1">#</a>
 </h3>
 <p>
-	Takes every <a class="link" href="{resolve('/components/date-picker')}#dockeddatepicker"
-		><code>DockedDatePicker</code></a
-	>
+	Takes every <a class="link" href="{resolve('/components/date-picker')}#dockeddatepicker">
+		<code>DockedDatePicker</code>
+	</a>
 	prop, including the <code>start</code> snippet for a leading icon in the field. The differences:
 	<code>value</code> is a <code>YYYY-MM-DDTHH:mm</code> string, <code>min</code> and
 	<code>max</code> take a date and time or a plain day, and <code>isDateEnabled</code> gets the full
@@ -356,10 +363,10 @@
 	</thead>
 	<tbody>
 		<tr>
-			<td
-				><code>toISODateTime(date)</code> /
-				<code>parseISODateTime(value, dateOnlyMinutes)</code></td
-			>
+			<td>
+				<code>toISODateTime(date)</code> /
+				<code>parseISODateTime(value, dateOnlyMinutes)</code>
+			</td>
 			<td>
 				Serialises and parses <code>YYYY-MM-DDTHH:mm</code> from local fields. Parsing also takes a plain
 				day and sets it to the given minute.
@@ -370,9 +377,9 @@
 			<td>Parse typed text and format output for a date and time.</td>
 		</tr>
 		<tr>
-			<td
-				><code>formatTime(date, locale, hour12)</code> / <code>getDateTimePattern(locale)</code></td
-			>
+			<td>
+				<code>formatTime(date, locale, hour12)</code> / <code>getDateTimePattern(locale)</code>
+			</td>
 			<td>
 				The time on its own, and the <code>MM/DD/YYYY, hh:mm AM</code> style hint of a locale.
 			</td>

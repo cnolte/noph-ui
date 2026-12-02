@@ -195,9 +195,9 @@
 				<span></span>
 			{/if}
 			<div class="np-docked-time-picker-confirm">
-				<Button type="button" variant="text" onclick={() => field?.closePicker()}
-					>{cancelLabel}</Button
-				>
+				<Button type="button" variant="text" onclick={() => field?.closePicker()}>
+					{cancelLabel}
+				</Button>
 				<Button
 					type="button"
 					variant="text"

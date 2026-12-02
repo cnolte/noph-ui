@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.54.0]
+
+### Added
+
+- **NavigationBar**: an `orientation` prop for all items at once. When it
+  changes, the items morph to their new places: the indicator grows from
+  around the icon to around the icon and label, and the label moves beside the
+  icon. Changing `orientation` on the items morphs them the same way.
+
+### Deprecated
+
+- **NavigationBarItem**: `orientation`, set it on `NavigationBar`. It keeps
+  working, and set on an item it still wins over the bar's.
+
+### Fixed
+
+- **NavigationRail**: in a right to left layout, the icons and indicators
+  start the expand and collapse morph from where they were, instead of from
+  a wrong spot.
+
 ## [0.53.2]
 
 ### Fixed

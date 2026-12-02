@@ -40,8 +40,10 @@
 </script>
 
 {#snippet content()}
-	<span class="np-navigation-action-indicator"><Ripple forElement={element} /></span>
-	<span class="np-navigation-action-icon">
+	<span class="np-navigation-action-indicator" data-np-morph="box">
+		<Ripple forElement={element} />
+	</span>
+	<span class="np-navigation-action-icon" data-np-morph="move">
 		{@render icon()}
 		{#if badge}
 			<span class="np-navigation-action-badge"><Badge label={badgeLabel} /></span>
@@ -51,12 +53,16 @@
 	     and out of the flow. -->
 	<span
 		class={['np-navigation-action-label', 'np-label-below', expanded && 'np-away']}
-		aria-hidden={expanded ? 'true' : undefined}>{label}</span
+		aria-hidden={expanded ? 'true' : undefined}
 	>
+		{label}
+	</span>
 	<span
 		class={['np-navigation-action-label', 'np-label-beside', !expanded && 'np-away']}
-		aria-hidden={expanded ? undefined : 'true'}>{label}</span
+		aria-hidden={expanded ? undefined : 'true'}
 	>
+		{label}
+	</span>
 	{#if badgeId}
 		<span id={badgeId} hidden>{badgeDescription(badgeLabel, badgeAriaLabel)}</span>
 	{/if}
@@ -69,6 +75,7 @@
 		href={attributes.href}
 		aria-describedby={describedBy}
 		class={classes}
+		data-np-morph="move"
 		aria-current={selected ? 'page' : undefined}
 		tabindex={selected ? 0 : -1}
 	>
@@ -80,6 +87,7 @@
 		bind:this={element}
 		aria-describedby={describedBy}
 		class={classes}
+		data-np-morph="move"
 		aria-current={selected ? 'page' : undefined}
 		tabindex={selected ? 0 : -1}
 	>

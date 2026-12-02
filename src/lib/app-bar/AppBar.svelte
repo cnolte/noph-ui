@@ -32,8 +32,10 @@
 		     is the heading. -->
 		<svelte:element
 			this={headlineLevel && !inline ? `h${headlineLevel}` : 'div'}
-			class="np-app-bar-headline">{headline}</svelte:element
+			class="np-app-bar-headline"
 		>
+			{headline}
+		</svelte:element>
 		{#if subtitle}
 			<div class="np-app-bar-subtitle">{subtitle}</div>
 		{/if}

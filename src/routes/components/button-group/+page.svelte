@@ -201,11 +201,11 @@
 			<td><code>arrowKeys</code></td>
 			<td><code>boolean</code></td>
 			<td><code>true</code></td>
-			<td
-				>The buttons share one tab stop and follow the arrow keys. When <code>false</code>,
+			<td>
+				The buttons share one tab stop and follow the arrow keys. When <code>false</code>,
 				<kbd>Tab</kbd>
-				visits each button.</td
-			>
+				visits each button.
+			</td>
 		</tr>
 		<tr>
 			<td><code>expandedRatio</code></td>

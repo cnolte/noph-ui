@@ -33,8 +33,10 @@
 		onclick={() => {
 			lateControl = true
 			lateOpen = true
-		}}>open the late one</button
+		}}
 	>
+		open the late one
+	</button>
 	<RichTooltip id="late-tip" subhead="Late rich tooltip" bind:open={lateOpen}>
 		Its control shows up later.
 	</RichTooltip>

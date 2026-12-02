@@ -141,9 +141,9 @@
 <Code value={BoundingSelectionSource} />
 
 <h3 id="disabling-individual-days">
-	Disabling individual days<a href="#disabling-individual-days" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Disabling individual days<a href="#disabling-individual-days" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <p>
 	<code>isDateEnabled</code> runs for every rendered day. Return <code>false</code> to disable it. Use
@@ -155,9 +155,9 @@
 <Code value={DisablingIndividualDaysSource} />
 
 <h3 id="restricting-the-year-menu">
-	Restricting the year menu<a href="#restricting-the-year-menu" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Restricting the year menu<a href="#restricting-the-year-menu" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <p>
 	<code>yearRange</code> sets the years in the year menu. The default is <code>[1900, 2100]</code>.
@@ -169,9 +169,13 @@
 <Code value={RestrictingYearMenuSource} />
 
 <h2 id="days-of-neighbouring-months">
-	Days of neighbouring months<a href="#days-of-neighbouring-months" aria-hidden="true" tabindex="-1"
-		>#</a
+	Days of neighbouring months<a
+		href="#days-of-neighbouring-months"
+		aria-hidden="true"
+		tabindex="-1"
 	>
+		#
+	</a>
 </h2>
 <p>
 	By default the calendar shows only the days of the displayed month and leaves the other cells
@@ -258,8 +262,10 @@
 	Keyboard entry and custom wording<a
 		href="#keyboard-entry-and-custom-wording"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <p>
 	A button in the header swaps the calendar for a text field, for people who prefer to type, as M3
@@ -653,21 +659,21 @@
 			<td><code>issues</code></td>
 			<td><code>&#123; message: string &#125;[]</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Error messages shown instead of the supporting text. Pass a remote form field's <code
-					>issues()</code
-				>.</td
-			>
+			<td>
+				Error messages shown instead of the supporting text. Pass a remote form field's <code>
+					issues()
+				</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>defaultValue</code></td>
 			<td><code>string | number | null</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Used in place of <code>value</code> while <code>value</code> is unset. The picker also
+			<td>
+				Used in place of <code>value</code> while <code>value</code> is unset. The picker also
 				accepts and ignores <code>type</code>, so <code>&#123;...field.as('date')&#125;</code> can be
-				spread onto it.</td
-			>
+				spread onto it.
+			</td>
 		</tr>
 		<tr>
 			<td><code>locale</code></td>
@@ -896,9 +902,9 @@
 			<td><code>oncancel</code></td>
 			<td><code>() =&gt; void</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Fires on any dismissal that is not a confirm, including <kbd>Escape</kbd> and the scrim.</td
-			>
+			<td>
+				Fires on any dismissal that is not a confirm, including <kbd>Escape</kbd> and the scrim.
+			</td>
 		</tr>
 	</tbody>
 </table>
@@ -1073,10 +1079,10 @@
 			<td>Date maths; <code>addMonths</code> clamps short months.</td>
 		</tr>
 		<tr>
-			<td
-				><code>isSameDay</code> / <code>isSameMonth</code> / <code>isWithin</code> /
-				<code>compareDays</code></td
-			>
+			<td>
+				<code>isSameDay</code> / <code>isSameMonth</code> / <code>isWithin</code> /
+				<code>compareDays</code>
+			</td>
 			<td>Day-precision comparisons.</td>
 		</tr>
 	</tbody>

@@ -157,12 +157,12 @@
 		/>
 
 		<div class="np-docked-date-picker-actions">
-			<Button type="button" variant="text" onclick={() => field?.closePicker()}
-				>{cancelLabel}</Button
-			>
-			<Button type="button" variant="text" onclick={() => field?.confirm(pending)}
-				>{confirmLabel}</Button
-			>
+			<Button type="button" variant="text" onclick={() => field?.closePicker()}>
+				{cancelLabel}
+			</Button>
+			<Button type="button" variant="text" onclick={() => field?.confirm(pending)}>
+				{confirmLabel}
+			</Button>
 		</div>
 	</div>
 </DockedPickerField>

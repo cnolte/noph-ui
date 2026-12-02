@@ -112,9 +112,9 @@
 <Code value={OrientationSource} />
 
 <h2 id="steps-and-stop-indicators">
-	Steps and stop indicators<a href="#steps-and-stop-indicators" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	Steps and stop indicators<a href="#steps-and-stop-indicators" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h2>
 <p>
 	Set <code>step</code> to make the slider discrete. Add <code>ticks</code> to draw a stop indicator on

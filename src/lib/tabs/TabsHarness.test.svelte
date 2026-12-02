@@ -26,8 +26,10 @@
 				value={tab}
 				href={links ? `#${tab}` : undefined}
 				badge={badgeLabel !== undefined && tab === 'two'}
-				{badgeLabel}>{tab}</Tab
+				{badgeLabel}
 			>
+				{tab}
+			</Tab>
 		{/each}
 	</Tabs>
 </div>

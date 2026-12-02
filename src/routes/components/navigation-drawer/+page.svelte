@@ -75,9 +75,13 @@
 </p>
 
 <h2 id="dismissible-standard-drawer">
-	Dismissible standard drawer<a href="#dismissible-standard-drawer" aria-hidden="true" tabindex="-1"
-		>#</a
+	Dismissible standard drawer<a
+		href="#dismissible-standard-drawer"
+		aria-hidden="true"
+		tabindex="-1"
 	>
+		#
+	</a>
 </h2>
 <p>
 	A standard drawer is always visible until you set <code>open</code>. Then it can be dismissed:
@@ -178,9 +182,13 @@
 
 <h2 id="api">API<a href="#api" aria-hidden="true" tabindex="-1">#</a></h2>
 <h3 id="navigationdrawer-attributes">
-	NavigationDrawer attributes<a href="#navigationdrawer-attributes" aria-hidden="true" tabindex="-1"
-		>#</a
+	NavigationDrawer attributes<a
+		href="#navigationdrawer-attributes"
+		aria-hidden="true"
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <p>
 	All other attributes go to the root element, including <code>id</code>, <code>class</code>,
@@ -215,10 +223,10 @@
 			<td><code>open</code></td>
 			<td><code>boolean | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Bindable. Whether a modal drawer is open. On a standard drawer, left out means always
-				visible, and a value makes it dismissible.</td
-			>
+			<td>
+				Bindable. Whether a modal drawer is open. On a standard drawer, left out means always
+				visible, and a value makes it dismissible.
+			</td>
 		</tr>
 		<tr>
 			<td><code>headline</code></td>
@@ -230,10 +238,10 @@
 			<td><code>direction</code></td>
 			<td><code>'ltr' | 'rtl' | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Edge the drawer slides in from: <code>ltr</code> from the left, <code>rtl</code> from the right.
-				Left out, it follows the writing direction.</td
-			>
+			<td>
+				Edge the drawer slides in from: <code>ltr</code> from the left, <code>rtl</code> from the right.
+				Left out, it follows the writing direction.
+			</td>
 		</tr>
 		<tr>
 			<td><code>element</code></td>
@@ -250,8 +258,10 @@
 	NavigationDrawerItem attributes<a
 		href="#navigationdraweritem-attributes"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <p>
 	All other attributes go to the underlying <code>&lt;button&gt;</code> or
@@ -310,8 +320,10 @@
 	NavigationDrawerSection attributes<a
 		href="#navigationdrawersection-attributes"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <table>
 	<thead>

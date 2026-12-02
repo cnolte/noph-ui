@@ -9,6 +9,7 @@
 
 <DateRangePicker bind:value bind:open {...rest} />
 
-<output data-testid="bound-value">{value.start ?? 'undefined'} to {value.end ?? 'undefined'}</output
->
+<output data-testid="bound-value">
+	{value.start ?? 'undefined'} to {value.end ?? 'undefined'}
+</output>
 <output data-testid="bound-open">{open}</output>

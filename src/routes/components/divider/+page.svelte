@@ -89,11 +89,11 @@
 			<td><code>orientation</code></td>
 			<td><code>'horizontal' | 'vertical'</code></td>
 			<td><code>'horizontal'</code></td>
-			<td
-				>A vertical divider takes the height of its flex or grid row and sets <code
-					>aria-orientation</code
-				>.</td
-			>
+			<td>
+				A vertical divider takes the height of its flex or grid row and sets <code>
+					aria-orientation
+				</code>.
+			</td>
 		</tr>
 	</tbody>
 </table>

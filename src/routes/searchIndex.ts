@@ -848,7 +848,7 @@ export const searchIndex: SearchPage[] = [
 	{
 		route: '/components/checkbox',
 		title: 'Checkbox',
-		body: 'A checkbox turns one option on or off. A group of them lets people pick any number of options. For a single choice out of several, use a radio. For a setting that applies at once,…',
+		body: 'A checkbox turns one option on or off. A group of them lets people pick any number of options. For a single choice out of several, use a radio . For a setting that applies at…',
 		terms: [],
 		sections: [
 			{
@@ -1355,7 +1355,7 @@ export const searchIndex: SearchPage[] = [
 				id: 'shared-with-the-date-picker',
 				text: 'Shared with the date picker',
 				level: 2,
-				body: 'The calendar half is the docked date picker, so its documentation applies here. See reacting to a change, text field variants, disabling individual days, restricting the year…',
+				body: 'The calendar half is the docked date picker, so its documentation applies here. See reacting to a change , text field variants , disabling individual days , restricting the year…',
 				terms: [],
 			},
 			{
@@ -2119,8 +2119,8 @@ export const searchIndex: SearchPage[] = [
 				id: 'horizontal-items',
 				text: 'Horizontal items',
 				level: 2,
-				body: 'orientation="horizontal" puts the icon beside the label, inside the active indicator. M3 uses it on medium windows. Horizontal items always keep their own width and sit centred…',
-				terms: ['orientation="horizontal"', 'arrangement'],
+				body: 'orientation="horizontal" on the bar puts each icon beside its label, inside the active indicator. M3 uses it on medium windows. Horizontal items always keep their own width and…',
+				terms: ['orientation="horizontal"', 'arrangement', 'orientation', 'MediaQuery', 'svelte/reactivity'],
 			},
 			{
 				id: 'theming',
@@ -2148,14 +2148,14 @@ export const searchIndex: SearchPage[] = [
 				text: 'NavigationBar attributes',
 				level: 3,
 				body: 'Renders a <nav> and takes its attributes, such as aria-label. bind:element gives you the <nav>.',
-				terms: ['<nav>', 'aria-label', 'bind:element', 'arrangement', "'equal-weight' | 'centered'", "'equal-weight'"],
+				terms: ['<nav>', 'aria-label', 'bind:element', 'arrangement', "'equal-weight' | 'centered'", "'equal-weight'", 'orientation', "'vertical' | 'horizontal'", "'vertical'"],
 			},
 			{
 				id: 'navigationbaritem-attributes',
 				text: 'NavigationBarItem attributes',
 				level: 3,
 				body: "Renders a <button>, or an <a> with an href, and takes that element's attributes.",
-				terms: ['<button>', '<a>', 'href', 'label', 'string', 'icon', 'Snippet', 'selected', 'boolean', 'false', 'aria-current="page"', 'labelBehavior', "'always' | 'selected'", "'always'", 'orientation', "'vertical' | 'horizontal'", "'vertical'", 'badge', 'badgeLabel', 'string | number | undefined', 'undefined', 'badgeAriaLabel', 'string | undefined', 'New notification'],
+				terms: ['<button>', '<a>', 'href', 'label', 'string', 'icon', 'Snippet', 'selected', 'boolean', 'false', 'aria-current="page"', 'labelBehavior', "'always' | 'selected'", "'always'", 'orientation', "'vertical' | 'horizontal' | undefined", 'undefined', 'NavigationBar', 'badge', 'badgeLabel', 'string | number | undefined', 'badgeAriaLabel', 'string | undefined', 'New notification'],
 			},
 		],
 	},
@@ -3710,7 +3710,7 @@ export const searchIndex: SearchPage[] = [
 				id: 'time-helpers',
 				text: 'Time helpers',
 				level: 3,
-				body: 'The maths behind the picker is exported too, so an app can use the same handling. The Date based versions are documented with the date and time picker.',
+				body: 'The maths behind the picker is exported too, so an app can use the same handling. The Date based versions are documented with the date and time picker .',
 				terms: ['Date', 'parseISOTime(value)', 'HH:mm', 'undefined', 'toISOTime(minutes)', 'formatMinutes(minutes, locale, hour12)', 'parseTimeInput(text, locale, hour12)', 'getTimePattern(locale, hour12)', 'clampMinutes(minutes, min, max)', 'isMinuteWithin', 'snapToStep(minutes, step)'],
 			},
 		],

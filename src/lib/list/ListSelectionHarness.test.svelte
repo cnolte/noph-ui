@@ -16,7 +16,9 @@
 						? [place]
 						: chosen.includes(place)
 							? chosen.filter((p) => p !== place)
-							: [...chosen, place])}>{place}</ListItem
+							: [...chosen, place])}
 		>
+			{place}
+		</ListItem>
 	{/each}
 </List>

@@ -150,11 +150,11 @@
 			<td><code>type</code></td>
 			<td><code>'text' | 'link' | 'button' | 'submit' | 'reset' | null</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Pins the element. <code>text</code> renders a <code>&lt;div&gt;</code>, <code>link</code>
+			<td>
+				Pins the element. <code>text</code> renders a <code>&lt;div&gt;</code>, <code>link</code>
 				an <code>&lt;a&gt;</code>, and the native button types a <code>&lt;button&gt;</code> of that
-				type. Left out, the card follows <code>href</code> and <code>onclick</code>.</td
-			>
+				type. Left out, the card follows <code>href</code> and <code>onclick</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>variant</code></td>
@@ -206,19 +206,18 @@
 		</tr>
 		<tr>
 			<td><code>...attributes</code></td>
-			<td
-				><code
-					>HTMLButtonAttributes &amp; HTMLAnchorAttributes &amp;
-					HTMLAttributes&lt;HTMLDivElement&gt;</code
-				></td
-			>
+			<td>
+				<code>
+					HTMLButtonAttributes &amp; HTMLAnchorAttributes &amp; HTMLAttributes&lt;HTMLDivElement&gt;
+				</code>
+			</td>
 			<td></td>
-			<td
-				>A single, unified set of attributes for the rendered element (<code>div</code>,
+			<td>
+				A single, unified set of attributes for the rendered element (<code>div</code>,
 				<code>button</code> or <code>a</code>). Event handlers such as <code>onclick</code> receive
 				<code>event.currentTarget</code> typed as
-				<code>HTMLDivElement | HTMLButtonElement | HTMLAnchorElement</code>.</td
-			>
+				<code>HTMLDivElement | HTMLButtonElement | HTMLAnchorElement</code>.
+			</td>
 		</tr>
 	</tbody>
 </table>
@@ -235,10 +234,9 @@
 		<tr>
 			<td><code>element</code></td>
 			<td><code>HTMLElement</code></td>
-			<td
-				>A reference to the root DOM element of the component, bound with <code>bind:this</code
-				>.</td
-			>
+			<td>
+				A reference to the root DOM element of the component, bound with <code>bind:this</code>.
+			</td>
 		</tr>
 	</tbody>
 </table>

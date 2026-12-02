@@ -184,9 +184,9 @@
 			<td><code>headlineLevel</code></td>
 			<td><code>1 | 2 | 3 | 4 | 5 | 6 | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Renders the headline as a heading of this level. Without it the headline is plain text.</td
-			>
+			<td>
+				Renders the headline as a heading of this level. Without it the headline is plain text.
+			</td>
 		</tr>
 		<tr>
 			<td><code>alignment</code></td>
@@ -198,9 +198,9 @@
 			<td><code>image</code></td>
 			<td><code>Snippet | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>An image or logo. It replaces the headline of a small app bar and sits above it otherwise.</td
-			>
+			<td>
+				An image or logo. It replaces the headline of a small app bar and sits above it otherwise.
+			</td>
 		</tr>
 		<tr>
 			<td><code>variant</code></td>

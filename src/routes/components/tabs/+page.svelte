@@ -164,10 +164,10 @@
 			<td><code>scrollable</code></td>
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>
-			<td
-				>Tabs as wide as their labels that scroll sideways, the first one 52dp from the leading
-				edge. Without it the tabs share the width equally.</td
-			>
+			<td>
+				Tabs as wide as their labels that scroll sideways, the first one 52dp from the leading edge.
+				Without it the tabs share the width equally.
+			</td>
 		</tr>
 		<tr>
 			<td><code>element</code></td>
@@ -212,28 +212,28 @@
 			<td><code>badgeAriaLabel</code></td>
 			<td><code>string | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Read after the label, for example <code>"2 new videos"</code>. Without it the count is
-				read, or <code>New notification</code> for a dot.</td
-			>
+			<td>
+				Read after the label, for example <code>"2 new videos"</code>. Without it the count is read,
+				or <code>New notification</code> for a dot.
+			</td>
 		</tr>
 		<tr>
 			<td><code>controls</code></td>
 			<td><code>string | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>The <code>id</code> of the panel this tab controls, rendered as
-				<code>aria-controls</code>.</td
-			>
+			<td>
+				The <code>id</code> of the panel this tab controls, rendered as
+				<code>aria-controls</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>value</code></td>
 			<td><code>number | string</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Identifies the tab. The tab is selected when it matches the <code>value</code> of
-				<code>&lt;Tabs&gt;</code>.</td
-			>
+			<td>
+				Identifies the tab. The tab is selected when it matches the <code>value</code> of
+				<code>&lt;Tabs&gt;</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>icon</code></td>

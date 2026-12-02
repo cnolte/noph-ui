@@ -8,8 +8,10 @@
 	aria-hidden="true"
 	{...attributes}
 	class={['np-icon', 'notranslate', attributes.class]}
-	bind:this={element}>{@render children()}</span
+	bind:this={element}
 >
+	{@render children()}
+</span>
 
 <style>
 	:global(.np-icon) {

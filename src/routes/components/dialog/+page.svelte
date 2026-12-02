@@ -307,10 +307,9 @@
 			<td><code>closedby</code></td>
 			<td><code>'any' | 'closerequest' | 'none'</code></td>
 			<td><code>'any'</code></td>
-			<td
-				>What closes the dialog: the scrim and <kbd>Escape</kbd>, only <kbd>Escape</kbd>, or
-				neither.</td
-			>
+			<td>
+				What closes the dialog: the scrim and <kbd>Escape</kbd>, only <kbd>Escape</kbd>, or neither.
+			</td>
 		</tr>
 		<tr>
 			<td><code>role</code></td>

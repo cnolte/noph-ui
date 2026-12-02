@@ -12,8 +12,9 @@
 	<IconButton id="icon-button-anchor" title="Add to favorites" {disabled}>
 		<svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z" /></svg>
 	</IconButton>
-	<span id="plain-anchor" role="button" tabindex="0" aria-describedby="plain-tip">Plain anchor</span
-	>
+	<span id="plain-anchor" role="button" tabindex="0" aria-describedby="plain-tip">
+		Plain anchor
+	</span>
 	<Tooltip id="plain-tip">Fallback tooltip</Tooltip>
 	<a id="linkless-anchor" aria-describedby="linkless-tip">A link without an href</a>
 	<Tooltip id="linkless-tip">Fallback tooltip</Tooltip>

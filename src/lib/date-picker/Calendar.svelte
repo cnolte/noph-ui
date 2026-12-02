@@ -213,9 +213,9 @@
 				<tr>
 					{#each weekdayLabels as weekday (weekday.long)}
 						<th scope="col" abbr={weekday.long} class="np-calendar-weekday">
-							<span class="np-calendar-weekday-short" aria-hidden="true" title={weekday.long}
-								>{weekday.narrow}</span
-							>
+							<span class="np-calendar-weekday-short" aria-hidden="true" title={weekday.long}>
+								{weekday.narrow}
+							</span>
 							<span class="np-visually-hidden">{weekday.long}</span>
 						</th>
 					{/each}

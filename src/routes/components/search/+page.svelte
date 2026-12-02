@@ -138,48 +138,45 @@
 		<tr><th>Custom property</th><th>Description</th></tr>
 	</thead>
 	<tbody>
-		<tr
-			><td><code>--np-search-container-color</code></td><td>Background of the field and results.</td
-			></tr
-		>
-		<tr
-			><td><code>--np-search-view-background-color</code></td><td
-				>Background behind a full screen contained view.</td
-			></tr
-		>
+		<tr>
+			<td><code>--np-search-container-color</code></td><td>Background of the field and results.</td>
+		</tr>
+		<tr>
+			<td><code>--np-search-view-background-color</code></td><td>
+				Background behind a full screen contained view.
+			</td>
+		</tr>
 		<tr><td><code>--np-search-shape</code></td><td>Corner radius of the field.</td></tr>
 		<tr><td><code>--np-search-width</code></td><td>Maximum width of the field. 720dp.</td></tr>
-		<tr
-			><td><code>--np-search-pane-margin</code></td><td
-				>Space the field keeps to its pane at rest. 24dp.</td
-			></tr
-		>
-		<tr
-			><td><code>--np-search-view-margin</code></td><td
-				>The same space once the view is open. 12dp.</td
-			></tr
-		>
-		<tr
-			><td><code>--np-search-results-shape</code></td><td>Corner radius of the docked results.</td
-			></tr
-		>
-		<tr
-			><td><code>--np-search-docked-min-height</code></td><td
-				>Minimum height of the open docked view with results, field included. 240dp.</td
-			></tr
-		>
-		<tr
-			><td><code>--np-search-docked-max-height</code></td><td
-				>Maximum height of the open docked view. Two thirds of the screen.</td
-			></tr
-		>
-		<tr
-			><td><code>--np-search-results-max-height</code></td><td>How tall the docked results grow.</td
-			></tr
-		>
-		<tr
-			><td><code>--np-search-z-index</code></td><td>How the open view stacks over the page.</td></tr
-		>
+		<tr>
+			<td><code>--np-search-pane-margin</code></td><td>
+				Space the field keeps to its pane at rest. 24dp.
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-search-view-margin</code></td><td>
+				The same space once the view is open. 12dp.
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-search-results-shape</code></td><td>Corner radius of the docked results.</td>
+		</tr>
+		<tr>
+			<td><code>--np-search-docked-min-height</code></td><td>
+				Minimum height of the open docked view with results, field included. 240dp.
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-search-docked-max-height</code></td><td>
+				Maximum height of the open docked view. Two thirds of the screen.
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-search-results-max-height</code></td><td>How tall the docked results grow.</td>
+		</tr>
+		<tr>
+			<td><code>--np-search-z-index</code></td><td>How the open view stacks over the page.</td>
+		</tr>
 		<tr><td><code>--np-search-divider-color</code></td><td>The line under a divided field.</td></tr>
 		<tr><td><code>--np-search-focus-indicator-color</code></td><td>The focus ring.</td></tr>
 	</tbody>

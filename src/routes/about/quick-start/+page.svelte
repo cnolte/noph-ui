@@ -43,8 +43,10 @@
 	Dark and light color schemes<a
 		href="#dark-and-light-color-schemes"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <p>
 	The theme has a dark and a light color scheme. By default it follows the user's system setting. To

@@ -25,8 +25,10 @@
 	The snackbar uses the <a
 		class="link"
 		href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API"
-		target="_blank">Popover API</a
-	> internally.
+		target="_blank"
+	>
+		Popover API
+	</a> internally.
 </p>
 <h2 id="usage">Usage<a href="#usage" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
@@ -98,8 +100,8 @@
 			<th>Default value</th>
 		</tr>
 	</thead>
-	<tbody
-		><tr>
+	<tbody>
+		<tr>
 			<td><code>--np-snackbar-container-color</code></td>
 			<td><code>--np-color-inverse-surface</code></td>
 		</tr>
@@ -168,8 +170,8 @@
 			<td><code>timeout</code></td>
 			<td><code>number</code></td>
 			<td><code>4000</code></td>
-			<td
-				>Time in milliseconds before the snackbar closes. With <code>&lt;= 0</code>, the snackbar
+			<td>
+				Time in milliseconds before the snackbar closes. With <code>&lt;= 0</code>, the snackbar
 				stays open until something closes it.
 			</td>
 		</tr>
@@ -216,11 +218,11 @@
 		<tr>
 			<td><code>open</code></td>
 			<td><code>boolean</code></td>
-			<td
-				>Whether the snackbar is shown. Defaults to <code>false</code>. Set it to
+			<td>
+				Whether the snackbar is shown. Defaults to <code>false</code>. Set it to
 				<code>true</code> to show the snackbar and <code>false</code> to hide it. It updates when the
-				snackbar opens or closes on its own.</td
-			>
+				snackbar opens or closes on its own.
+			</td>
 		</tr>
 		<tr>
 			<td><code>element</code></td>

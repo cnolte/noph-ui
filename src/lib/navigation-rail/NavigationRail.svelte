@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { motionOf } from '#lib/animation.js'
+	import { cancel } from '#lib/internal/morph.js'
 	import IconButton from '#lib/button/IconButton.svelte'
 	import MenuIcon from '#lib/icons/MenuIcon.svelte'
 	import MenuOpenIcon from '#lib/icons/MenuOpenIcon.svelte'
@@ -7,7 +8,7 @@
 	import { reducedMotion } from '#lib/media.js'
 	import { flushSync, tick, untrack } from 'svelte'
 	import { setNavigationRailContext } from './context.js'
-	import { cancel, morph, resize } from './morph.js'
+	import { morph, resize } from './morph.js'
 	import type { NavigationRailProps } from './types.js'
 
 	let {
@@ -143,7 +144,7 @@
 		if (!dialogOpen) return
 		if (modalRail && !reducedMotion.current) await animateModal(modalRail, false)
 		if (expanded) {
-			cancel([modalRail ?? null])
+			cancel([modalRail])
 			return
 		}
 		const hadFocus = dialog?.contains(document.activeElement) ?? false

@@ -194,9 +194,9 @@
 
 <h2 id="api">API<a href="#api" aria-hidden="true" tabindex="-1">#</a></h2>
 <h3 id="navigationrail-attributes">
-	NavigationRail attributes<a href="#navigationrail-attributes" aria-hidden="true" tabindex="-1"
-		>#</a
-	>
+	NavigationRail attributes<a href="#navigationrail-attributes" aria-hidden="true" tabindex="-1">
+		#
+	</a>
 </h3>
 <table>
 	<thead>
@@ -260,8 +260,10 @@
 	NavigationRailItem attributes<a
 		href="#navigationrailitem-attributes"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <p>
 	Other attributes, including <code>onclick</code> and <code>href</code>, go to the
@@ -314,8 +316,10 @@
 	NavigationRailSection attributes<a
 		href="#navigationrailsection-attributes"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h3>
 <table>
 	<thead>

@@ -139,8 +139,10 @@
 <p>
 	On larger windows and desktop web, M3 opens a regular <a
 		class="link"
-		href={resolve('/components/menu')}>menu</a
+		href={resolve('/components/menu')}
 	>
+		menu
+	</a>
 	from the FAB instead, 4px away from it. To build it, anchor a <code>Menu</code> to the FAB.
 </p>
 <DemoContainer>

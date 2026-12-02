@@ -257,10 +257,10 @@
 			<td><code>variant</code></td>
 			<td><code>'text' | 'button' | 'link' | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Deprecated, use <code>type</code>. Still pins the element: a <code>&lt;div&gt;</code>, a
-				<code>&lt;button&gt;</code> or an <code>&lt;a&gt;</code>.</td
-			>
+			<td>
+				Deprecated, use <code>type</code>. Still pins the element: a <code>&lt;div&gt;</code>, a
+				<code>&lt;button&gt;</code> or an <code>&lt;a&gt;</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>selected</code></td>
@@ -272,10 +272,10 @@
 			<td><code>disabled</code></td>
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>
-			<td
-				>Renders the item as non-interactive with <code>aria-disabled</code>, even with an
-				<code>href</code> or <code>onclick</code>.</td
-			>
+			<td>
+				Renders the item as non-interactive with <code>aria-disabled</code>, even with an
+				<code>href</code> or <code>onclick</code>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>supportingText</code></td>
@@ -296,27 +296,27 @@
 			<td><code>avatar</code></td>
 			<td><code>string | Snippet | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>A 40px round avatar in place of <code>start</code>: initials, or an image in a snippet.</td
-			>
+			<td>
+				A 40px round avatar in place of <code>start</code>: initials, or an image in a snippet.
+			</td>
 		</tr>
 		<tr>
 			<td><code>end</code></td>
 			<td><code>string | Snippet | undefined</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Trailing content, usually an icon, a switch or a checkbox. Pass a string for short trailing
-				text such as a count.</td
-			>
+			<td>
+				Trailing content, usually an icon, a switch or a checkbox. Pass a string for short trailing
+				text such as a count.
+			</td>
 		</tr>
 		<tr>
 			<td><code>softFocus</code></td>
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>
-			<td
-				>Shows the hover state without hover. Use it to mark the active option in a list controlled
-				by the arrow keys.</td
-			>
+			<td>
+				Shows the hover state without hover. Use it to mark the active option in a list controlled
+				by the arrow keys.
+			</td>
 		</tr>
 		<tr>
 			<td><code>lazy</code></td>
@@ -328,12 +328,12 @@
 			<td><code>type</code></td>
 			<td><code>'text' | 'link' | 'button' | 'submit' | 'reset' | null</code></td>
 			<td><code>undefined</code></td>
-			<td
-				>Pins the element, like on <code>Card</code>. <code>text</code> renders a
+			<td>
+				Pins the element, like on <code>Card</code>. <code>text</code> renders a
 				<code>&lt;div&gt;</code>, <code>link</code> an <code>&lt;a&gt;</code>, and the native button
 				types a <code>&lt;button&gt;</code> of that type. Use <code>submit</code> to have the item submit
-				the surrounding form.</td
-			>
+				the surrounding form.
+			</td>
 		</tr>
 	</tbody>
 </table>

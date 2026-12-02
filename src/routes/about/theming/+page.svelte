@@ -84,8 +84,10 @@
 	Light and dark color schemes<a
 		href="#light-and-dark-color-schemes"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h2>
 <p>
 	Every token is a <code>light-dark()</code> pair, so the browser follows the operating system setting
@@ -109,9 +111,13 @@ if (stored === 'light' || stored === 'dark') {
 />
 
 <h2 id="applying-a-theme-at-runtime">
-	Applying a theme at runtime<a href="#applying-a-theme-at-runtime" aria-hidden="true" tabindex="-1"
-		>#</a
+	Applying a theme at runtime<a
+		href="#applying-a-theme-at-runtime"
+		aria-hidden="true"
+		tabindex="-1"
 	>
+		#
+	</a>
 </h2>
 <p>
 	Set the custom properties on the root element instead of swapping stylesheets. Only the changed
@@ -196,8 +202,10 @@ box-shadow: var(--np-elevation-4);`}
 	Overriding a single component<a
 		href="#overriding-a-single-component"
 		aria-hidden="true"
-		tabindex="-1">#</a
+		tabindex="-1"
 	>
+		#
+	</a>
 </h2>
 <p>
 	Components expose their own properties, named
