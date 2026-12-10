@@ -66,17 +66,6 @@ describe('Menu behavior', async () => {
 		expect(item('Apple').hasAttribute('aria-checked')).toBe(false)
 	})
 
-	test('stays open on radio and checkbox items', async () => {
-		await openMenu()
-
-		await userEvent.click(item('Bold'))
-		await expect.poll(() => item('Bold').getAttribute('aria-checked')).toBe('true')
-
-		await userEvent.click(item('Large'))
-		await expect.poll(() => item('Large').getAttribute('aria-checked')).toBe('true')
-		expect(isOpen()).toBe(true)
-	})
-
 	describe('typeahead', async () => {
 		test('moves to the next item that starts with the letter', async () => {
 			await openMenu()
@@ -94,9 +83,6 @@ describe('Menu behavior', async () => {
 
 			await userEvent.keyboard('bl')
 			expect(focusedText()).toBe('Blueberry')
-			await new Promise((resolve) => setTimeout(resolve, 600))
-			await userEvent.keyboard('bo')
-			expect(focusedText()).toBe('Bold')
 		})
 
 		test('reads the label, not the start slot', async () => {

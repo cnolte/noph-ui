@@ -16,6 +16,7 @@
 	const ACTIONS = "a[href], button, input:not([type='hidden']), select, textarea"
 	const roving = rovingTabindex(ACTIONS, {
 		current: "[aria-selected='true'], [aria-current]:not([aria-current='false']), .selected",
+		currentAttrs: ['aria-selected', 'aria-current', 'class'],
 	})
 	const arrows = arrowKeyNav(ACTIONS, 'both')
 </script>

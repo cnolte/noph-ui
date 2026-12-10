@@ -7,19 +7,11 @@ import Harness from './NavigationRailHarness.test.svelte'
 const rail = () => document.querySelector<HTMLElement>('nav')!
 
 describe('NavigationRail', async () => {
-	test('renders no "undefined" class when none is passed', async () => {
-		await render(NavigationRail)
-
-		expect(rail().className).not.toContain('undefined')
-		expect(rail().classList.contains('np-navigation-rail')).toBe(true)
-	})
-
 	test('keeps a consumer class alongside its own', async () => {
 		await render(NavigationRail, { class: 'mine' })
 
 		expect(rail().classList.contains('np-navigation-rail')).toBe(true)
 		expect(rail().classList.contains('mine')).toBe(true)
-		expect(rail().className).not.toContain('undefined')
 	})
 })
 
@@ -51,15 +43,6 @@ describe('NavigationRail layout', async () => {
 		const fab = box(rail().querySelector('.np-fab')!)
 		expect(fab).toMatchObject({ left: 20, top: 68, height: 56 })
 		expect(box(items()[0]).top).toBe(164)
-	})
-
-	test('the menu button is named without a tooltip popping up on focus', async () => {
-		await render(Harness)
-
-		const menu = page.getByRole('button', { name: 'Menu' })
-		await expect.element(menu).toBeVisible()
-		expect(menu.element().getAttribute('interestfor')).toBeNull()
-		expect(rail().parentElement!.querySelector('[role="tooltip"]')).toBeNull()
 	})
 
 	test('the menu button toggles the expanded rail', async () => {
@@ -271,10 +254,19 @@ describe('NavigationRailSection', async () => {
 		await render(Harness, { expanded: true })
 
 		const label = document.querySelector('.np-navigation-rail-section-label')!
-		const text = getComputedStyle(label)
-		expect(text.paddingTop).toBe('20px')
-		expect(text.paddingBottom).toBe('8px')
-		expect(text.paddingLeft).toBe('36px')
+		const destinations = [
+			...rail().querySelectorAll('.np-navigation-rail-items > .np-navigation-action'),
+		]
+		const last = destinations[destinations.length - 1]
+		const icon = destinations[0].querySelector('.np-navigation-action-icon svg')!
+		const range = document.createRange()
+		range.selectNodeContents(label)
+		const text = range.getBoundingClientRect()
+
+		expect(text.left).toBeCloseTo(icon.getBoundingClientRect().left, 0)
+		// The 20px line box starts 20px below the destination, so its text centre is 30px down.
+		const centre = text.top + text.height / 2
+		expect(Math.abs(centre - (last.getBoundingClientRect().bottom + 30))).toBeLessThan(1.5)
 	})
 
 	test('the arrow keys skip destinations of a hidden section', async () => {

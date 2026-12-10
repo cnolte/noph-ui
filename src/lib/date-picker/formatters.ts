@@ -1,21 +1,31 @@
 export const pad = (value: number, length = 2) => `${value}`.padStart(length, '0')
 
+const cached = <T>(cache: Map<string, T>, key: string, make: () => T): T => {
+	let value = cache.get(key)
+	if (value === undefined) {
+		value = make()
+		cache.set(key, value)
+	}
+	return value
+}
+
 const formatterCache = new Map<string, Intl.DateTimeFormat>()
 
-export const getFormatter = (locale: string | undefined, options: Intl.DateTimeFormatOptions) => {
-	const key = `${locale ?? ''}|${JSON.stringify(options)}`
-	return formatterCache.getOrInsertComputed(key, () => new Intl.DateTimeFormat(locale, options))
-}
+export const getFormatter = (locale: string | undefined, options: Intl.DateTimeFormatOptions) =>
+	cached(
+		formatterCache,
+		`${locale ?? ''}|${JSON.stringify(options)}`,
+		() => new Intl.DateTimeFormat(locale, options),
+	)
 
 const numberFormatterCache = new Map<string, Intl.NumberFormat>()
 
 export const formatTwoDigits = (value: number, locale?: string): string =>
-	numberFormatterCache
-		.getOrInsertComputed(
-			locale ?? '',
-			() => new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false }),
-		)
-		.format(value)
+	cached(
+		numberFormatterCache,
+		locale ?? '',
+		() => new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false }),
+	).format(value)
 
 export const numericDateOptions: Intl.DateTimeFormatOptions = {
 	year: 'numeric',

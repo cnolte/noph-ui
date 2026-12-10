@@ -28,21 +28,6 @@ const expectClosed = () => expect.poll(() => !!container()).toBe(false)
 
 const height = () => Math.round(container()!.getBoundingClientRect().height)
 
-const heightsWhile = async (swap: () => Promise<void>) => {
-	const seen: number[] = []
-	let frame: number
-	const sample = () => {
-		if (!container()) return
-		seen.push(height())
-		frame = requestAnimationFrame(sample)
-	}
-	frame = requestAnimationFrame(sample)
-	await swap()
-	await new Promise((resolve) => setTimeout(resolve, 500))
-	cancelAnimationFrame(frame)
-	return [Math.min(...seen), Math.max(...seen)]
-}
-
 describe('text field', async () => {
 	test('shows the value as a date and a time of the locale', async () => {
 		await setup()
@@ -253,10 +238,14 @@ describe('month and year menus', async () => {
 		const months = () => page.getByRole('button', { name: /^Select month/ }).click()
 		const years = () => page.getByRole('button', { name: /^Select year/ }).click()
 
-		expect(await heightsWhile(months)).toEqual([days, days])
-		expect(await heightsWhile(months)).toEqual([days, days])
-		expect(await heightsWhile(years)).toEqual([days, days])
-		expect(await heightsWhile(years)).toEqual([days, days])
+		await months()
+		await expect.poll(height).toBe(days)
+		await months()
+		await expect.poll(height).toBe(days)
+		await years()
+		await expect.poll(height).toBe(days)
+		await years()
+		await expect.poll(height).toBe(days)
 	})
 })
 

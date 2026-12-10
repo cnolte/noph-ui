@@ -103,13 +103,13 @@ describe('geometry', async () => {
 		await setup({ hour12: true })
 		const { x, y, size } = centre()
 
-		const twelve = option('12 hours of 12').element().getBoundingClientRect()
+		const twelve = option('Hour 12 of 12').element().getBoundingClientRect()
 		expect(Math.round(twelve.x + twelve.width / 2)).toBe(Math.round(x))
 		expect(Math.round(twelve.y + twelve.height / 2)).toBe(
 			Math.round(y - ringRadius(OUTER_RATIO, size)),
 		)
 
-		const three = option('3 hours of 12').element().getBoundingClientRect()
+		const three = option('Hour 3 of 12').element().getBoundingClientRect()
 		expect(Math.round(three.x + three.width / 2)).toBe(
 			Math.round(x + ringRadius(OUTER_RATIO, size)),
 		)
@@ -120,12 +120,12 @@ describe('geometry', async () => {
 		await setup()
 		const { x, size } = centre()
 
-		const outer = option('3 hours of 24').element().getBoundingClientRect()
+		const outer = option('Hour 3').element().getBoundingClientRect()
 		expect(Math.round(outer.x + outer.width / 2)).toBe(
 			Math.round(x + ringRadius(OUTER_RATIO, size)),
 		)
 
-		const inner = option('15 hours of 24').element().getBoundingClientRect()
+		const inner = option('Hour 15').element().getBoundingClientRect()
 		expect(Math.round(inner.x + inner.width / 2)).toBe(
 			Math.round(x + ringRadius(INNER_RATIO, size)),
 		)
@@ -197,7 +197,7 @@ describe('pointer', async () => {
 describe('keyboard', async () => {
 	test('walks the ring and wraps around both ends', async () => {
 		await setup({ hour12: true, value: 0 })
-		activate('12 hours of 12')
+		activate('Hour 12 of 12')
 		await expect.element(boundValue()).toHaveTextContent('0')
 
 		await userEvent.keyboard('{ArrowRight}')
@@ -212,7 +212,7 @@ describe('keyboard', async () => {
 
 	test('reaches the ends of the ring with Home and End', async () => {
 		await setup({ hour12: true, value: 5 * 60 })
-		activate('5 hours of 12')
+		activate('Hour 5 of 12')
 
 		await userEvent.keyboard('{End}')
 		await expect.element(boundValue()).toHaveTextContent(`${11 * 60}`)
@@ -223,7 +223,7 @@ describe('keyboard', async () => {
 
 	test('does not hand the turn on, so the hour can still be adjusted', async () => {
 		await setup({ hour12: true, value: 0 })
-		activate('3 hours of 12')
+		activate('Hour 3 of 12')
 		await expect.element(lastSource()).toHaveTextContent('keyboard')
 
 		await userEvent.keyboard('{ArrowRight}')
@@ -234,20 +234,20 @@ describe('keyboard', async () => {
 		await setup({ hour12: true, value: 3 * 60 })
 		const stops = document.querySelectorAll('.np-clock-dial-option[tabindex="0"]')
 		expect(stops).toHaveLength(1)
-		expect(stops[0].getAttribute('aria-label')).toBe('3 hours of 12')
+		expect(stops[0].getAttribute('aria-label')).toBe('Hour 3 of 12')
 	})
 })
 
 describe('reach', async () => {
 	test('greys out an hour no minute of which is within the bounds', async () => {
 		await setup({ hour12: true, min: 9 * 60, max: 17 * 60, value: 10 * 60 })
-		await expect.element(option('9 hours of 12')).not.toHaveAttribute('aria-disabled', 'true')
-		await expect.element(option('7 hours of 12')).toHaveAttribute('aria-disabled', 'true')
+		await expect.element(option('Hour 9 of 12')).not.toHaveAttribute('aria-disabled', 'true')
+		await expect.element(option('Hour 7 of 12')).toHaveAttribute('aria-disabled', 'true')
 	})
 
 	test('refuses to select a number that is out of reach', async () => {
 		await setup({ hour12: true, min: 9 * 60, max: 17 * 60, value: 10 * 60 })
-		activate('7 hours of 12')
+		activate('Hour 7 of 12')
 		await expect.element(boundValue()).toHaveTextContent(`${10 * 60}`)
 	})
 
@@ -257,8 +257,8 @@ describe('reach', async () => {
 			value: 0,
 			isTimeEnabled: (minutes: number) => minutes % 60 < 30,
 		})
-		await expect.element(option('45 minutes of 60')).toHaveAttribute('aria-disabled', 'true')
-		await expect.element(option('15 minutes of 60')).not.toHaveAttribute('aria-disabled', 'true')
+		await expect.element(option('Minute 45 of 60')).toHaveAttribute('aria-disabled', 'true')
+		await expect.element(option('Minute 15 of 60')).not.toHaveAttribute('aria-disabled', 'true')
 	})
 })
 
@@ -275,8 +275,8 @@ describe('a11y', async () => {
 
 	test('marks the number the handle rests on as the selected one', async () => {
 		await setup({ hour12: true, value: 3 * 60 })
-		await expect.element(option('3 hours of 12')).toHaveAttribute('aria-selected', 'true')
-		await expect.element(option('4 hours of 12')).toHaveAttribute('aria-selected', 'false')
+		await expect.element(option('Hour 3 of 12')).toHaveAttribute('aria-selected', 'true')
+		await expect.element(option('Hour 4 of 12')).toHaveAttribute('aria-selected', 'false')
 	})
 
 	test('announces the time once the gesture is over', async () => {

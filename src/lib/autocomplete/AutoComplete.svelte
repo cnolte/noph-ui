@@ -40,19 +40,21 @@
 	let menuElement = $state<HTMLDivElement>()
 	let virtualList = $state<VirtualList<AutoCompleteOption>>()
 	let finalPopulated = $derived(populated)
-	let activeIndex = $state(NO_INDEX)
+	let chosenIndex = $state(NO_INDEX)
+	// An index the options have shrunk past points at nothing, so it counts as none.
+	let activeIndex = $derived(chosenIndex < displayOptions.length ? chosenIndex : NO_INDEX)
 
 	const setActive = (index: number) => {
 		if (index < 0 || index >= displayOptions.length) {
-			activeIndex = NO_INDEX
+			chosenIndex = NO_INDEX
 			return
 		}
-		activeIndex = index
+		chosenIndex = index
 	}
 
 	const moveActive = (delta: number) => {
 		if (!displayOptions.length) {
-			activeIndex = NO_INDEX
+			chosenIndex = NO_INDEX
 			return
 		}
 		const next =
@@ -71,10 +73,6 @@
 	}
 
 	$effect(() => {
-		if (activeIndex >= displayOptions.length) {
-			activeIndex = NO_INDEX
-			return
-		}
 		if (!open || activeIndex < 0) return
 		const id = `${uid}-opt-${activeIndex}`
 		const optEl = document.getElementById(id)
@@ -132,7 +130,7 @@
 	}}
 	oninput={(event) => {
 		menuElement?.showPopover()
-		activeIndex = NO_INDEX
+		chosenIndex = NO_INDEX
 		oninput?.(event)
 	}}
 	onkeydown={(event) => {
@@ -142,7 +140,7 @@
 		}
 		if (event.key === 'Escape' && open) {
 			menuElement?.hidePopover()
-			activeIndex = NO_INDEX
+			chosenIndex = NO_INDEX
 			event.preventDefault()
 			return
 		}
@@ -194,13 +192,9 @@
 	bind:open
 	ontoggle={(e) => {
 		if (e.newState === 'closed') {
-			activeIndex = NO_INDEX
+			chosenIndex = NO_INDEX
 			if (!populated && finalPopulated && !value) {
 				finalPopulated = false
-			}
-		} else {
-			if (activeIndex >= displayOptions.length) {
-				activeIndex = NO_INDEX
 			}
 		}
 	}}

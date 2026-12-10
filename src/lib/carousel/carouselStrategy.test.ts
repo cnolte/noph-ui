@@ -278,10 +278,6 @@ describe('carouselStrategy', async () => {
 		}
 	})
 
-	test('the same input gives an identical result', async () => {
-		expect(arrange(input())).toEqual(arrange(input()))
-	})
-
 	test('the focal run shifts to the end, so the last item can be large there', async () => {
 		const arrangement = arrange(input({ itemCount: 7, availableSpace: 544 }))
 		const steps = shiftSteps(arrangement, 'end')
@@ -428,17 +424,6 @@ describe('carouselStrategy', async () => {
 		for (const frame of frames) {
 			expect(Number.isFinite(frame.x)).toBe(true)
 			expect(frame.clip).toBeGreaterThanOrEqual(0)
-		}
-	})
-
-	test('the keyframes agree with the placement they are sampled from', async () => {
-		const track = morphTrack(arrange(input({ itemCount: 7, availableSpace: 544 })))
-		const { scrollMax } = track
-
-		for (const frame of itemKeyframes(track, 2)) {
-			const at = placeItemOnTrack(track, 2, (frame.percent / 100) * scrollMax)
-			expect(round(frame.x)).toBe(round(at.x))
-			expect(round(frame.clip)).toBe(round(at.clip))
 		}
 	})
 

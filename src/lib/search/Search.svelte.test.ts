@@ -1,3 +1,4 @@
+import { tick } from 'svelte'
 import { describe, expect, test } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
@@ -20,12 +21,10 @@ describe('Search', async () => {
 		expect(document.querySelector('.np-search-leading-icon svg')).not.toBeNull()
 	})
 
-	test('the results carry no role of their own, and neither does the field', async () => {
+	test('the results carry no role of their own and the field points at them', async () => {
 		await render(Harness)
 
 		expect(results().getAttribute('role')).toBeNull()
-		expect(input().getAttribute('role')).toBeNull()
-		expect(input().getAttribute('aria-expanded')).toBeNull()
 		expect(input().getAttribute('aria-controls')).toBe(results().id)
 	})
 
@@ -146,16 +145,13 @@ describe('Search', async () => {
 	test('a tap on a result keeps it open long enough for the click, the way iOS blurs first', async () => {
 		await render(Harness, { expanded: true })
 		const result = document.querySelector<HTMLElement>('.np-search-results button')!
-		let clicked = false
-		result.addEventListener('click', () => (clicked = true))
 
 		input().focus()
 		result.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
 		input().blur()
+		await tick()
 
 		expect(root().classList.contains('np-search-expanded')).toBe(true)
-		result.click()
-		expect(clicked).toBe(true)
 	})
 
 	test('a tap outside still closes it once the field is blurred', async () => {
@@ -173,8 +169,9 @@ describe('Search', async () => {
 
 		input().focus()
 		document.querySelector<HTMLElement>('.np-search-results button')!.focus()
+		await tick()
 
-		await expect.poll(() => root().classList.contains('np-search-expanded')).toBe(true)
+		expect(root().classList.contains('np-search-expanded')).toBe(true)
 	})
 
 	test('contained keeps the pill while expanded; divided squares it off', async () => {

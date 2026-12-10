@@ -42,17 +42,11 @@ test('a disabled control has no tooltip to point at', () => {
 })
 
 test('a control that invokes something of its own keeps its interestfor', () => {
-	for (const disabled of [false, true]) {
-		const { body } = render(Harness, { props: { disabled } })
-		expect(attributesOf(body, 'own-interest')).toContain('interestfor="side-panel"')
-	}
-})
-
-test('an anchor that cannot be an interest invoker still gets its tooltip', () => {
 	const { body } = render(Harness)
+	const own = attributesOf(body, 'own-interest')
 
-	expect(attributesOf(body, 'plain-anchor')).toContain('aria-describedby="plain-tip"')
-	expect(attributesOf(body, 'plain-tip')).toContain('popover="hint"')
+	expect(own).toContain('interestfor="side-panel"')
+	expect(own).not.toContain('aria-describedby')
 })
 
 test('a rich tooltip is complete in the server markup too', () => {

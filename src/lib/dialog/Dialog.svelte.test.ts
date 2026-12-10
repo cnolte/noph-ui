@@ -1,4 +1,5 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
+import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Harness from './DialogHarness.test.svelte'
 
@@ -42,19 +43,19 @@ describe('Dialog', () => {
 		expect(dialog().getAttribute('role')).toBe('dialog')
 	})
 
-	test('a click on the scrim closes it by default', async () => {
-		await render(Harness, { open: true })
+	// The click handler closes the dialog at once, so the result can be read right after the click.
+	test.each([
+		{ name: 'a click on the scrim closes it by default', closedby: undefined, open: false },
+		{
+			name: 'closedby="closerequest" keeps it open on a click on the scrim',
+			closedby: 'closerequest',
+			open: true,
+		},
+	] as const)('$name', async ({ closedby, open }) => {
+		await render(Harness, { open: true, closedby })
 
 		dialog().click()
-		await expect.poll(() => dialog().open).toBe(false)
-	})
-
-	test('closedby="closerequest" keeps it open on a click on the scrim', async () => {
-		await render(Harness, { open: true, closedby: 'closerequest' })
-
-		dialog().click()
-		await new Promise((resolve) => setTimeout(resolve, 50))
-		expect(dialog().open).toBe(true)
+		expect(dialog().open).toBe(open)
 	})
 
 	test('closedby="none" keeps it open on Escape', async () => {
@@ -97,16 +98,15 @@ describe('Full-screen dialog', () => {
 	})
 
 	test('fills a compact window without rounded corners', async () => {
+		const { innerWidth: width, innerHeight: height } = window
+		await page.viewport(400, 800)
+		onTestFinished(() => page.viewport(width, height))
 		await render(Harness, { open: true, variant: 'full-screen' })
 
 		const box = dialog().getBoundingClientRect()
-		if (window.innerWidth < 600) {
-			expect(Math.round(box.width)).toBe(window.innerWidth)
-			expect(Math.round(box.height)).toBe(window.innerHeight)
-			const surface = document.querySelector('.np-dialog')!
-			expect(getComputedStyle(surface).borderTopLeftRadius).toBe('0px')
-		} else {
-			expect(box.width).toBeLessThanOrEqual(560)
-		}
+		expect(Math.round(box.width)).toBe(400)
+		expect(Math.round(box.height)).toBe(800)
+		const surface = document.querySelector('.np-dialog')!
+		expect(getComputedStyle(surface).borderTopLeftRadius).toBe('0px')
 	})
 })

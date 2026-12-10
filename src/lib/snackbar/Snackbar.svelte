@@ -52,7 +52,8 @@
 	bind:this={element}
 	{@attach exitAnimation}
 	role="status"
-	aria-labelledby="np-snackbar-label-{uid}"
+	aria-labelledby={attributes['aria-labelledby'] ??
+		(attributes['aria-label'] ? undefined : `np-snackbar-label-${uid}`)}
 	onpointerenter={() => (hovered = true)}
 	onpointerleave={() => (hovered = false)}
 	onfocusin={() => (focused = true)}

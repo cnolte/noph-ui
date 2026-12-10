@@ -30,8 +30,10 @@ describe('List keyboard', async () => {
 		expect(focusedText()).toBe('Gym')
 		await userEvent.keyboard('{ArrowDown}')
 		expect(focusedText()).toBe('Home')
-		await userEvent.keyboard('{ArrowLeft}')
+		await userEvent.keyboard('{ArrowUp}')
 		expect(focusedText()).toBe('Gym')
+		await userEvent.keyboard('{ArrowLeft}')
+		expect(focusedText()).toBe('Work')
 	})
 
 	test('Space follows a link item', async () => {
@@ -63,12 +65,11 @@ describe('Item layout', async () => {
 		expect(getComputedStyle(document.querySelector('.np-item-end')!).fontSize).toBe('11px')
 	})
 
-	test('an avatar is a 40px circle in primary container', async () => {
+	test('an avatar takes 40px and shows the initials', async () => {
 		await render(Item, { children: text('Ada'), avatar: 'A' } as never)
 		const avatar = document.querySelector<HTMLElement>('.np-item-avatar')!
 		expect(avatar.getBoundingClientRect().width).toBe(40)
 		expect(avatar.textContent!.trim()).toBe('A')
-		expect(getComputedStyle(avatar).borderRadius).toBe('50%')
 	})
 })
 
@@ -87,15 +88,14 @@ describe('List selection', async () => {
 		expect(document.querySelector('li')!.getAttribute('role')).toBe('none')
 	})
 
-	test('Enter selects the focused option, and the tab stop follows the selection', async () => {
-		await render(Selection)
-		const home = page.getByRole('option', { name: 'Home' })
-		;(home.element() as HTMLElement).focus()
+	test('the tab stop follows a selection changed from outside', async () => {
+		const { rerender } = await render(Selection)
+		expect(actions().map((a) => a.tabIndex)).toEqual([-1, 0, -1])
 
-		await userEvent.keyboard('{Enter}')
+		// Nothing in the list has focus, so only the new selection can move the tab stop.
+		await rerender({ chosen: ['Gym'] })
 
-		await expect.element(home).toHaveAttribute('aria-selected', 'true')
-		expect((home.element() as HTMLElement).tabIndex).toBe(0)
+		await expect.poll(() => actions().map((a) => a.tabIndex)).toEqual([-1, -1, 0])
 	})
 
 	test('multiple marks the listbox multiselectable', async () => {

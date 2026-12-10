@@ -14,6 +14,8 @@ const input = () => field().element() as HTMLInputElement
 const boundValue = () => page.getByTestId('bound-value')
 const action = (name: string) => page.getByRole('button', { name, exact: true })
 const container = () => document.querySelector<HTMLElement>('.np-docked-time-picker-container')
+const spinbutton = (name: string) => page.getByRole('spinbutton', { name, exact: true })
+const focusedLabel = () => document.activeElement?.getAttribute('aria-label')
 
 const openPicker = async () => {
 	await action('Show time picker').click()
@@ -87,35 +89,37 @@ describe('picker', async () => {
 	test('opens under the field, anchored to it', async () => {
 		await setup()
 		await openPicker()
-		const anchor = input().closest('.np-text-field')!.getBoundingClientRect()
+		// The anchor also holds the supporting text, so the menu sits below the field box at least.
+		const fieldBox = input().closest('.np-field-box')!.getBoundingClientRect()
 		const menu = container()!.getBoundingClientRect()
-		expect(menu.top).toBeGreaterThanOrEqual(Math.floor(anchor.top))
+		expect(menu.top).toBeGreaterThanOrEqual(Math.floor(fieldBox.bottom))
 	})
 
 	test('fits its panel, so nothing scrolls', async () => {
 		await setup()
 		await openPicker()
-		for (const selector of ['.np-menu', '.np-docked-time-picker-container', '.np-clock-dial']) {
+		for (const selector of ['.np-menu', '.np-docked-time-picker-container']) {
 			const node = document.querySelector<HTMLElement>(selector)!
 			expect(node.scrollWidth, selector).toBe(node.clientWidth)
 			expect(node.scrollHeight, selector).toBe(node.clientHeight)
 		}
 	})
 
-	test('opens on the value already in the field', async () => {
+	test('opens on the scroll fields, at the value already in the field', async () => {
 		await setup()
 		await openPicker()
-		await expect.element(page.getByRole('radio', { name: 'Hour, 02' })).toBeInTheDocument()
-		await expect.element(page.getByRole('radio', { name: 'Minute, 30' })).toBeInTheDocument()
+		await expect.element(spinbutton('Hour')).toHaveAttribute('aria-valuenow', '2')
+		await expect.element(spinbutton('Minute')).toHaveAttribute('aria-valuenow', '30')
+		expect(document.querySelector('.np-clock-dial')).toBeNull()
 	})
 
 	test('commits what was picked on OK', async () => {
 		await setup()
 		await openPicker()
 
-		const five = page.getByRole('option', { name: '5 hours of 12', exact: true }).element()
-		;(five as HTMLElement).focus()
-		;(five as HTMLElement).click()
+		;(spinbutton('Hour').element() as HTMLElement).focus()
+		await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}')
+		await expect.element(spinbutton('Hour')).toHaveAttribute('aria-valuenow', '5')
 
 		await action('OK').click()
 		await expectClosed()
@@ -127,33 +131,43 @@ describe('picker', async () => {
 		await setup()
 		await openPicker()
 
-		const five = page.getByRole('option', { name: '5 hours of 12', exact: true }).element()
-		;(five as HTMLElement).focus()
-		;(five as HTMLElement).click()
+		;(spinbutton('Hour').element() as HTMLElement).focus()
+		await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}')
+		await expect.element(spinbutton('Hour')).toHaveAttribute('aria-valuenow', '5')
 
 		await action('Cancel').click()
 		await expectClosed()
 		await expect.element(boundValue()).toHaveTextContent('14:30')
 	})
 
-	test('hands focus to the dial on open and back to the field on close', async () => {
+	test('hands focus to the hour on open and back to the field on close', async () => {
 		await setup()
 		await openPicker()
-		await expect
-			.poll(() => document.activeElement?.classList.contains('np-clock-dial-option'))
-			.toBe(true)
+		await expect.poll(focusedLabel).toBe('Hour')
 
 		await action('Cancel').click()
 		await expectClosed()
 		await expect.poll(() => document.activeElement).toBe(input())
 	})
 
-	test('swaps the dial for typed fields and back', async () => {
+	test('swaps the scroll fields for typed fields and back', async () => {
 		await setup()
 		await openPicker()
 		await action('Toggle input picker').click()
 		await expect.element(page.getByRole('textbox', { name: 'Hour' })).toBeInTheDocument()
+		await expect.poll(focusedLabel).toBe('Hour')
 
+		await action('Toggle scroll picker').click()
+		await expect.element(spinbutton('Hour')).toBeInTheDocument()
+	})
+
+	test('still offers the dial, which toggles back to itself', async () => {
+		await setup({ mode: 'dial' })
+		await openPicker()
+		await expect.poll(() => !!document.querySelector('.np-clock-dial')).toBe(true)
+		await expect.poll(focusedLabel).toBe('Hour, 02')
+
+		await action('Toggle input picker').click()
 		await action('Toggle dial picker').click()
 		await expect.poll(() => !!document.querySelector('.np-clock-dial')).toBe(true)
 	})
@@ -173,8 +187,9 @@ describe('picker', async () => {
 	})
 
 	test('stays shut while it is read only', async () => {
-		await setup({ readonly: true })
-		await action('Show time picker').click()
+		// Asked to open, a read only picker takes the request back.
+		await setup({ readonly: true, open: true })
+		await expect.poll(() => page.getByTestId('bound-open').element().textContent).toBe('false')
 		await expectClosed()
 	})
 })

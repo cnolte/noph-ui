@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Harness from './TooltipHarness.test.svelte'
@@ -36,17 +36,13 @@ describe('a control that can be an interest invoker', async () => {
 		expect(delays.getPropertyValue('interest-delay-end')).toBe('0.5s')
 	})
 
-	test('shows on hover, stays while the tooltip is hovered and hides after leaving', async () => {
+	test('shows on hover and hides after leaving', async () => {
 		await render(Harness)
 		const { anchor, tooltip } = tooltipOf('button-anchor')
 
 		await hover(anchor)
 		await expect.poll(() => isOpen(tooltip), { timeout: 400 }).toBe(true)
 		expect(centeredAbove(anchor, tooltip)).toEqual({ above: true, centered: true })
-
-		await hover(tooltip)
-		await new Promise((resolve) => setTimeout(resolve, 700))
-		expect(isOpen(tooltip)).toBe(true)
 
 		await hover(byId('before'))
 		await expect.poll(() => isOpen(tooltip), { timeout: 2000 }).toBe(false)
@@ -66,6 +62,7 @@ describe('a control that can be an interest invoker', async () => {
 		room.style.padding = '12rem 20rem'
 		room.append(control, hint)
 		document.body.append(room)
+		onTestFinished(() => room.remove())
 
 		await hover(control)
 		await expect.poll(() => isOpen(hint), { timeout: 400 }).toBe(true)
@@ -73,19 +70,6 @@ describe('a control that can be an interest invoker', async () => {
 
 		await hover(byId('before'))
 		await expect.poll(() => isOpen(hint), { timeout: 2000 }).toBe(false)
-	})
-
-	test('shows on keyboard focus and closes on escape', async () => {
-		await render(Harness)
-		const { tooltip } = tooltipOf('button-anchor')
-
-		await page.elementLocator(byId('before')).click()
-		await hover(byId('before'))
-		await userEvent.tab()
-		await expect.poll(() => isOpen(tooltip), { timeout: 600 }).toBe(true)
-
-		await userEvent.keyboard('{Escape}')
-		await expect.poll(() => isOpen(tooltip), { timeout: 600 }).toBe(false)
 	})
 })
 
@@ -109,7 +93,7 @@ describe('an anchor that cannot be an interest invoker', async () => {
 		await expect.poll(() => isOpen(tooltip), { timeout: 400 }).toBe(true)
 	})
 
-	test('shows on hover and hides half a second after leaving', async () => {
+	test('shows on hover, stays while the tooltip is hovered and hides half a second after leaving', async () => {
 		await render(Harness)
 		const { anchor, tooltip } = tooltipOf('plain-anchor')
 
@@ -117,9 +101,30 @@ describe('an anchor that cannot be an interest invoker', async () => {
 		await expect.poll(() => isOpen(tooltip), { timeout: 400 }).toBe(true)
 		expect(centeredAbove(anchor, tooltip)).toEqual({ above: true, centered: true })
 
+		// Longer than the half second delay that leaving the anchor starts.
+		await hover(tooltip)
+		await new Promise((resolve) => setTimeout(resolve, 700))
+		expect(isOpen(tooltip)).toBe(true)
+
+		// Waits on purpose: still open a moment after leaving is the delay this checks.
 		await hover(byId('before'))
 		await new Promise((resolve) => setTimeout(resolve, 250))
 		expect(isOpen(tooltip)).toBe(true)
 		await expect.poll(() => isOpen(tooltip), { timeout: 2000 }).toBe(false)
+	})
+
+	test('shows on keyboard focus and closes on escape', async () => {
+		await render(Harness)
+		const { anchor, tooltip } = tooltipOf('plain-anchor')
+
+		// The pointer rests away from the anchor, and Tab moves focus onto it from the control before it.
+		await page.elementLocator(byId('before')).click()
+		byId('icon-button-anchor').focus()
+		await userEvent.tab()
+		expect(document.activeElement).toBe(anchor)
+		await expect.poll(() => isOpen(tooltip), { timeout: 600 }).toBe(true)
+
+		await userEvent.keyboard('{Escape}')
+		await expect.poll(() => isOpen(tooltip), { timeout: 600 }).toBe(false)
 	})
 })

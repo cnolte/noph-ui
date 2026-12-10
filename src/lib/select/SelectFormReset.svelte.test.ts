@@ -1,13 +1,6 @@
-import { tick } from 'svelte'
 import { describe, expect, test } from 'vitest'
 import { render } from 'vitest-browser-svelte'
 import Form from './SelectForm.test.svelte'
-
-const resetAndSettle = async (form: HTMLFormElement) => {
-	form.reset()
-	await tick()
-	await new Promise((resolve) => setTimeout(resolve, 50))
-}
 
 const currentForm = () => [...document.querySelectorAll('form')].at(-1)!
 const bound = () => document.querySelector('[data-testid=bound]')!.textContent
@@ -18,12 +11,11 @@ describe('Select form reset', async () => {
 		const form = currentForm()
 		await expect.poll(() => new FormData(form).get('plan')).toBe('pro')
 
-		await resetAndSettle(form)
+		form.reset()
 
-		expect({ submitted: new FormData(form).get('plan'), boundValue: bound() }).toEqual({
-			submitted: null,
-			boundValue: '(unset)',
-		})
+		await expect
+			.poll(() => ({ submitted: new FormData(form).get('plan'), boundValue: bound() }))
+			.toEqual({ submitted: null, boundValue: '(unset)' })
 	})
 
 	test('restores the option marked selected', async () => {
@@ -37,11 +29,10 @@ describe('Select form reset', async () => {
 		const form = currentForm()
 		await expect.poll(() => new FormData(form).get('plan')).toBe('pro')
 
-		await resetAndSettle(form)
+		form.reset()
 
-		expect({ submitted: new FormData(form).get('plan'), boundValue: bound() }).toEqual({
-			submitted: 'starter',
-			boundValue: 'starter',
-		})
+		await expect
+			.poll(() => ({ submitted: new FormData(form).get('plan'), boundValue: bound() }))
+			.toEqual({ submitted: 'starter', boundValue: 'starter' })
 	})
 })

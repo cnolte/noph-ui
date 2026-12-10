@@ -23,14 +23,6 @@ describe('SplitButton', async () => {
 		expect(trigger().getAttribute('aria-haspopup')).toBe('menu')
 	})
 
-	test('the two halves are joined, so the inner corners are tighter than the outer', async () => {
-		await render(Harness)
-
-		const [action, more] = halves().map((h) => getComputedStyle(h))
-		expect(action.borderStartStartRadius).not.toBe(action.borderStartEndRadius)
-		expect(more.borderStartEndRadius).not.toBe(more.borderStartStartRadius)
-	})
-
 	test('the action half runs its own handler and does not open the menu', async () => {
 		await render(Harness)
 		const clicks = () => document.querySelector('[data-testid="clicks"]')!.textContent
@@ -86,12 +78,13 @@ describe('SplitButton', async () => {
 })
 
 describe('SplitButton spec', async () => {
-	const radius = (el: HTMLElement) => getComputedStyle(el).borderStartEndRadius
-
-	test('meets with 4px inner corners at small size and keeps its own width', async () => {
+	test('the halves meet with 4px inner corners, 20px outer, and keep their own width', async () => {
 		await render(Harness)
-		const [action] = halves()
-		expect(radius(action)).toBe('4px')
+		const [action, more] = halves().map((h) => getComputedStyle(h))
+		expect(action.borderStartStartRadius).toBe('20px')
+		expect(action.borderStartEndRadius).toBe('4px')
+		expect(more.borderStartStartRadius).toBe('4px')
+		expect(more.borderStartEndRadius).toBe('20px')
 		expect(document.querySelector('.np-split-button')!.getBoundingClientRect().width).toBeLessThan(
 			window.innerWidth / 2,
 		)

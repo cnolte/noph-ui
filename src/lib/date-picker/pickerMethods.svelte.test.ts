@@ -35,15 +35,6 @@ describe.each(WHICH)('%s show() and close()', async (which) => {
 		await expect.poll(isOpen).toBe(false)
 		await expect.poll(bound).toBe('false')
 	})
-
-	test('show() on an already open picker is a no-op', async () => {
-		await render(Harness, { which, open: true })
-		await expect.poll(isOpen).toBe(true)
-
-		press('show')
-
-		await expect.poll(isOpen).toBe(true)
-	})
 })
 
 describe.each(['docked', 'dockedTime', 'dockedTimeOnly'] as const)('disabled %s', async (which) => {

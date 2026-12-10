@@ -1,0 +1,91 @@
+/*
+ * The hour and minute fields of the dial and the input picker. Colors follow the color roles of the
+ * expressive spec. Sizes come from its measurement images: 100dp wide, as tall as the period column.
+ */
+.np-time-field {
+	box-sizing: border-box;
+	/*
+	 * The panel sets the flex basis. The width still counts when the modal sizes itself to its
+	 * content: without it a typed field asks for the default room of its input, 20 characters.
+	 */
+	width: var(--np-time-picker-time-selector-container-width, 6.25rem);
+	height: var(--np-time-picker-time-selector-container-height, var(--_time-field-height, 7.5rem));
+	border: 2px solid transparent;
+	border-radius: var(--np-time-picker-time-selector-container-shape, var(--np-shape-corner-large));
+	background-color: var(
+		--np-time-picker-time-selector-container-color,
+		var(--np-color-surface-container-lowest)
+	);
+	color: var(--np-time-picker-time-selector-label-color, var(--np-color-on-surface));
+	/* Emphasized display large. */
+	font-size: var(--np-time-picker-time-selector-label-size, 3.5625rem);
+	line-height: var(--np-time-picker-time-selector-label-line-height, 4rem);
+	letter-spacing: -0.015625rem;
+	font-weight: 500;
+}
+
+/* The dial fields draw their hover with a ripple, the typed ones here. */
+.np-time-field.np-time-input:hover:not(:has(input:disabled)) {
+	--_state: color-mix(in srgb, var(--np-color-on-surface) 8%, transparent);
+	background-image: linear-gradient(var(--_state), var(--_state));
+}
+
+.np-time-field.selected,
+.np-time-field:has(input:focus) {
+	border-color: var(--np-time-picker-time-selector-selected-outline-color, var(--np-color-primary));
+	color: var(--np-time-picker-time-selector-selected-label-color, var(--np-color-primary));
+	--np-ripple-hover-color: var(
+		--np-time-picker-time-selector-selected-label-color,
+		var(--np-color-primary)
+	);
+	--np-ripple-pressed-color: var(
+		--np-time-picker-time-selector-selected-label-color,
+		var(--np-color-primary)
+	);
+}
+
+.np-time-field.np-invalid {
+	border-color: var(--np-time-picker-time-selector-error-outline-color, var(--np-color-error));
+	background-color: var(
+		--np-time-picker-time-selector-error-container-color,
+		var(--np-color-error-container)
+	);
+	color: var(--np-time-picker-time-selector-error-label-color, var(--np-color-on-error-container));
+}
+
+.np-time-separator {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 1rem;
+	flex: none;
+	font-size: var(--np-time-picker-time-selector-label-size, 3.5625rem);
+	line-height: var(--np-time-picker-time-selector-label-line-height, 4rem);
+	font-weight: 500;
+	color: var(--np-time-picker-time-selector-separator-color, var(--np-color-on-surface));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.np-time-field {
+		transition:
+			border-color var(--np-motion-expressive-fast-effects),
+			background-color var(--np-motion-expressive-default-effects),
+			color var(--np-motion-expressive-default-effects);
+	}
+}
+
+@media (forced-colors: active) {
+	.np-time-field {
+		border-color: CanvasText;
+	}
+
+	.np-time-field.selected,
+	.np-time-field:has(input:focus) {
+		border-color: Highlight;
+	}
+
+	.np-time-field.np-invalid {
+		border-color: Mark;
+	}
+}

@@ -3,7 +3,7 @@
 	import { formReset } from '#lib/form-reset.js'
 	import Menu from '#lib/menu/Menu.svelte'
 	import TextField from '#lib/text-field/TextField.svelte'
-	import { exitVisibility } from './exitVisibility.svelte.js'
+	import { ExitVisibility } from './exitVisibility.svelte.js'
 	import type { DockedPickerFieldProps } from './internalTypes.js'
 
 	let {
@@ -43,7 +43,7 @@
 
 	const uid = $props.id()
 	const menuId = `${uid}-menu`
-	const exit = exitVisibility()
+	const exit = new ExitVisibility()
 
 	let menu = $state<Menu>()
 	let inputElement = $state<HTMLInputElement | HTMLTextAreaElement>()

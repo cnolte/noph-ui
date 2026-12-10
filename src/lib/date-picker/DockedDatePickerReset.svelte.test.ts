@@ -1,17 +1,15 @@
-import { tick } from 'svelte'
 import { describe, expect, test } from 'vitest'
 import { render } from 'vitest-browser-svelte'
 import Form from './DockedDatePickerForm.test.svelte'
 
-const resetAndSettle = async (form: HTMLFormElement) => {
-	form.reset()
-	await tick()
-	await new Promise((resolve) => setTimeout(resolve, 50))
-}
-
 const currentForm = () => [...document.querySelectorAll('form')].at(-1)!
 const visibleText = (form: HTMLFormElement) =>
 	form.querySelector<HTMLInputElement>('input:not([type=hidden])')!.value
+
+const observed = (form: HTMLFormElement) => ({
+	submitted: new FormData(form).get('deliveryDate'),
+	shows: visibleText(form),
+})
 
 describe('DockedDatePicker form reset', async () => {
 	test('stops submitting a value once the form is reset', async () => {
@@ -19,14 +17,9 @@ describe('DockedDatePicker form reset', async () => {
 		const form = currentForm()
 		await expect.poll(() => new FormData(form).get('deliveryDate')).toBe('2025-08-17')
 
-		await resetAndSettle(form)
+		form.reset()
 
-		expect({ submitted: new FormData(form).get('deliveryDate'), shows: visibleText(form) }).toEqual(
-			{
-				submitted: '',
-				shows: '',
-			},
-		)
+		await expect.poll(() => observed(form)).toEqual({ submitted: '', shows: '' })
 	})
 
 	test('falls back to defaultValue, the way a value attribute would', async () => {
@@ -34,13 +27,10 @@ describe('DockedDatePicker form reset', async () => {
 		const form = currentForm()
 		await expect.poll(() => new FormData(form).get('deliveryDate')).toBe('2025-08-17')
 
-		await resetAndSettle(form)
+		form.reset()
 
-		expect({ submitted: new FormData(form).get('deliveryDate'), shows: visibleText(form) }).toEqual(
-			{
-				submitted: '2025-01-02',
-				shows: '01/02/2025',
-			},
-		)
+		await expect
+			.poll(() => observed(form))
+			.toEqual({ submitted: '2025-01-02', shows: '01/02/2025' })
 	})
 })

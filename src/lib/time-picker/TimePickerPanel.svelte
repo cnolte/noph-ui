@@ -1,24 +1,32 @@
 <script lang="ts">
-	import { getDayPeriodLabels } from '#lib/date-picker/timeUtils.js'
+	import {
+		formatTwoDigits,
+		getDayPeriodLabels,
+		MINUTES_IN_HOUR,
+		stepOf,
+	} from '#lib/date-picker/timeUtils.js'
+	import { afterTwoFrames, morphSize } from '#lib/animation.js'
+	import ScrollField from '#lib/scroll-field/ScrollField.svelte'
+	import { flushSync, tick } from 'svelte'
 	import ClockDial from './ClockDial.svelte'
 	import PeriodSelector from './PeriodSelector.svelte'
 	import TimeInputs from './TimeInputs.svelte'
 	import TimeSelectors from './TimeSelectors.svelte'
+	import './timeField.css'
 	import type { TimePickerPanelProps } from './internalTypes.js'
+	import type { TimePickerMode } from './types.js'
 
 	let {
-		state,
+		state: picker,
 		mode,
-		entering = false,
 		horizontal = false,
+		inline = false,
 		hour12,
 		minuteStep = 1,
 		min,
 		max,
 		locale,
 		isTimeEnabled,
-		headline,
-		headlineId,
 		disabled = false,
 		invalidTimeMessage,
 		issues,
@@ -31,94 +39,180 @@
 		selectMinuteLabel = 'Select minute',
 		hourOptionLabel,
 		minuteOptionLabel,
+		toggle,
 		onchange,
 		...attributes
 	}: TimePickerPanelProps = $props()
+
+	let element = $state<HTMLDivElement>()
 
 	let periods = $derived(getDayPeriodLabels(locale))
 	let am = $derived(amLabel ?? periods[0])
 	let pm = $derived(pmLabel ?? periods[1])
 
-	// A vertical 24-hour dial has no period selector, so its fields take the room that frees up.
-	// The input fields keep their width.
-	let fieldWidth = $derived(!hour12 && !horizontal && mode !== 'input' ? '7.125rem' : '6rem')
-	// The period selector matches the 72dp input fields in input mode.
-	let periodHeight = $derived(mode === 'input' ? '4.5rem' : '5rem')
+	let step = $derived(stepOf(minuteStep))
+	let lastMinute = $derived(Math.floor((MINUTES_IN_HOUR - 1) / step) * step)
 
 	// Bounds can put a whole half of the day out of reach, and then that half cannot be chosen.
-	let amReachable = $derived([...Array(12).keys()].some((hour) => state.hourReachable(hour)))
-	let pmReachable = $derived([...Array(12).keys()].some((hour) => state.hourReachable(hour + 12)))
+	let amReachable = $derived([...Array(12).keys()].some((hour) => picker.hourReachable(hour)))
+	let pmReachable = $derived([...Array(12).keys()].some((hour) => picker.hourReachable(hour + 12)))
+
+	/** The hour of the day for a number on a 12 hour scroll field, in the half of the day shown. */
+	const dayHour = (shown: number) => (hour12 ? (shown % 12) + (picker.isPm ? 12 : 0) : shown)
 
 	const select = (minutes: number) => {
-		state.set(minutes)
+		picker.set(minutes)
 		onchange?.()
+	}
+
+	const focusDial = async () => {
+		await tick()
+		element?.querySelector<HTMLElement>('.np-clock-dial-option[tabindex="0"]')?.focus()
+	}
+
+	// The hour field takes the focus first in every mode.
+	const FIRST_FOCUS: Record<TimePickerMode, string> = {
+		input: '.np-time-input input',
+		scroll: '.np-time-scroll',
+		dial: '.np-time-field',
+	}
+
+	export const focusFirst = async () => {
+		await tick()
+		element?.querySelector<HTMLElement>(FIRST_FOCUS[mode])?.focus()
+	}
+
+	// The dial comes in on a switch to it, not when the picker opens on it.
+	let entering = $state(false)
+	let cancelEntering: (() => void) | undefined
+
+	/**
+	 * Runs `apply`, which changes `mode`, with the panel morphing to its new size and the dial coming
+	 * in, then focuses the hour.
+	 */
+	export const switchMode = (apply: () => void) => {
+		cancelEntering?.()
+		morphSize(
+			element,
+			() =>
+				flushSync(() => {
+					apply()
+					entering = mode === 'dial'
+				}),
+			'--np-motion-expressive-default-spatial',
+		)
+		cancelEntering = afterTwoFrames(() => (entering = false))
+		return focusFirst()
 	}
 </script>
 
 <div
 	{...attributes}
+	bind:this={element}
 	class={[
 		'np-time-picker',
 		horizontal && 'np-horizontal',
+		inline && 'np-inline',
 		entering && 'np-time-picker-entering',
 		attributes.class,
 	]}
-	style:--_time-field-width={fieldWidth}
-	style:--_period-height={periodHeight}
 >
-	{#if headline}
-		<div id={headlineId} class="np-time-picker-headline">{headline}</div>
-	{/if}
-
 	<div class="np-time-picker-body">
 		<div class="np-time-picker-fields">
-			{#if mode === 'input'}
-				<TimeInputs
-					value={state.minutes}
-					{hour12}
-					{locale}
-					{disabled}
-					{hourLabel}
-					{minuteLabel}
-					{invalidTimeMessage}
-					onselect={select}
-				/>
-			{:else}
-				<TimeSelectors
-					value={state.minutes}
-					selection={state.selection}
-					{hour12}
-					{locale}
-					{disabled}
-					{hourLabel}
-					{minuteLabel}
-					onselect={(next) => (state.selection = next)}
-				/>
-			{/if}
+			<div class="np-time-picker-time">
+				{#if mode === 'input'}
+					<TimeInputs
+						value={picker.minutes}
+						{hour12}
+						{locale}
+						{disabled}
+						{hourLabel}
+						{minuteLabel}
+						{invalidTimeMessage}
+						onselect={select}
+					/>
+				{:else if mode === 'scroll'}
+					<ScrollField
+						class="np-time-scroll"
+						aria-label={hourLabel}
+						value={hour12 ? picker.hour % 12 || 12 : picker.hour}
+						min={hour12 ? 1 : 0}
+						max={hour12 ? 12 : 23}
+						loop
+						size="s"
+						{disabled}
+						format={(shown) => formatTwoDigits(shown, locale)}
+						isValueEnabled={(shown) => picker.hourReachable(dayHour(shown))}
+						onchange={(shown) => {
+							picker.setHour(dayHour(shown))
+							onchange?.()
+						}}
+					/>
+					<div class="np-time-separator" aria-hidden="true">:</div>
+					<ScrollField
+						class="np-time-scroll"
+						aria-label={minuteLabel}
+						value={picker.minute}
+						min={0}
+						max={lastMinute}
+						{step}
+						loop
+						size="s"
+						{disabled}
+						format={(shown) => formatTwoDigits(shown, locale)}
+						isValueEnabled={(shown) => picker.reachable(picker.hour * MINUTES_IN_HOUR + shown)}
+						onchange={(shown) => {
+							picker.setMinute(shown)
+							onchange?.()
+						}}
+					/>
+				{:else}
+					<TimeSelectors
+						value={picker.minutes}
+						selection={picker.selection}
+						{hour12}
+						{locale}
+						{disabled}
+						{hourLabel}
+						{minuteLabel}
+						onselect={(next, keyboard) => {
+							picker.selection = next
+							// Enter or Space on a field hands the keyboard on to the dial, as the spec asks.
+							if (keyboard) focusDial()
+						}}
+					/>
+				{/if}
+			</div>
 
-			{#if hour12}
-				<PeriodSelector
-					isPm={state.isPm}
-					orientation={horizontal ? 'horizontal' : 'vertical'}
-					{disabled}
-					amDisabled={!amReachable}
-					pmDisabled={!pmReachable}
-					label={dayPeriodLabel}
-					amLabel={am}
-					pmLabel={pm}
-					onselect={(isPm) => {
-						state.setPm(isPm)
-						onchange?.()
-					}}
-				/>
+			{#if hour12 || toggle}
+				<div class="np-time-picker-side">
+					{#if hour12}
+						<PeriodSelector
+							isPm={picker.isPm}
+							orientation={horizontal ? 'horizontal' : 'vertical'}
+							compact={inline || horizontal}
+							{disabled}
+							amDisabled={!amReachable}
+							pmDisabled={!pmReachable}
+							label={dayPeriodLabel}
+							amLabel={am}
+							pmLabel={pm}
+							onselect={(isPm) => {
+								picker.setPm(isPm)
+								onchange?.()
+							}}
+						/>
+					{/if}
+					{@render toggle?.()}
+				</div>
 			{/if}
 		</div>
 
 		{#if mode === 'dial'}
 			<ClockDial
 				class="np-time-picker-dial"
-				value={state.minutes}
-				selection={state.selection}
+				value={picker.minutes}
+				selection={picker.selection}
 				{hour12}
 				{minuteStep}
 				{min}
@@ -132,9 +226,11 @@
 				{minuteOptionLabel}
 				onselect={select}
 				onselectionend={(source) => {
-					// A pointer gesture on the hour ring moves on to the minute, the way the dial is meant
-					// to flow. A keyboard user stays put so they can keep adjusting the hour.
-					if (source === 'pointer' && state.selection === 'hour') state.selection = 'minute'
+					// Choosing an hour, by pointer or with Enter, moves on to the minute. The arrow keys
+					// only move through the hours, so a keyboard user can still look around first.
+					if (picker.selection !== 'hour') return
+					picker.selection = 'minute'
+					if (source === 'keyboard') focusDial()
 				}}
 			/>
 		{/if}
@@ -150,37 +246,70 @@
 </div>
 
 <style>
+	/*
+	 * Sizes from the expressive measurement images: fields 100dp wide with a 16dp separator, the day
+	 * period 8dp beside them. In a modal the fields are 120dp tall and the buttons 56dp. Inline the
+	 * fields are at least 140dp tall and the buttons 40dp, with the mode toggle under them.
+	 */
 	.np-time-picker {
+		--_time-field-height: 7.5rem;
+		--np-scroll-field-container-height: var(--_time-field-height);
+		--np-scroll-field-min-height: var(--_time-field-height);
 		display: flex;
 		flex-direction: column;
 		color: var(--np-color-on-surface);
 	}
 
-	.np-time-picker-headline {
-		font-size: 0.75rem;
-		line-height: 1rem;
-		font-weight: 500;
-		letter-spacing: 0.03125rem;
-		color: var(--np-time-picker-headline-color, var(--np-color-on-surface-variant));
+	.np-time-picker.np-inline {
+		--_time-field-height: 8.75rem;
+		/* md.comp.time-pickers.inline.scroll-field.items.gap */
+		--np-scroll-field-items-gap: 1.5rem;
 	}
 
 	.np-time-picker-body {
 		display: flex;
 		flex-direction: column;
-		/* 20dp under the headline, then 36dp between the fields and the dial. */
-		margin-top: 1.25rem;
-		gap: 2.25rem;
-	}
-
-	.np-time-picker-body:first-child {
-		margin-top: 0;
+		/* 12dp between the fields and the dial. */
+		gap: 0.75rem;
 	}
 
 	.np-time-picker-fields {
 		display: flex;
 		align-items: flex-start;
-		/* 12dp between the minute field and the vertical period selector. */
-		gap: 0.75rem;
+		gap: 0.5rem;
+	}
+
+	.np-time-picker-time {
+		display: flex;
+		flex: 1;
+		min-width: 0;
+	}
+
+	/* The fields share the room the day period leaves, never narrower than 100dp or a theme's width. */
+	.np-time-picker-time :global(:is(.np-time-field, .np-time-scroll)) {
+		--_basis: var(--np-time-picker-time-selector-container-width, 6.25rem);
+		flex: 1 1 var(--_basis);
+		min-width: var(--_basis);
+	}
+
+	.np-time-picker-time :global(:is(.np-time-selectors, .np-time-inputs)) {
+		flex: 1;
+	}
+
+	.np-time-picker-side {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	/* Inline the mode toggle sits at the bottom of the column, also without the day period. */
+	.np-time-picker.np-inline .np-time-picker-side {
+		align-self: stretch;
+	}
+
+	.np-time-picker.np-inline .np-time-picker-side > :global(.np-time-picker-mode-toggle) {
+		margin-top: auto;
 	}
 
 	.np-time-picker :global(.np-time-picker-dial) {
@@ -212,16 +341,25 @@
 		margin: 0;
 	}
 
-	/* The wide layout stacks the fields and the period selector beside the dial. */
+	/*
+	 * The wide dial layout: the fields and the day period sit centred beside the dial, as in the
+	 * measurement image.
+	 */
 	.np-time-picker.np-horizontal .np-time-picker-body {
 		flex-direction: row;
-		align-items: flex-start;
+		align-items: center;
+		/* 52dp between the fields and the dial. */
 		gap: 3.25rem;
 	}
 
 	.np-time-picker.np-horizontal .np-time-picker-fields {
 		flex-direction: column;
+		align-items: stretch;
 		/* 16dp under the time fields. */
 		gap: 1rem;
+	}
+
+	.np-time-picker.np-horizontal .np-time-picker-side {
+		align-items: stretch;
 	}
 </style>

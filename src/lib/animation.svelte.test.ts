@@ -25,11 +25,25 @@ describe('exitAnimation', () => {
 		withoutOverlay()
 		const element = popover()
 		exitAnimation(element)
+		let running: Animation | undefined
+		// Added after exitAnimation, so it runs after the mark is set. Matches a real exit animation.
+		element.addEventListener('beforetoggle', (event) => {
+			if ((event as ToggleEvent).newState === 'closed') {
+				running = element.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600 })
+			}
+		})
 		element.showPopover()
 
 		element.hidePopover()
 
 		expect(element.dataset.npExiting).toBe('')
+		// Wait well past the two frames the mark would need if running animations were ignored.
+		for (let frame = 0; frame < 6; frame++) {
+			await new Promise((resolve) => requestAnimationFrame(resolve))
+		}
+		expect(running?.playState).toBe('running')
+		expect(element.dataset.npExiting).toBe('')
+		await running?.finished
 		await expect.poll(() => element.dataset.npExiting, { timeout: 2000 }).toBeUndefined()
 	})
 

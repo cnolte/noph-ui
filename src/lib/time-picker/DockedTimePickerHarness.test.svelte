@@ -5,7 +5,7 @@
 	let {
 		value = $bindable(),
 		open = $bindable(false),
-		mode = $bindable<TimePickerMode>('dial'),
+		mode = $bindable<TimePickerMode>('scroll'),
 		...rest
 	}: DockedTimePickerProps = $props()
 </script>

@@ -2,25 +2,27 @@ import { onMount } from 'svelte'
 
 export const PRESS_DURATION = 100
 
-export const pressMorph = () => {
-	let pressed = $state(false)
-	let timeout: ReturnType<typeof setTimeout>
+/** The pressed state of a shape morph, on for `PRESS_DURATION` after each press. */
+export class PressMorph {
+	// Only `press` turns it on, and its timeout off again.
+	#pressed = $state(false)
+	#timeout: ReturnType<typeof setTimeout> | undefined
 
-	const cancel = () => {
-		clearTimeout(timeout)
-		pressed = false
+	// Create it while the component initialises, so a running timeout ends when it unmounts.
+	constructor() {
+		onMount(() => () => {
+			clearTimeout(this.#timeout)
+			this.#pressed = false
+		})
 	}
 
-	onMount(() => cancel)
+	get pressed() {
+		return this.#pressed
+	}
 
-	return {
-		get pressed() {
-			return pressed
-		},
-		press: () => {
-			clearTimeout(timeout)
-			pressed = true
-			timeout = setTimeout(() => (pressed = false), PRESS_DURATION)
-		},
+	press() {
+		clearTimeout(this.#timeout)
+		this.#pressed = true
+		this.#timeout = setTimeout(() => (this.#pressed = false), PRESS_DURATION)
 	}
 }

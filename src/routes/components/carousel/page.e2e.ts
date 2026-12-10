@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 
-test('the carousel page renders and the usage demo scrolls and activates', async ({ page }) => {
+test('the carousel page renders and the usage demo shows its items and activates one', async ({
+	page,
+}) => {
 	const errors: string[] = []
 	page.on('pageerror', (error) => errors.push(error.message))
 

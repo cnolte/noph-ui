@@ -10,10 +10,17 @@ export type { ISOTime }
 /** Which of the two fields the dial is currently editing. */
 export type TimeSelection = 'hour' | 'minute'
 
-/** `auto` follows the viewport: horizontal in a short landscape window, vertical otherwise. */
+/**
+ * `auto` follows the window: horizontal when it is wide or too short for the vertical dial, vertical
+ * otherwise, and the scroll fields in place of the dial when neither fits.
+ */
 export type TimePickerLayout = 'vertical' | 'horizontal' | 'auto'
 
-export type TimePickerMode = 'dial' | 'input'
+/** `scroll` turns two scroll fields, `input` types into two fields, `dial` drags around a clock. */
+export type TimePickerMode = 'scroll' | 'input' | 'dial'
+
+/** The modes a picker can show inline. The dial needs the room of a modal, as the spec asks. */
+export type InlineTimePickerMode = Exclude<TimePickerMode, 'dial'>
 
 export interface ClockDialProps
 	extends
@@ -47,19 +54,37 @@ export interface TimePickerDialogProps
 	layout?: TimePickerLayout
 	mode?: TimePickerMode
 	modeToggle?: boolean
-	title?: string
-	inputTitle?: string
 	name?: string
 	form?: string
 	issues?: Issue[]
 	cancelLabel?: string
 	confirmLabel?: string
 	dialModeLabel?: string
+	scrollModeLabel?: string
 	inputModeLabel?: string
 	invalidTimeMessage?: string
 	onchange?: (value: ISOTime | undefined) => void
 	onconfirm?: (value: ISOTime | undefined) => void
 	oncancel?: () => void
+}
+
+export interface TimePickerProps
+	extends
+		Omit<HTMLAttributes<HTMLDivElement>, 'onchange'>,
+		TimePickerValueProps,
+		TimePickerLabelProps {
+	value?: ISOTime | number | null
+	mode?: InlineTimePickerMode
+	modeToggle?: boolean
+	disabled?: boolean
+	name?: string
+	form?: string
+	issues?: Issue[]
+	scrollModeLabel?: string
+	inputModeLabel?: string
+	invalidTimeMessage?: string
+	element?: HTMLDivElement
+	onchange?: (value: ISOTime | undefined) => void
 }
 
 export interface DockedTimePickerProps
@@ -77,6 +102,7 @@ export interface DockedTimePickerProps
 	confirmLabel?: string
 	openPickerLabel?: string
 	dialModeLabel?: string
+	scrollModeLabel?: string
 	inputModeLabel?: string
 	invalidTimeMessage?: string
 	onchange?: (value: ISOTime | undefined) => void

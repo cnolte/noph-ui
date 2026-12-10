@@ -10,7 +10,7 @@
 	import TextField from '#lib/text-field/TextField.svelte'
 	import { flushSync, tick } from 'svelte'
 	import Calendar from './Calendar.svelte'
-	import { exitVisibility } from './exitVisibility.svelte.js'
+	import { ExitVisibility } from './exitVisibility.svelte.js'
 	import {
 		clampDate,
 		compareDays,
@@ -68,7 +68,7 @@
 	let focusedDay = $state<Date | undefined>(undefined)
 	let confirming = false
 
-	const exit = exitVisibility()
+	const exit = new ExitVisibility()
 
 	let todayValue = $derived(getToday())
 	let week = $derived(firstDayOfWeek ?? getFirstDayOfWeek(locale))

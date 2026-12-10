@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
-	import { pressMorph } from '#lib/press.svelte.js'
+	import { PressMorph } from '#lib/press.svelte.js'
 	import { buttonType, elementTag } from '#lib/internal/elementTag.js'
 	import Ripple from '#lib/ripple/Ripple.svelte'
 	import { minVisibleFraction } from './carouselStrategy.js'
@@ -23,7 +23,7 @@
 	let tag = $derived(elementTag(attributes, type))
 
 	const carouselContext = getCarouselContext()
-	const press = pressMorph()
+	const press = new PressMorph()
 
 	let total = $derived(carouselContext.items.length)
 	let position = $derived(element ? carouselContext.position(element) : 0)
@@ -248,7 +248,13 @@
 	}
 
 	@media (hover: hover) {
-		.np-carousel-item:is(button, a):not(.np-carousel-item-disabled):hover {
+		/* Focus and press give the lift back, so they stay out of this more specific rule. */
+		.np-carousel-item:is(button, a):not(
+				.np-carousel-item-disabled,
+				:focus-visible,
+				:active,
+				.np-carousel-item-pressed
+			):hover {
 			box-shadow: var(--np-carousel-item-hover-elevation, var(--np-elevation-1));
 		}
 	}

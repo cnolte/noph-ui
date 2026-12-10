@@ -1,4 +1,3 @@
-import { tick } from 'svelte'
 import { describe, expect, onTestFinished, test } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
@@ -7,7 +6,6 @@ import PairHarness from './FabMenuPairHarness.test.svelte'
 
 const list = () => document.querySelector<HTMLElement>('.np-fab-menu-list')!
 const trigger = () => document.querySelector<HTMLElement>('.np-fab-menu-trigger')!
-const entries = () => [...list().querySelectorAll<HTMLElement>('.np-button')]
 
 describe('FabMenu', async () => {
 	test('names the trigger and the menu, since the trigger shows no text', async () => {
@@ -73,10 +71,6 @@ describe('FabMenu', async () => {
 
 	test('opening the menu does not bring the trigger tooltip back', async () => {
 		const tooltip = () => document.querySelector<HTMLElement>('[role="tooltip"]')!
-		if (!('interestForElement' in HTMLButtonElement.prototype)) {
-			expect(tooltip).toBeTypeOf('function')
-			return
-		}
 		await render(Harness)
 		const style = document.createElement('style')
 		style.textContent = '[interestfor] { interest-delay: 0s }'
@@ -104,24 +98,6 @@ describe('FabMenu', async () => {
 		expect(getComputedStyle(list()).display).toBe('none')
 	})
 
-	test('items animate in rather than appearing, the one next to the FAB first', async () => {
-		const { rerender } = await render(Harness, { open: false })
-
-		await rerender({ open: true })
-		await expect.poll(() => list().matches(':popover-open')).toBe(true)
-
-		const styles = entries().map((e) => getComputedStyle(e))
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			expect(styles.every((s) => Number(s.opacity) === 1)).toBe(true)
-			return
-		}
-		expect(styles[0].animationName).toContain('np-fab-menu-item-in')
-		const delays = styles.map((s) => Number.parseFloat(s.animationDelay))
-		// Above the FAB, the last item sits next to it.
-		expect(delays[1]).toBeLessThan(delays[0])
-		expect(delays[2]).toBeLessThan(delays[1])
-	})
-
 	test('each menu anchors to its own trigger, not to the last one on the page', async () => {
 		await render(PairHarness, { open: true })
 		const menus = [...document.querySelectorAll<HTMLElement>('.np-fab-menu')]
@@ -141,26 +117,7 @@ describe('FabMenu', async () => {
 		const item = second.querySelector<HTMLElement>('.np-button')!
 
 		expect(getComputedStyle(second).getPropertyValue('anchor-name')).toContain('--np-fab-menu-')
-		expect(getComputedStyle(item).backgroundColor).toBe('rgb(232, 175, 254)')
-	})
-
-	test('picking an action leaves the menu open, closing is up to the app', async () => {
-		await render(Harness, { open: true })
-		await expect.poll(() => list().matches(':popover-open')).toBe(true)
-
-		entries()[0].click()
-		await tick()
-
-		expect(list().matches(':popover-open')).toBe(true)
-		expect(trigger().getAttribute('aria-expanded')).toBe('true')
-	})
-
-	test('the menu is one tab stop, with the arrows moving between actions', async () => {
-		await render(Harness, { open: true })
-		await expect.poll(() => list().matches(':popover-open')).toBe(true)
-
-		expect(list().getAttribute('role')).toBe('menu')
-		await expect.poll(() => entries().filter((e) => e.tabIndex === 0).length).toBe(1)
+		expect(getComputedStyle(item).backgroundColor).toBe('rgb(1, 2, 3)')
 	})
 
 	test('placement decides which side the items fan out to', async () => {

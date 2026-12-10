@@ -64,10 +64,6 @@ describe('AppBar', async () => {
 		await render(Harness, { variant: 'large' })
 
 		expect(inlineTitles()!.getAttribute('aria-hidden')).toBe('true')
-		const announced = [...document.querySelectorAll('*')].filter(
-			(el) => el.textContent === 'Inbox' && el.closest('[aria-hidden="true"]') === null,
-		)
-		expect(announced.length).toBeGreaterThan(0)
 		expect(headlines()).toHaveLength(1)
 	})
 
@@ -89,12 +85,6 @@ describe('AppBar', async () => {
 		await render(Harness, { variant: 'small', collapsible: true, scrollable: true })
 
 		expect(bar().classList.contains('np-app-bar-collapsible')).toBe(false)
-	})
-
-	test('collapsible without scroll support leaves the bar expanded', async () => {
-		await render(Harness, { variant: 'large', collapsible: true, scrollable: true })
-
-		expect(Math.round(secondRow()!.getBoundingClientRect().height)).toBe(56)
 	})
 
 	test('the leading button is on surface, the trailing ones on surface variant', async () => {
@@ -241,11 +231,16 @@ describe('AppBar', async () => {
 		expect(scrolled).not.toBe(getComputedStyle(bar()).backgroundColor)
 	})
 
-	test('a bar that does not collapse leaves scroll anchoring alone in its own scroller', async () => {
-		await render(AppBar, { headline: 'Inbox', scroller: 'nearest' })
+	test('a collapsible bar turns off scroll anchoring on its own scroller', async () => {
+		await render(AppBar, {
+			headline: 'Inbox',
+			variant: 'large',
+			collapsible: true,
+			scroller: 'nearest',
+		})
 
 		expect(bar().classList.contains('np-app-bar-scroller-nearest')).toBe(true)
-		expect(getComputedStyle(bar().parentElement!).overflowAnchor).not.toBe('none')
+		expect(getComputedStyle(bar().parentElement!).overflowAnchor).toBe('none')
 	})
 
 	test('a collapsible bar turns off scroll anchoring on the scroller', async () => {

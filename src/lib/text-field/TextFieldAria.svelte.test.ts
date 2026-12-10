@@ -52,20 +52,6 @@ describe('TextField aria wiring', async () => {
 		expect(describedby).toMatch(/supporting-text-/)
 	})
 
-	test('names the input with the label text only', async () => {
-		await render(TextField, {
-			label: 'Name',
-			required: true,
-			supportingText: 'As on your passport',
-			prefixText: '$',
-			maxlength: 20,
-		})
-
-		const label = document.getElementById(input().getAttribute('aria-labelledby')!)!
-		expect(label.textContent!.trim()).toBe('Name')
-		expect(input().labels![0].htmlFor).toBe(input().id)
-	})
-
 	test('does not label an icon button in the start slot', async () => {
 		await render(TextField, {
 			label: 'Message',
@@ -79,7 +65,7 @@ describe('TextField aria wiring', async () => {
 		expect(input().labels).toHaveLength(1)
 	})
 
-	test('keeps a consumer id, aria-label and aria-labelledby', async () => {
+	test('keeps a consumer id and aria-labelledby', async () => {
 		await render(TextField, { label: 'Name', id: 'own-id', 'aria-labelledby': 'outside-label' })
 
 		expect(input().id).toBe('own-id')
@@ -157,13 +143,16 @@ describe('TextField aria wiring', async () => {
 		expect(describedBy(textarea())).toEqual(['Anzahl Zeichen,', '0/20'])
 	})
 
-	test('includes the asterisk in the name of a required field', async () => {
+	test('names a required field with the label and its asterisk alone', async () => {
 		await render(TextField, {
 			label: 'Name',
 			required: true,
 			supportingText: 'As on your passport',
+			prefixText: '$',
+			maxlength: 20,
 		})
 
+		// The exact name shows that the prefix, supporting text and counter stay out of it.
 		await expect.element(page.getByRole('textbox', { name: 'Name*', exact: true })).toBeVisible()
 	})
 })

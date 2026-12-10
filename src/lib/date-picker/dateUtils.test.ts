@@ -131,7 +131,7 @@ describe('locale formatting', () => {
 	it('returns twelve localised month names', () => {
 		expect(getMonthNames('en-US', 'long')[7]).toBe('August')
 		expect(getMonthNames('en-US', 'short')[7]).toBe('Aug')
-		expect(getMonthNames('de-DE', 'long')[7]).toBe('August')
+		expect(getMonthNames('de-DE', 'long')[2]).toBe('März')
 	})
 })
 

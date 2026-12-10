@@ -26,10 +26,10 @@
 		isTimeEnabled,
 		selectHourLabel = 'Select hour',
 		selectMinuteLabel = 'Select minute',
+		// The labels the spec gives: "Hour 7 of 12", "Hour 23" on a 24 hour dial, "Minute 24 of 60".
 		hourOptionLabel = (hourValue, total) =>
-			`${hourValue} ${hourValue === '1' ? 'hour' : 'hours'} of ${total}`,
-		minuteOptionLabel = (minuteValue, total) =>
-			`${minuteValue} ${minuteValue === '1' ? 'minute' : 'minutes'} of ${total}`,
+			total === 24 ? `Hour ${hourValue}` : `Hour ${hourValue} of ${total}`,
+		minuteOptionLabel = (minuteValue, total) => `Minute ${minuteValue} of ${total}`,
 		onselect,
 		onselectionend,
 		...attributes
@@ -91,7 +91,8 @@
 			})
 		}
 		const positions = Math.floor(MINUTES_IN_HOUR / step)
-		const total = positions
+		// Out of 60 whatever the step, since a minute is read against the hour.
+		const total = MINUTES_IN_HOUR
 		return Array.from({ length: positions }, (_, index) => {
 			const each = index * step
 			const minutes = hour * MINUTES_IN_HOUR + each
@@ -149,14 +150,12 @@
 
 	// Rotating to the nearest equivalent angle keeps 11 -> 12 going forwards by 30 degrees instead of
 	// spinning back 330. The running total is a plain variable so reading it creates no dependency.
+	// Running it twice for the same angle adds nothing, so it is safe in a derived.
 	let unwrapped = 0
-	let rotation = $state(0)
-
-	$effect(() => {
-		const target = handleAngle
-		const delta = ((((target - unwrapped) % FULL_CIRCLE) + FULL_CIRCLE * 1.5) % FULL_CIRCLE) - 180
-		unwrapped += delta
-		rotation = unwrapped
+	let rotation = $derived.by(() => {
+		unwrapped +=
+			((((handleAngle - unwrapped) % FULL_CIRCLE) + FULL_CIRCLE * 1.5) % FULL_CIRCLE) - 180
+		return unwrapped
 	})
 
 	const geometry = () => {
@@ -361,7 +360,7 @@
 		border-radius: var(--np-time-picker-clock-dial-container-shape, var(--np-shape-corner-full));
 		background-color: var(
 			--np-time-picker-clock-dial-container-color,
-			var(--np-color-surface-container-highest)
+			var(--np-color-surface-container-lowest)
 		);
 		touch-action: none;
 		-webkit-tap-highlight-color: transparent;

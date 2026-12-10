@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { HOURS_IN_DAY, MINUTES_IN_HOUR } from '#lib/date-picker/timeUtils.js'
 	import { customValidity } from '#lib/validity.js'
+	import './timeField.css'
 	import type { TimeInputsProps } from './internalTypes.js'
 
 	let {
@@ -74,112 +75,52 @@
 </script>
 
 <div {...attributes} class={['np-time-inputs', attributes.class]}>
-	<div class="np-time-input-field">
-		<div class={['np-time-input', hourInvalid && 'np-invalid']}>
-			<input
-				{@attach customValidity(hourInvalid ? invalidTimeMessage : '')}
-				type="text"
-				inputmode="numeric"
-				autocomplete="off"
-				maxlength="2"
-				{disabled}
-				aria-label={hourLabel}
-				aria-invalid={hourInvalid ? 'true' : undefined}
-				value={hourText}
-				oninput={handleHourInput}
-				onfocus={(event) => event.currentTarget.select()}
-				onblur={() => (hourTyped = undefined)}
-			/>
-		</div>
-		<div class="np-time-input-support">{hourLabel}</div>
+	<div class={['np-time-field', 'np-time-input', hourInvalid && 'np-invalid']}>
+		<input
+			{@attach customValidity(hourInvalid ? invalidTimeMessage : '')}
+			type="text"
+			inputmode="numeric"
+			autocomplete="off"
+			maxlength="2"
+			{disabled}
+			aria-label={hourLabel}
+			aria-invalid={hourInvalid ? 'true' : undefined}
+			value={hourText}
+			oninput={handleHourInput}
+			onfocus={(event) => event.currentTarget.select()}
+			onblur={() => (hourTyped = undefined)}
+		/>
 	</div>
 
-	<div class="np-time-inputs-separator" aria-hidden="true">:</div>
+	<div class="np-time-separator" aria-hidden="true">:</div>
 
-	<div class="np-time-input-field">
-		<div class={['np-time-input', minuteInvalid && 'np-invalid']}>
-			<input
-				bind:this={minuteElement}
-				{@attach customValidity(minuteInvalid ? invalidTimeMessage : '')}
-				type="text"
-				inputmode="numeric"
-				autocomplete="off"
-				maxlength="2"
-				{disabled}
-				aria-label={minuteLabel}
-				aria-invalid={minuteInvalid ? 'true' : undefined}
-				value={minuteText}
-				oninput={handleMinuteInput}
-				onfocus={(event) => event.currentTarget.select()}
-				onblur={() => (minuteTyped = undefined)}
-			/>
-		</div>
-		<div class="np-time-input-support">{minuteLabel}</div>
+	<div class={['np-time-field', 'np-time-input', minuteInvalid && 'np-invalid']}>
+		<input
+			bind:this={minuteElement}
+			{@attach customValidity(minuteInvalid ? invalidTimeMessage : '')}
+			type="text"
+			inputmode="numeric"
+			autocomplete="off"
+			maxlength="2"
+			{disabled}
+			aria-label={minuteLabel}
+			aria-invalid={minuteInvalid ? 'true' : undefined}
+			value={minuteText}
+			oninput={handleMinuteInput}
+			onfocus={(event) => event.currentTarget.select()}
+			onblur={() => (minuteTyped = undefined)}
+		/>
 	</div>
 </div>
 
 <style>
 	.np-time-inputs {
 		display: flex;
-		align-items: flex-start;
-	}
-
-	.np-time-inputs-separator {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-sizing: border-box;
-		width: 1.5rem;
-		height: 4.5rem;
-		flex: none;
-		font-size: 3.5rem;
-		line-height: 4rem;
-		color: var(--np-time-picker-time-selector-separator-color, var(--np-color-on-surface));
-	}
-
-	.np-time-input-field {
-		display: flex;
-		flex-direction: column;
-		flex: none;
+		align-items: stretch;
 	}
 
 	.np-time-input {
-		box-sizing: border-box;
-		width: var(--np-time-picker-time-selector-container-width, var(--_time-field-width, 6rem));
-		height: 4.5rem;
 		overflow: hidden;
-		border: 1px solid transparent;
-		border-radius: var(
-			--np-time-picker-time-selector-container-shape,
-			var(--np-shape-corner-small)
-		);
-		background-color: var(
-			--np-time-picker-time-selector-unselected-container-color,
-			var(--np-color-surface-container-highest)
-		);
-	}
-
-	.np-time-input:hover {
-		--_state: color-mix(in srgb, var(--np-color-on-surface) 8%, transparent);
-		background-image: linear-gradient(var(--_state), var(--_state));
-	}
-
-	.np-time-input:focus-within {
-		--_state: color-mix(
-			in srgb,
-			var(--np-time-picker-time-selector-selected-label-color, var(--np-color-on-primary-container))
-				8%,
-			transparent
-		);
-		border-color: var(--np-color-primary);
-		background-color: var(
-			--np-time-picker-time-selector-selected-container-color,
-			var(--np-color-primary-container)
-		);
-	}
-
-	.np-time-input.np-invalid {
-		border-color: var(--np-color-error);
 	}
 
 	.np-time-input input {
@@ -193,50 +134,16 @@
 		outline: none;
 		text-align: center;
 		background: none;
-		font-size: 3.5rem;
-		line-height: 4rem;
+		color: inherit;
 		font-variant-numeric: tabular-nums;
-		caret-color: var(--np-color-primary);
-		color: var(--np-time-picker-time-selector-unselected-label-color, var(--np-color-on-surface));
-	}
-
-	.np-time-input:focus-within input {
-		color: var(
-			--np-time-picker-time-selector-selected-label-color,
-			var(--np-color-on-primary-container)
-		);
+		caret-color: currentColor;
 	}
 
 	.np-time-input input:disabled {
 		color: color-mix(in srgb, var(--np-color-on-surface) 38%, transparent);
 	}
 
-	.np-time-input-support {
-		margin-top: 0.25rem;
-		font-size: 0.75rem;
-		line-height: 1rem;
-		color: var(--np-color-on-surface-variant);
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.np-time-input,
-		.np-time-input input {
-			transition:
-				background-color var(--np-motion-expressive-default-effects),
-				border-color var(--np-motion-expressive-fast-effects),
-				color var(--np-motion-expressive-default-effects);
-		}
-	}
-
 	@media (forced-colors: active) {
-		.np-time-input {
-			border-color: CanvasText;
-		}
-
-		.np-time-input:focus-within {
-			border-color: Highlight;
-		}
-
 		.np-time-input input:disabled {
 			color: GrayText;
 		}

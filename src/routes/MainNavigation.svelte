@@ -182,6 +182,12 @@
 />
 <NavigationDrawerItem
 	onclick={onclose}
+	label="Scroll fields"
+	href="/components/scroll-field"
+	selected={page.url.pathname === '/components/scroll-field'}
+/>
+<NavigationDrawerItem
+	onclick={onclose}
 	label="Search"
 	href="/components/search"
 	selected={page.url.pathname === '/components/search'}

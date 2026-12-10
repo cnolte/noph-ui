@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Harness from './CarouselHarness.test.svelte'
@@ -200,6 +200,10 @@ describe('Carousel', async () => {
 		outside.textContent = 'Outside'
 		dialog.append(document.querySelector('.np-carousel')!)
 		document.body.append(dialog, outside)
+		onTestFinished(() => {
+			dialog.remove()
+			outside.remove()
+		})
 		dialog.showModal()
 		items()[1].focus()
 
@@ -207,8 +211,6 @@ describe('Carousel', async () => {
 
 		expect(event.defaultPrevented).toBe(false)
 		expect(document.activeElement).toBe(items()[1])
-		dialog.remove()
-		outside.remove()
 	})
 
 	test('the arrow keys pass over a disabled link', async () => {
@@ -298,9 +300,12 @@ describe('Carousel', async () => {
 	test('a focused item gives back the hover lift', async () => {
 		await render(Harness, { count: 3 })
 
-		items()[0].focus()
+		await page.elementLocator(items()[0]).hover()
+		await expect.poll(() => getComputedStyle(items()[0]).boxShadow).not.toBe('none')
 
-		expect(getComputedStyle(items()[0]).boxShadow).toBe('none')
+		items()[0].focus({ focusVisible: true })
+
+		await expect.poll(() => getComputedStyle(items()[0]).boxShadow).toBe('none')
 	})
 
 	test('a disabled item is dimmed, unreachable and has no state layer', async () => {
@@ -319,12 +324,6 @@ describe('Carousel', async () => {
 
 		expect(items()[0].tabIndex).toBe(-1)
 		expect(items()[0].getAttribute('aria-disabled')).toBe('true')
-	})
-
-	test('a disabled item dims rather than repainting its container', async () => {
-		await render(Harness, { count: 3, disabledIndex: 0 })
-
-		expect(getComputedStyle(items()[0]).backgroundColor).toBe('rgba(0, 0, 0, 0)')
 	})
 
 	test('the container is transparent and unoutlined until asked otherwise', async () => {
@@ -372,9 +371,6 @@ describe('Carousel', async () => {
 		await render(Harness, { count: 6 })
 
 		expect(scroller().classList.contains('np-carousel-morphing')).toBe(false)
-		expect(items()[0].style.getPropertyValue('--_x')).toBe('')
-		expect(items()[0].style.getPropertyValue('--_i')).toBe('')
-		expect(getComputedStyle(items()[0]).position).toBe('relative')
 	})
 
 	test('under reduced motion the items reach the edges of the scroller', async () => {

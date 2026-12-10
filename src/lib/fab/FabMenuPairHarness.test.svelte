@@ -11,11 +11,7 @@
 		{#snippet icon()}<Icon>add</Icon>{/snippet}
 		<Button role="menuitem" variant="tonal">One</Button>
 	</FabMenu>
-	<FabMenu
-		label="Second"
-		variant="tertiary"
-		style="--np-tonal-button-container-color: var(--np-color-tertiary-container)"
-	>
+	<FabMenu label="Second" style="--np-tonal-button-container-color: rgb(1, 2, 3)">
 		{#snippet icon()}<Icon>add</Icon>{/snippet}
 		<Button role="menuitem" variant="tonal">Two</Button>
 	</FabMenu>

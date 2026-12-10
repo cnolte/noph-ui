@@ -49,4 +49,10 @@ describe('Badge label', async () => {
 
 		expect(document.querySelector('.np-badge-label')!.textContent!.trim()).toBe('999')
 	})
+
+	test('leaves text alone, even when it is long', async () => {
+		await render(Harness, { label: 'New in 2026' })
+
+		expect(document.querySelector('.np-badge-label')!.textContent!.trim()).toBe('New in 2026')
+	})
 })

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
-	import { pressMorph } from '#lib/press.svelte.js'
+	import { PressMorph } from '#lib/press.svelte.js'
 	import CircularProgress from '#lib/progress/CircularProgress.svelte'
 	import Ripple from '#lib/ripple/Ripple.svelte'
 	import Tooltip from '#lib/tooltip/Tooltip.svelte'
@@ -49,7 +49,7 @@
 		isSelected ? (shape === 'square' ? 'round' : 'square') : loading ? 'square' : shape,
 	)
 
-	const morph = pressMorph()
+	const morph = new PressMorph()
 
 	const handlePress = () => {
 		if (disabled || loading) return

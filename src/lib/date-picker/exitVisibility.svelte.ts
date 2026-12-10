@@ -1,32 +1,42 @@
 import { afterExit } from '#lib/animation.js'
 
-export const exitVisibility = () => {
-	let visible = $state(false)
-	let pending: { cancel: () => void; onDone?: () => void } | undefined
+interface PendingExit {
+	cancel: () => void
+	onDone?: () => void
+}
 
-	$effect(() => () => pending?.cancel())
+/** Keeps a picker's content drawn while its container plays the exit animation. */
+export class ExitVisibility {
+	// Only `show` and a finished exit change it.
+	#visible = $state(false)
+	#pending: PendingExit | undefined
 
-	return {
-		get visible() {
-			return visible
-		},
-		show: () => {
-			// Opened again while the last close still animates: its cleanup runs now, so the new
-			// opening starts from the state a finished close leaves.
-			const unfinished = pending
-			pending = undefined
-			unfinished?.cancel()
-			unfinished?.onDone?.()
-			visible = true
-		},
-		scheduleExit: (element: Element | undefined, onDone?: () => void) => {
-			const exit: NonNullable<typeof pending> = { cancel: () => {}, onDone }
-			pending = exit
-			exit.cancel = afterExit(element, () => {
-				if (pending === exit) pending = undefined
-				visible = false
-				onDone?.()
-			})
-		},
+	// Create it while the component initialises, so an exit still running stops when it unmounts.
+	constructor() {
+		$effect(() => () => this.#pending?.cancel())
+	}
+
+	get visible() {
+		return this.#visible
+	}
+
+	show() {
+		// Opened again while the last close still animates: its cleanup runs now, so the new
+		// opening starts from the state a finished close leaves.
+		const unfinished = this.#pending
+		this.#pending = undefined
+		unfinished?.cancel()
+		unfinished?.onDone?.()
+		this.#visible = true
+	}
+
+	scheduleExit(element: Element | undefined, onDone?: () => void) {
+		const exit: PendingExit = { cancel: () => {}, onDone }
+		this.#pending = exit
+		exit.cancel = afterExit(element, () => {
+			if (this.#pending === exit) this.#pending = undefined
+			this.#visible = false
+			onDone?.()
+		})
 	}
 }

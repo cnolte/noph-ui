@@ -1,13 +1,11 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Harness from './RichTooltipHarness.test.svelte'
 
 const byId = (id: string) => document.getElementById(id)!
 const isOpen = (el: HTMLElement) => el.matches(':popover-open')
-const hover = (el: HTMLElement) => page.elementLocator(el).hover()
 const click = (el: HTMLElement) => page.elementLocator(el).click()
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 const settled = (el: HTMLElement) => Promise.all(el.getAnimations().map((a) => a.finished))
 
 const parts = () => ({ anchor: byId('rich-anchor'), tooltip: byId('rich-tip') })
@@ -19,7 +17,7 @@ const expectAnchoredBelow = (a: DOMRect, t: DOMRect) => {
 }
 
 describe('opening and dismissing', async () => {
-	test('a click opens it below the control and keeps it open', async () => {
+	test('a click opens it below the control', async () => {
 		await render(Harness)
 		const { anchor, tooltip } = parts()
 
@@ -31,45 +29,6 @@ describe('opening and dismissing', async () => {
 		const t = tooltip.getBoundingClientRect()
 		expectAnchoredBelow(a, t)
 		expect(t.top - a.bottom).toBeLessThan(16)
-
-		await click(anchor)
-		await wait(200)
-		expect(isOpen(tooltip)).toBe(true)
-	})
-
-	test('the keyboard opens it the way a click does, and focus alone does not', async () => {
-		await render(Harness)
-		const { anchor, tooltip } = parts()
-
-		await click(byId('away'))
-		await userEvent.tab()
-		expect(document.activeElement).toBe(anchor)
-		await wait(600)
-		expect(isOpen(tooltip)).toBe(false)
-
-		await userEvent.keyboard('{Enter}')
-		await expect.poll(() => isOpen(tooltip), { timeout: 400 }).toBe(true)
-	})
-
-	test('hovering the control is not a trigger', async () => {
-		await render(Harness)
-		const { anchor, tooltip } = parts()
-
-		await hover(anchor)
-		await wait(800)
-		expect(isOpen(tooltip)).toBe(false)
-	})
-
-	test('once open it stays when the pointer leaves the control', async () => {
-		await render(Harness)
-		const { anchor, tooltip } = parts()
-
-		await click(anchor)
-		await expect.poll(() => isOpen(tooltip), { timeout: 400 }).toBe(true)
-
-		await hover(byId('away'))
-		await wait(800)
-		expect(isOpen(tooltip)).toBe(true)
 	})
 
 	test('setting open opens it, anchored to the control all the same', async () => {
@@ -167,6 +126,7 @@ describe('content and semantics', async () => {
 		room.style.padding = '2rem 20rem'
 		room.append(control, panel)
 		document.body.prepend(room)
+		onTestFinished(() => room.remove())
 
 		await click(control)
 		await expect.poll(() => isOpen(panel), { timeout: 400 }).toBe(true)

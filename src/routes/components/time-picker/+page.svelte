@@ -8,16 +8,18 @@
 	import ClockDialOnlySource from './demos/ClockDialOnly.svelte?raw'
 	import ClockFormat from './demos/ClockFormat.svelte'
 	import ClockFormatSource from './demos/ClockFormat.svelte?raw'
-	import DialAndInput from './demos/DialAndInput.svelte'
-	import DialAndInputSource from './demos/DialAndInput.svelte?raw'
 	import FormsAndValidation from './demos/FormsAndValidation.svelte'
 	import FormsAndValidationSource from './demos/FormsAndValidation.svelte?raw'
+	import Inline from './demos/Inline.svelte'
+	import InlineSource from './demos/Inline.svelte?raw'
 	import Layout from './demos/Layout.svelte'
 	import LayoutSource from './demos/Layout.svelte?raw'
 	import Localisation from './demos/Localisation.svelte'
 	import LocalisationSource from './demos/Localisation.svelte?raw'
 	import MinuteStep from './demos/MinuteStep.svelte'
 	import MinuteStepSource from './demos/MinuteStep.svelte?raw'
+	import Modes from './demos/Modes.svelte'
+	import ModesSource from './demos/Modes.svelte?raw'
 	import OpeningItYourself from './demos/OpeningItYourself.svelte'
 	import OpeningItYourselfSource from './demos/OpeningItYourself.svelte?raw'
 	import ReactingToChange from './demos/ReactingToChange.svelte'
@@ -32,16 +34,17 @@
 	<title>Time pickers - Material 3 time picker for Svelte - Noph UI</title>
 	<meta
 		name="description"
-		content="The Material 3 time picker for Svelte: a clock dial you can drag, a typed input mode, 12 and 24 hour clocks, vertical and horizontal layouts, and a docked text field variant."
+		content="The Material 3 Expressive time picker for Svelte: scroll fields, a clock dial you can drag, a typed input mode, 12 and 24 hour clocks, an inline picker, a modal and a docked text field variant."
 	/>
 </svelte:head>
 
 <h1>Time pickers</h1>
 <p>
-	A time picker asks for a time of day. Drag the handle around the clock dial, or switch to input
-	mode and type it. <code>DockedTimePicker</code> shows it in a popover under a text field,
+	A time picker asks for a time of day. Swipe the hour and the minute on two scroll fields, drag the
+	handle around a clock dial, or type the time. <code>TimePicker</code> sits inline in the page,
+	<code>DockedTimePicker</code> shows it in a popover under a text field,
 	<code>TimePickerDialog</code> shows it in a modal, and <code>ClockDial</code> is the dial alone for
-	your own layout.
+	your own layout. The pickers follow M3 Expressive.
 </p>
 <p>
 	<code>value</code> is an <code>HH:mm</code> string on a 24 hour clock, whatever clock is shown, so
@@ -53,9 +56,9 @@
 
 <h2 id="usage">Usage<a href="#usage" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
-	<code>value</code> is bindable and stays in sync with typing and with the dial. A pick in the
+	<code>value</code> is bindable and stays in sync with typing and with the panel. A pick in the
 	panel is pending until <code>OK</code> confirms it. <code>Cancel</code> discards it and keeps the previous
-	value.
+	value. The docked panel opens on the scroll fields.
 </p>
 <p>
 	The text field accepts a time typed in the locale's format, and the supporting text shows that
@@ -67,23 +70,52 @@
 </DemoContainer>
 <Code value={UsageSource} />
 
-<h2 id="the-dial-and-the-input">
-	The dial and the input<a href="#the-dial-and-the-input" aria-hidden="true" tabindex="-1">#</a>
-</h2>
+<h2 id="inline">Inline<a href="#inline" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
-	Both pickers have a toggle in the bottom left that swaps the dial for two number fields.
-	<code>mode</code> is bindable, so a page can choose which one opens. The dial is faster for a
-	rough time on a touch screen. The input mode is faster for an exact time, and it works without a
-	pointer. Set <code>modeToggle</code> to <code>false</code> to keep only one mode.
+	<code>TimePicker</code> has no container and no <code>OK</code> or <code>Cancel</code>. Every
+	change is the value at once, so it suits a form or a settings page where the time is always on
+	screen. Its fields are at least 140dp tall and fill the width they get, never narrower than 100dp.
+	The AM and PM buttons are 40dp tall, with the mode toggle under them.
 </p>
 <p>
-	Tapping the hour ring moves on to the minute automatically. With the keyboard, focus stays on the
-	hour, so you can still adjust it after choosing it.
+	It shows the scroll fields or the typed fields. The dial is left out, because the spec keeps it to
+	modals, and <code>mode="dial"</code> does not type check. The picker is a group named
+	<code>'Select time'</code>. Pass <code>aria-label</code> for a name of your own.
 </p>
 <DemoContainer>
-	<DialAndInput />
+	<Inline />
 </DemoContainer>
-<Code value={DialAndInputSource} />
+<Code value={InlineSource} />
+
+<h2 id="modes">Modes<a href="#modes" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>
+	<code>mode</code> is bindable and picks what the panel shows:
+</p>
+<ul>
+	<li>
+		<code>'scroll'</code>: two
+		<a class="link" href={resolve('/components/scroll-field')}>scroll fields</a> that loop round. Swipe,
+		scroll with a wheel, drag with a mouse or use the arrow keys.
+	</li>
+	<li>
+		<code>'input'</code>: two text fields for the hour and the minute. It is the fastest way to an
+		exact time and works without a pointer.
+	</li>
+	<li>
+		<code>'dial'</code>: a clock dial, only in <code>TimePickerDialog</code> and
+		<code>DockedTimePicker</code>. A tap on an hour moves on to the minute.
+	</li>
+</ul>
+<p>
+	The toggle in the bottom left goes to the typed fields with a keyboard icon, and back to the mode
+	the picker came from with a clock or a swipe icon. Set <code>modeToggle</code> to
+	<code>false</code> to keep one mode. <code>TimePickerDialog</code> opens on the dial by default,
+	<code>DockedTimePicker</code> and <code>TimePicker</code> on the scroll fields.
+</p>
+<DemoContainer>
+	<Modes />
+</DemoContainer>
+<Code value={ModesSource} />
 
 <h2 id="12-and-24-hour-clocks">
 	12 and 24 hour clocks<a href="#12-and-24-hour-clocks" aria-hidden="true" tabindex="-1">#</a>
@@ -95,8 +127,9 @@
 <p>
 	The 24 hour dial has two rings: <code>00</code> to <code>11</code> on the outside and
 	<code>12</code> to <code>23</code> on the inside. The distance from the centre picks the ring, so every
-	hour is one gesture away. Without a period selector, the hour and minute fields of the dial widen from
-	96dp to 114dp, as the spec asks. The fields of the input mode stay 96dp.
+	hour is one gesture away. The hour and minute fields are 100 by 120dp. Above the vertical dial, without
+	the AM and PM buttons, they share the dial's width, 132dp each. A 24 hour scroll or input modal keeps
+	its 100dp fields and is 240dp wide.
 </p>
 <DemoContainer>
 	<ClockFormat />
@@ -134,10 +167,27 @@
 
 <h2 id="layout">Layout<a href="#layout" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
-	<code>layout</code> is <code>'auto'</code> by default. The dialog stacks the fields above the
-	dial, and switches to the wide layout in a short landscape window, where a 256dp dial under a row
-	of fields would not fit. <code>'vertical'</code> and <code>'horizontal'</code> fix the layout. The horizontal
-	layout puts the fields and a 216 by 38dp period selector next to the dial instead of above it.
+	<code>layout</code> is <code>'auto'</code> by default and follows the adaptive design of the spec, so
+	the dial never has to scroll:
+</p>
+<ul>
+	<li>From a window width of 840px, the M3 expanded size, the dial goes horizontal.</li>
+	<li>Below that it stays vertical, as long as the window is at least 536px tall.</li>
+	<li>In a shorter window it goes horizontal, which needs 440px of height and 604px of width.</li>
+	<li>
+		Where neither fits, as on a small phone in landscape or a page zoomed in far, the scroll fields
+		stand in for the dial. <code>mode</code> stays <code>'dial'</code>, so the dial comes back once
+		the window has room.
+	</li>
+</ul>
+<p>
+	<code>'vertical'</code> and <code>'horizontal'</code> fix the layout and always keep the dial. The horizontal
+	layout puts the fields next to the dial, 52dp apart and centred on it, with the AM and PM buttons side
+	by side under the fields. It only applies to the dial. The scroll and typed fields always stack.
+</p>
+<p>
+	The modal is 304dp wide with 12dp of padding, and 24dp in the wide dial layout. The action row is
+	8dp under the scroll and typed fields, 12dp under the vertical dial and 24dp in the wide layout.
 </p>
 <DemoContainer>
 	<Layout />
@@ -154,9 +204,9 @@
 	the same markup.
 </p>
 <p>
-	The two number fields in input mode always use plain digits, because a locale's own numerals do
-	not round trip through a number keyboard. Every label is a prop, so a translated app can replace
-	all of them.
+	The two text fields in input mode always use plain digits, because a locale's own numerals do not
+	round trip through a number keyboard. Every label is a prop, so a translated app can replace all
+	of them.
 </p>
 <DemoContainer>
 	<Localisation />
@@ -199,7 +249,8 @@
 	Opening it yourself<a href="#opening-it-yourself" aria-hidden="true" tabindex="-1">#</a>
 </h2>
 <p>
-	Both pickers export <code>show()</code> and <code>close()</code>, reachable through
+	<code>TimePickerDialog</code> and <code>DockedTimePicker</code> export <code>show()</code> and
+	<code>close()</code>, reachable through
 	<code>bind:this</code>. <code>open</code> is bindable in both directions, so it updates when the
 	panel closes by <kbd>Esc</kbd> or a click outside.
 </p>
@@ -214,7 +265,8 @@
 <p>
 	<code>onchange</code> reports every pending change while the panel is open, so a page can preview
 	a time before it is confirmed. <code>onconfirm</code> fires once, on <code>OK</code>, with the
-	committed value. <code>oncancel</code> fires when the panel is dismissed.
+	committed value. <code>oncancel</code> fires when the panel is dismissed. On the inline
+	<code>TimePicker</code>, <code>onchange</code> reports the new value itself.
 </p>
 <DemoContainer>
 	<ReactingToChange />
@@ -223,9 +275,13 @@
 
 <h2 id="theming">Theming<a href="#theming" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
-	Colours and shapes come from the theme. Each part also has a custom property for cases the theme
-	does not cover. Set them on the picker. They inherit into the dial, the fields and the period
-	selector. The docked variant's text field also takes every
+	The defaults come from the time picker tokens of the spec. Colours and shapes come from the theme.
+	Each part also has a custom property for cases the theme does not cover. Set them on the picker.
+	They inherit into the dial, the fields and the AM and PM buttons. The scroll fields also take
+	every
+	<a class="link" href="{resolve('/components/scroll-field')}#theming">
+		<code>--np-scroll-field-*</code> token
+	</a>. The docked variant's text field also takes every
 	<a class="link" href="{resolve('/components/text-field')}#theming">
 		<code>--np-text-field-*</code> token
 	</a>.
@@ -239,66 +295,110 @@
 	</thead>
 	<tbody>
 		<tr>
-			<td><code>--np-time-picker-headline-color</code></td>
-			<td><code>--np-color-on-surface-variant</code></td>
-		</tr>
-		<tr>
-			<td><code>--np-time-picker-time-selector-container-shape</code></td>
-			<td><code>--np-shape-corner-small</code></td>
-		</tr>
-		<tr>
-			<td><code>--np-time-picker-period-selector-height</code></td>
-			<td><code>5rem</code> (80dp), <code>4.5rem</code> (72dp) in input mode</td>
+			<td><code>--np-time-picker-container-color</code></td>
+			<td><code>--np-color-surface-container</code>, the modal</td>
 		</tr>
 		<tr>
 			<td><code>--np-time-picker-time-selector-container-width</code></td>
-			<td>
-				<code>6rem</code> (96dp), <code>7.125rem</code> (114dp) on a vertical 24 hour dial
-			</td>
+			<td><code>6.25rem</code> (100dp), the least width the fields take</td>
 		</tr>
 		<tr>
-			<td><code>--np-time-picker-time-selector-selected-container-color</code></td>
-			<td><code>--np-color-primary-container</code></td>
+			<td><code>--np-time-picker-time-selector-container-height</code></td>
+			<td><code>7.5rem</code> (120dp), <code>8.75rem</code> (140dp) inline</td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-time-selector-container-shape</code></td>
+			<td><code>--np-shape-corner-large</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-time-selector-container-color</code></td>
+			<td><code>--np-color-surface-container-lowest</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-time-selector-label-color</code></td>
+			<td><code>--np-color-on-surface</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-time-selector-label-size</code></td>
+			<td><code>3.5625rem</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-time-selector-label-line-height</code></td>
+			<td><code>4rem</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-time-selector-selected-outline-color</code></td>
+			<td><code>--np-color-primary</code>, the field being edited</td>
 		</tr>
 		<tr>
 			<td><code>--np-time-picker-time-selector-selected-label-color</code></td>
-			<td><code>--np-color-on-primary-container</code></td>
+			<td><code>--np-color-primary</code></td>
 		</tr>
 		<tr>
-			<td><code>--np-time-picker-time-selector-unselected-container-color</code></td>
-			<td><code>--np-color-surface-container-highest</code></td>
+			<td><code>--np-time-picker-time-selector-error-outline-color</code></td>
+			<td><code>--np-color-error</code></td>
 		</tr>
 		<tr>
-			<td><code>--np-time-picker-time-selector-unselected-label-color</code></td>
-			<td><code>--np-color-on-surface</code></td>
+			<td><code>--np-time-picker-time-selector-error-container-color</code></td>
+			<td><code>--np-color-error-container</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-time-selector-error-label-color</code></td>
+			<td><code>--np-color-on-error-container</code></td>
 		</tr>
 		<tr>
 			<td><code>--np-time-picker-time-selector-separator-color</code></td>
 			<td><code>--np-color-on-surface</code></td>
 		</tr>
 		<tr>
-			<td><code>--np-time-picker-period-selector-container-shape</code></td>
-			<td><code>--np-shape-corner-small</code></td>
+			<td><code>--np-time-picker-period-selector-width</code></td>
+			<td><code>3.5rem</code> (56dp), the free width in the wide layout</td>
 		</tr>
 		<tr>
-			<td><code>--np-time-picker-period-selector-outline-color</code></td>
-			<td><code>--np-color-outline</code></td>
+			<td><code>--np-time-picker-period-selector-height</code></td>
+			<td><code>3.5rem</code> (56dp), <code>2.5rem</code> (40dp) inline and in the wide layout</td>
 		</tr>
 		<tr>
-			<td><code>--np-time-picker-period-selector-selected-container-color</code></td>
-			<td><code>--np-color-tertiary-container</code></td>
+			<td><code>--np-time-picker-period-selector-gap</code></td>
+			<td><code>0.5rem</code>, <code>1rem</code> side by side</td>
 		</tr>
 		<tr>
-			<td><code>--np-time-picker-period-selector-selected-label-color</code></td>
-			<td><code>--np-color-on-tertiary-container</code></td>
+			<td><code>--np-time-picker-period-selector-unselected-container-shape</code></td>
+			<td>half the height, fully round</td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-period-selector-unselected-container-color</code></td>
+			<td><code>--np-color-surface-container-lowest</code></td>
 		</tr>
 		<tr>
 			<td><code>--np-time-picker-period-selector-unselected-label-color</code></td>
-			<td><code>--np-color-on-surface</code></td>
+			<td><code>--np-color-on-surface-variant</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-period-selector-selected-container-shape</code></td>
+			<td>
+				<code>--np-shape-corner-large</code>, <code>--np-shape-corner-medium</code> inline and in the
+				wide layout
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-period-selector-selected-container-color</code></td>
+			<td><code>--np-color-primary-container</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-period-selector-selected-label-color</code></td>
+			<td><code>--np-color-on-primary-container</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-time-picker-period-selector-pressed-container-shape</code></td>
+			<td>
+				<code>--np-shape-corner-medium</code>, <code>--np-shape-corner-small</code> inline and in the
+				wide layout
+			</td>
 		</tr>
 		<tr>
 			<td><code>--np-time-picker-clock-dial-container-color</code></td>
-			<td><code>--np-color-surface-container-highest</code></td>
+			<td><code>--np-color-surface-container-lowest</code></td>
 		</tr>
 		<tr>
 			<td><code>--np-time-picker-clock-dial-container-shape</code></td>
@@ -372,8 +472,21 @@
 		</tr>
 		<tr>
 			<td>Hour and minute fields</td>
-			<td>Cross-fade the selected container and label</td>
-			<td><code>--np-motion-expressive-default-effects</code></td>
+			<td>Fade the outline, the container and the label</td>
+			<td>
+				<code>--np-motion-expressive-fast-effects</code>,
+				<code>--np-motion-expressive-default-effects</code>
+			</td>
+		</tr>
+		<tr>
+			<td>Scroll fields</td>
+			<td>Scroll smoothly to the value a key or a click picks</td>
+			<td>the browser's smooth scrolling</td>
+		</tr>
+		<tr>
+			<td>Panel on a switch of mode</td>
+			<td>Morphs to its new size, the dial scales in</td>
+			<td><code>--np-motion-expressive-default-spatial</code></td>
 		</tr>
 		<tr>
 			<td>Modal and scrim</td>
@@ -384,8 +497,8 @@
 </table>
 <p>
 	All transitions only run under <code>prefers-reduced-motion: no-preference</code>. With reduced
-	motion, the handle jumps straight to its new angle. Under <code>forced-colors: active</code> the dial
-	uses explicit colours.
+	motion, the handle jumps straight to its new angle and the scroll fields jump to their value.
+	Under <code>forced-colors: active</code> the dial uses explicit colours.
 </p>
 
 <h2 id="accessibility">
@@ -404,6 +517,12 @@
 	The dial reads the pointer position, not the numbers, so the numbers are not pointer targets. This
 	makes the <strong>input mode the path for anyone not using a pointer</strong>, which is why the
 	toggle is on by default. Think twice before turning it off with <code>modeToggle</code>.
+</p>
+<p>
+	Each scroll field is a <code>role="spinbutton"</code> named <code>'Hour'</code> or
+	<code>'Minute'</code>, with the shown number as <code>aria-valuetext</code>. <kbd>↓</kbd> goes to
+	the value below, <kbd>↑</kbd> to the value above, <kbd>PgUp</kbd> and <kbd>PgDn</kbd> five at a time,
+	and both loop round.
 </p>
 <table>
 	<thead>
@@ -425,15 +544,18 @@
 	</tbody>
 </table>
 <p>
-	The hour and minute fields are a <code>role="radiogroup"</code> of two radios, because they choose
-	which field the dial edits. Each is named with its label and its current value. The period
-	selector is a radiogroup too. In input mode the two fields are text inputs with
+	The hour and minute fields of the dial are toggle buttons with <code>aria-pressed</code>. The one
+	pressed is the one the dial edits. Each is named with its label and its current value, and
+	<kbd>Enter</kbd> or <kbd>Space</kbd> on one moves the focus into the dial. Choosing an hour with a
+	tap, a click or <kbd>Enter</kbd> moves on to the minute. The arrow keys only move through the
+	hours, so you can look around first. The AM and PM buttons are a radiogroup. In input mode the two
+	fields are text inputs with
 	<code>inputmode="numeric"</code>. A complete hour moves focus to the minute. An hour the clock
 	cannot hold is reported through <code>setCustomValidity</code> instead of being dropped.
 </p>
 <p>
-	Focus moves into the dial when a panel opens and back to the text field when the docked one
-	closes.
+	The hour field takes the focus when a panel opens, in every mode, and the focus goes back to the
+	text field when the docked one closes.
 </p>
 
 <h2 id="api">API<a href="#api" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -464,7 +586,11 @@
 <h3 id="shared-props">
 	Shared props<a href="#shared-props" aria-hidden="true" tabindex="-1">#</a>
 </h3>
-<p>Both <code>DockedTimePicker</code> and <code>TimePickerDialog</code> take these.</p>
+<p>
+	<code>TimePicker</code>, <code>DockedTimePicker</code> and <code>TimePickerDialog</code> take
+	these. <code>TimePicker</code> has no <code>OK</code> or <code>Cancel</code>, so it skips their
+	labels.
+</p>
 <table>
 	<thead>
 		<tr>
@@ -511,7 +637,7 @@
 			<td><code>modeToggle</code></td>
 			<td><code>boolean</code></td>
 			<td><code>true</code></td>
-			<td>Shows the button that swaps the dial for the typed fields.</td>
+			<td>Shows the button that swaps the panel for the typed fields and back.</td>
 		</tr>
 		<tr>
 			<td><code>issues</code></td>
@@ -556,13 +682,18 @@
 		<tr>
 			<td><code>hourOptionLabel</code> / <code>minuteOptionLabel</code></td>
 			<td><code>(value: string, total: number) =&gt; string</code></td>
-			<td><code>'3 hours of 12'</code></td>
+			<td><code>'Hour 3 of 12'</code>, <code>'Hour 15'</code>, <code>'Minute 24 of 60'</code></td>
 			<td>Accessible name of one number on the dial.</td>
 		</tr>
 		<tr>
-			<td><code>dialModeLabel</code> / <code>inputModeLabel</code></td>
+			<td>
+				<code>dialModeLabel</code> / <code>scrollModeLabel</code> / <code>inputModeLabel</code>
+			</td>
 			<td><code>string</code></td>
-			<td><code>'Toggle dial picker'</code> / <code>'Toggle input picker'</code></td>
+			<td>
+				<code>'Toggle dial picker'</code> / <code>'Toggle scroll picker'</code> /
+				<code>'Toggle input picker'</code>
+			</td>
 			<td>Accessible name of the mode toggle, named after the mode it switches to.</td>
 		</tr>
 		<tr>
@@ -575,7 +706,10 @@
 			<td><code>onchange</code></td>
 			<td><code>(value: string | undefined) =&gt; void</code></td>
 			<td>—</td>
-			<td>Fires on every pending change while the panel is open.</td>
+			<td>
+				Fires on every pending change while the panel is open. On <code>TimePicker</code>, on every
+				change of the value.
+			</td>
 		</tr>
 	</tbody>
 </table>
@@ -664,8 +798,8 @@
 		</tr>
 		<tr>
 			<td><code>mode</code></td>
-			<td><code>'dial' | 'input'</code></td>
-			<td>Which mode is on screen.</td>
+			<td><code>'scroll' | 'input' | 'dial'</code></td>
+			<td>Which mode is on screen, <code>'scroll'</code> by default.</td>
 		</tr>
 		<tr>
 			<td><code>element</code></td>
@@ -694,14 +828,15 @@
 			<td><code>'auto' | 'vertical' | 'horizontal'</code></td>
 			<td><code>'auto'</code></td>
 			<td>
-				<code>'auto'</code> turns horizontal in a short landscape window.
+				<code>'auto'</code> picks the layout from the window size, and the scroll fields when no dial
+				fits.
 			</td>
 		</tr>
 		<tr>
-			<td><code>title</code> / <code>inputTitle</code></td>
+			<td><code>aria-label</code></td>
 			<td><code>string</code></td>
-			<td><code>'Select time'</code> / <code>'Enter time'</code></td>
-			<td>Headline, one per mode.</td>
+			<td><code>'Select time'</code></td>
+			<td>The name of the modal, which has no headline.</td>
 		</tr>
 		<tr>
 			<td><code>onconfirm</code></td>
@@ -740,13 +875,71 @@
 		</tr>
 		<tr>
 			<td><code>mode</code></td>
-			<td><code>'dial' | 'input'</code></td>
-			<td>Which mode is on screen.</td>
+			<td><code>'scroll' | 'input' | 'dial'</code></td>
+			<td>Which mode is on screen, <code>'dial'</code> by default.</td>
 		</tr>
 		<tr>
 			<td><code>element</code></td>
 			<td><code>HTMLDialogElement</code></td>
 			<td>The underlying <code>dialog</code>.</td>
+		</tr>
+	</tbody>
+</table>
+
+<h3 id="timepicker">TimePicker<a href="#timepicker" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The shared props above, plus its own.</p>
+<table>
+	<thead>
+		<tr>
+			<th>Attribute</th>
+			<th>Type</th>
+			<th>Default</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><code>disabled</code></td>
+			<td><code>boolean</code></td>
+			<td><code>false</code></td>
+			<td>Turns off the fields, the AM and PM buttons and the toggle.</td>
+		</tr>
+		<tr>
+			<td><code>aria-label</code></td>
+			<td><code>string</code></td>
+			<td><code>'Select time'</code></td>
+			<td>The name of the group.</td>
+		</tr>
+	</tbody>
+</table>
+
+<h4 id="bindables-2">Bindables<a href="#bindables-2" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+	<thead>
+		<tr>
+			<th>Attribute</th>
+			<th>Type</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><code>value</code></td>
+			<td><code>string | number | null | undefined</code></td>
+			<td>
+				Selected time as <code>HH:mm</code>, written on every change. Without one the fields start
+				on the current time.
+			</td>
+		</tr>
+		<tr>
+			<td><code>mode</code></td>
+			<td><code>'scroll' | 'input'</code></td>
+			<td>Which mode is on screen, <code>'scroll'</code> by default.</td>
+		</tr>
+		<tr>
+			<td><code>element</code></td>
+			<td><code>HTMLDivElement</code></td>
+			<td>The root element of the picker.</td>
 		</tr>
 	</tbody>
 </table>

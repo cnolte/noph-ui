@@ -91,11 +91,11 @@ test('is one polite status region, named by its label', async () => {
 	expect(status.textContent).toContain('Table for two')
 })
 
-test('takes an aria-label from the caller', async () => {
+test('a caller aria-label names the status region', async () => {
 	await render(Harness, { label: 'Saved', open: true, timeout: 0, 'aria-label': 'Reservation' })
 	await expect.poll(isOpen, { timeout: 3000 }).toBe(true)
 
-	expect(surface().getAttribute('aria-label')).toBe('Reservation')
+	await expect.element(page.getByRole('status', { name: 'Reservation' })).toBeInTheDocument()
 })
 
 test('sets the message in regular weight and only the action in medium', async () => {

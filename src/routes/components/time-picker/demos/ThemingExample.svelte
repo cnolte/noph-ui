@@ -13,8 +13,10 @@
 	--np-time-picker-clock-dial-container-color="var(--np-color-tertiary-container)"
 	--np-time-picker-clock-dial-selector-color="var(--np-color-tertiary)"
 	--np-time-picker-clock-dial-selected-label-color="var(--np-color-on-tertiary)"
-	--np-time-picker-time-selector-selected-container-color="var(--np-color-tertiary-container)"
-	--np-time-picker-time-selector-selected-label-color="var(--np-color-on-tertiary-container)"
+	--np-time-picker-time-selector-selected-outline-color="var(--np-color-tertiary)"
+	--np-time-picker-time-selector-selected-label-color="var(--np-color-tertiary)"
+	--np-time-picker-period-selector-selected-container-color="var(--np-color-tertiary-container)"
+	--np-time-picker-period-selector-selected-label-color="var(--np-color-on-tertiary-container)"
 	--np-time-picker-clock-dial-size="14rem"
 />
 

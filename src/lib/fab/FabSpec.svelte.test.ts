@@ -50,16 +50,6 @@ describe('ExtendedFAB', async () => {
 })
 
 describe('FAB menu', async () => {
-	test('lists the actions top to bottom in focus order', async () => {
-		await render(Harness)
-		await userEvent.click(trigger())
-		await expect.poll(() => list().matches(':popover-open')).toBe(true)
-
-		const [album, photo, video] = items().map((i) => i.getBoundingClientRect().top)
-		expect(album).toBeLessThan(photo)
-		expect(photo).toBeLessThan(video)
-	})
-
 	test('ArrowDown on the FAB opens it on the first action, then moves down', async () => {
 		await render(Harness)
 		trigger().focus()
@@ -68,6 +58,7 @@ describe('FAB menu', async () => {
 		await expect.poll(focusedText).toBe('Album')
 		await userEvent.keyboard('{ArrowDown}')
 		expect(focusedText()).toBe('Photo')
+		expect(items().filter((i) => i.tabIndex === 0)).toHaveLength(1)
 	})
 
 	test('a letter moves to the action that starts with it', async () => {

@@ -5,6 +5,59 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.55.0]
+
+### Added
+
+- **ScrollField**: new M3 Expressive component to pick a number by swiping,
+  scrolling, dragging or with the arrow keys. Supports `loop`,
+  `isValueEnabled`, `format`, `name` and `size` (`s`, `m`, `l`).
+- **TimePicker**: new inline time picker without container or OK and Cancel.
+  `mode` `scroll` or `input`, every change applies at once.
+- **TimePickerDialog**, **DockedTimePicker**: new `scroll` mode and
+  `scrollModeLabel`.
+
+### Changed (breaking)
+
+- **Time pickers**: follow M3 Expressive only, the baseline look is gone. New
+  variables `--np-time-picker-container-color` and
+  `--np-time-picker-period-selector-pressed-container-shape`.
+- **Time pickers**: baseline theme variables removed:
+  `--np-time-picker-headline-color`,
+  `--np-time-picker-period-selector-container-shape`,
+  `--np-time-picker-period-selector-outline-color`,
+  `--np-time-picker-time-selector-selected-container-color`,
+  `--np-time-picker-time-selector-unselected-container-color`,
+  `--np-time-picker-time-selector-unselected-label-color`. Use
+  `--np-time-picker-time-selector-container-color`, `-label-color`,
+  `-selected-outline-color` and `--np-time-picker-period-selector-selected-*`
+  / `-unselected-*`.
+- **TimePickerDialog**: `title` and `inputTitle` removed, use `aria-label`
+  (default "Select time").
+- **TimePickerDialog**: `layout="auto"` picks the dial layout from the window
+  size and falls back to scroll fields when no dial fits. Set
+  `layout="vertical"` for the old layout.
+- **DockedTimePicker**: opens in `scroll` mode. Set `mode="dial"` for the dial.
+- **Time pickers**: hour and minute fields are toggle buttons
+  (`aria-pressed`), the hour field gets focus on open, and the hints under
+  the typed fields are gone.
+- **Time pickers**: choosing an hour on the dial moves on to the minute.
+- **Time pickers**: AM and PM are one tab stop, the arrow keys switch between
+  them, with left and right swapped in right-to-left layouts.
+- **ClockDial**: default labels follow the spec ("Hour 7 of 12", "Minute 24
+  of 60").
+
+### Fixed
+
+- **List**: the tab stop moves to an item that is selected from outside, not
+  only to one that was clicked.
+- **Snackbar**: an `aria-label` or `aria-labelledby` you pass now names it,
+  instead of always the label text.
+- **Carousel**: a hovered item drops its hover shadow when it gets keyboard
+  focus or is pressed.
+- **Date pickers**, **time pickers**: no longer crash during server rendering on Node 24
+  and in browsers without `Map.prototype.getOrInsertComputed`.
+
 ## [0.54.0]
 
 ### Added

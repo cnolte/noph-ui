@@ -21,9 +21,16 @@ export const rovingTabindex = (
 		currentValue?: string
 		/** Picks the current item by selector instead of `currentAttr` and `currentValue`. */
 		current?: string
+		/** The attributes `current` reads, so a change to them moves the tab stop. */
+		currentAttrs?: string[]
 	} = {},
 ): Attachment<HTMLElement> => {
-	const { currentAttr = 'aria-current', currentValue = 'page', current: currentSelector } = options
+	const {
+		currentAttr = 'aria-current',
+		currentValue = 'page',
+		current: currentSelector,
+		currentAttrs = [currentAttr],
+	} = options
 	return (node) => {
 		const getItems = () => focusableItems(node, itemSelector)
 
@@ -55,7 +62,7 @@ export const rovingTabindex = (
 		const observer = new MutationObserver(sync)
 		observer.observe(node, {
 			attributes: true,
-			attributeFilter: [currentAttr],
+			attributeFilter: currentAttrs,
 			subtree: true,
 			childList: true,
 		})

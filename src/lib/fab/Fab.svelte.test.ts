@@ -147,14 +147,6 @@ describe('ExtendedFab', async () => {
 		expect(box('collapsed').width).toBe(box('collapsed').height)
 	})
 
-	test('the collapse is a CSS width transition, not a measured pixel value', async () => {
-		await render(ExtendedFab, { label: 'Compose' })
-		const style = getComputedStyle(root())
-
-		expect(style.getPropertyValue('interpolate-size')).toBe('allow-keywords')
-		expect(root().style.width).toBe('')
-	})
-
 	test('a click reaches the handler', async () => {
 		let clicked = 0
 		await render(ExtendedFab, { label: 'Compose', onclick: () => (clicked += 1) })

@@ -81,7 +81,9 @@ describe('the carousel keyline morph', async () => {
 
 		let previous = paintedWidths()
 		let worst = 0
-		for (let offset = 3; offset <= max; offset += 3) {
+		// A keyline switching at once jumps at least 72px (small 56 to medium 128, from 12.5rem items
+		// and 3.5rem small items), while 12px of scroll moves a width by about 8px, so 32 sits between.
+		for (let offset = 12; offset <= max; offset += 12) {
 			scroller().scrollLeft = offset
 			await settle()
 			const current = paintedWidths()
@@ -91,7 +93,7 @@ describe('the carousel keyline morph', async () => {
 			previous = current
 		}
 
-		expect(worst).toBeLessThan(8)
+		expect(worst).toBeLessThan(32)
 	})
 
 	test('the gap between items holds at every scroll offset, mid-animation included', async () => {
@@ -209,16 +211,20 @@ describe('the carousel keyline morph', async () => {
 		for (const [index, left] of at().entries()) expect(left).toBeCloseTo(before[index], 1)
 	})
 
-	test('the scroller leaves snapping to the browser and adds no smooth scroll of its own', async () => {
-		await render(Harness, { count: 6 })
-		await settle()
-		expect(getComputedStyle(scroller()).scrollBehavior).toBe('auto')
-	})
-
 	test('the scrollable area matches the arrangement and holds still while scrolling', async () => {
 		await render(Harness, { count: 8, snap: false })
 		await settle()
 		const width = scroller().scrollWidth
+		const style = getComputedStyle(track())
+		const padding =
+			style.boxSizing === 'border-box'
+				? 0
+				: Number.parseFloat(style.paddingInlineStart) + Number.parseFloat(style.paddingInlineEnd)
+		const published = Number.parseFloat(scroller().style.getPropertyValue('--_track'))
+		const scrollerPadding =
+			Number.parseFloat(getComputedStyle(scroller()).paddingInlineStart) +
+			Number.parseFloat(getComputedStyle(scroller()).paddingInlineEnd)
+		expect(width).toBeCloseTo(published + padding + scrollerPadding, 0)
 
 		for (const offset of [0, 50, 150, 300, 9999]) {
 			scroller().scrollLeft = offset
@@ -227,9 +233,10 @@ describe('the carousel keyline morph', async () => {
 		}
 	})
 
-	test('focusing an item scrolls it onto a notch, centred alignment included', async () => {
-		for (const alignment of ['start', 'center'] as const) {
-			const view = await render(Harness, { count: 8, alignment })
+	test.each(['start', 'center'] as const)(
+		'focusing an item scrolls it onto a notch, %s alignment',
+		async (alignment) => {
+			await render(Harness, { count: 8, alignment })
 			await settle()
 
 			const origin = () => scroller().getBoundingClientRect().left
@@ -242,19 +249,21 @@ describe('the carousel keyline morph', async () => {
 			expect(notches.length).toBeGreaterThan(2)
 
 			items()[4].focus()
-			for (let tries = 0; tries < 300 && scroller().scrollLeft === 0; tries += 1) await frame()
-			let resting = -1
-			for (let tries = 0; tries < 300 && scroller().scrollLeft !== resting; tries += 1) {
-				resting = scroller().scrollLeft
-				await frame()
-			}
+			await expect.poll(() => scroller().scrollLeft).toBeGreaterThan(0)
+			let last = -1
+			await expect
+				.poll(async () => {
+					const settled = scroller().scrollLeft === last
+					last = scroller().scrollLeft
+					await frame()
+					return settled
+				})
+				.toBe(true)
 
-			expect(resting).toBeGreaterThan(0)
-			const nearest = Math.min(...notches.map((notch) => Math.abs(notch - resting)))
+			const nearest = Math.min(...notches.map((notch) => Math.abs(notch - last)))
 			expect(nearest).toBeLessThan(1)
-			view.unmount()
-		}
-	})
+		},
+	)
 
 	test('the notch markers stay positioned with snapping off, so focus can still reach them', async () => {
 		await render(Harness, { count: 6, snap: false })

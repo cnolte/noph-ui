@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { afterTwoFrames, morphSize } from '#lib/animation.js'
 	import Button from '#lib/button/Button.svelte'
-	import IconButton from '#lib/button/IconButton.svelte'
 	import DockedPickerField from '#lib/date-picker/DockedPickerField.svelte'
 	import {
 		formatMinutes,
@@ -13,12 +11,12 @@
 		toISOTime,
 		uses12HourClock,
 	} from '#lib/date-picker/timeUtils.js'
-	import KeyboardIcon from '#lib/icons/KeyboardIcon.svelte'
 	import ScheduleIcon from '#lib/icons/ScheduleIcon.svelte'
-	import { flushSync, onMount, tick } from 'svelte'
+	import { onMount, tick } from 'svelte'
+	import ModeToggle from './ModeToggle.svelte'
 	import TimePickerPanel from './TimePickerPanel.svelte'
-	import { timePickerState } from './timePickerState.svelte.js'
-	import type { DockedTimePickerProps, ISOTime, TimePickerMode } from './types.js'
+	import { ReturnMode, TimePickerState } from './timePickerState.svelte.js'
+	import type { DockedTimePickerProps, ISOTime } from './types.js'
 
 	let {
 		value = $bindable(),
@@ -27,7 +25,7 @@
 		type,
 		open = $bindable(false),
 		element = $bindable(),
-		mode = $bindable('dial'),
+		mode = $bindable('scroll'),
 		modeToggle = true,
 		min,
 		max,
@@ -50,6 +48,7 @@
 		hourOptionLabel,
 		minuteOptionLabel,
 		dialModeLabel = 'Toggle dial picker',
+		scrollModeLabel = 'Toggle scroll picker',
 		inputModeLabel = 'Toggle input picker',
 		openPickerLabel = 'Show time picker',
 		invalidTimeMessage = 'Enter a valid time.',
@@ -78,7 +77,7 @@
 	)
 	let fallback = $derived(parseISOTime(defaultValue))
 
-	const pending = timePickerState({
+	const pending = new TimePickerState({
 		minuteStep: () => minuteStep,
 		min: () => minMinutes,
 		max: () => maxMinutes,
@@ -94,34 +93,16 @@
 	export const show = () => field?.show()
 	export const close = () => field?.close()
 
+	let panel = $state<TimePickerPanel>()
+
+	// The panel may only mount in this update, after the menu opened.
 	const focusPanel = async () => {
 		await tick()
-		if (mode === 'input') {
-			menuElement?.querySelector<HTMLInputElement>('.np-time-input input')?.focus()
-			return
-		}
-		menuElement?.querySelector<HTMLElement>('.np-clock-dial-option[tabindex="0"]')?.focus()
+		await panel?.focusFirst()
 	}
 
-	// The dial comes in on a switch to it, not when the picker opens on it.
-	let entering = $state(false)
-	let cancelEntering: (() => void) | undefined
-
-	const setMode = async (next: TimePickerMode) => {
-		if (mode === next) return
-		cancelEntering?.()
-		morphSize(
-			menuElement?.querySelector<HTMLElement>('.np-time-picker') ?? undefined,
-			() =>
-				flushSync(() => {
-					mode = next
-					entering = next === 'dial'
-				}),
-			'--np-motion-expressive-default-spatial',
-		)
-		cancelEntering = afterTwoFrames(() => (entering = false))
-		await focusPanel()
-	}
+	// The scroll fields at first.
+	const home = new ReturnMode(() => mode, 'scroll')
 </script>
 
 <DockedPickerField
@@ -157,9 +138,9 @@
 	{/snippet}
 	<div class="np-docked-time-picker-container">
 		<TimePickerPanel
+			bind:this={panel}
 			state={pending}
 			{mode}
-			{entering}
 			hour12={clock12}
 			{minuteStep}
 			min={minMinutes}
@@ -180,17 +161,15 @@
 
 		<div class="np-docked-time-picker-actions">
 			{#if modeToggle}
-				<IconButton
-					type="button"
-					aria-label={mode === 'dial' ? inputModeLabel : dialModeLabel}
-					onclick={() => setMode(mode === 'dial' ? 'input' : 'dial')}
-				>
-					{#if mode === 'dial'}
-						<KeyboardIcon />
-					{:else}
-						<ScheduleIcon />
-					{/if}
-				</IconButton>
+				<ModeToggle
+					{mode}
+					home={home.current}
+					{inputModeLabel}
+					{dialModeLabel}
+					{scrollModeLabel}
+					ontoggle={() =>
+						panel?.switchMode(() => (mode = mode === 'input' ? home.current : 'input'))}
+				/>
 			{:else}
 				<span></span>
 			{/if}

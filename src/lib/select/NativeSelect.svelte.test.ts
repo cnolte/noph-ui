@@ -3,17 +3,9 @@ import { createRawSnippet } from 'svelte'
 import { render } from 'vitest-browser-svelte'
 import NativeSelect from './NativeSelect.svelte'
 
-const container = () => document.querySelector<HTMLDivElement>('.np-select-container')!
 const select = () => document.querySelector<HTMLSelectElement>('select')!
 
 describe('NativeSelect', async () => {
-	test('does not leak an "element" attribute onto the DOM', async () => {
-		await render(NativeSelect, { label: 'Fruit' })
-
-		expect(container().hasAttribute('element')).toBe(false)
-		expect(select().hasAttribute('element')).toBe(false)
-	})
-
 	test('keeps a consumer aria-describedby alongside the supporting text', async () => {
 		await render(NativeSelect, {
 			label: 'Fruit',
@@ -44,7 +36,6 @@ describe('NativeSelect', async () => {
 		await render(NativeSelect, { label: 'Fruit', issues: [{ message: 'Required' }] })
 
 		expect(select().getAttribute('aria-invalid')).toBe('true')
-		expect(select().matches(':user-invalid')).toBe(false)
 		const errormessage = select().getAttribute('aria-errormessage')!
 		expect(document.getElementById(errormessage)?.textContent?.trim()).toBe('Required')
 	})

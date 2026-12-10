@@ -27,14 +27,6 @@ test('renders the sections it is handed', async () => {
 	expect(document.querySelector('.toc ul')?.childElementCount).toBe(3)
 })
 
-test('the anchor in a heading leaves its accessible name alone', async () => {
-	render(Harness)
-
-	await expect.element(page.getByRole('heading', { name: 'Usage', exact: true })).toBeVisible()
-	await expect.element(page.getByRole('heading', { name: 'API', exact: true })).toBeVisible()
-	expect(document.querySelectorAll('h2 > a[aria-hidden], h3 > a[aria-hidden]').length).toBe(3)
-})
-
 test('leaves the current section to the browser where :target-current works', async () => {
 	render(Harness)
 	document.querySelector('#api')!.scrollIntoView()

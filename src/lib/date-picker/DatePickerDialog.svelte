@@ -5,7 +5,7 @@
 	import IconButton from '#lib/button/IconButton.svelte'
 	import Dialog from '#lib/dialog/Dialog.svelte'
 	import Divider from '#lib/divider/Divider.svelte'
-	import { exitVisibility } from './exitVisibility.svelte.js'
+	import { ExitVisibility } from './exitVisibility.svelte.js'
 	import ArrowDropDownIcon from '#lib/icons/ArrowDropDownIcon.svelte'
 	import CalendarToday from '#lib/icons/CalendarToday.svelte'
 	import ChevronLeftIcon from '#lib/icons/ChevronLeftIcon.svelte'
@@ -84,7 +84,7 @@
 	let confirming = false
 	let monthBeforeOpen: ISODate | undefined
 
-	const exit = exitVisibility()
+	const exit = new ExitVisibility()
 
 	let todayValue = $derived(getToday())
 	let week = $derived(firstDayOfWeek ?? getFirstDayOfWeek(locale))

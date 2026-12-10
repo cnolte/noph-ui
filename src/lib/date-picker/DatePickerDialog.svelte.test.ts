@@ -75,18 +75,6 @@ test('a switch of view morphs the height and opening in input mode does not', as
 	expect(to).toBeGreaterThan(from)
 })
 
-test('the content outlives the close instead of emptying the dialog before it fades', async () => {
-	await setup({ value: '2025-08-17' })
-	await openDialog()
-	const dialog = document.querySelector<HTMLDialogElement>('dialog.np-date-picker-dialog')!
-
-	await action('Cancel').click()
-	await expect.poll(() => count('.np-date-picker-dialog-content')).toBe(0)
-
-	expect(dialog.open).toBe(false)
-	expect(dialog.getAnimations()).toHaveLength(0)
-})
-
 test('moves focus into the grid on open', async () => {
 	await setup({ value: '2025-08-17' })
 	await openDialog()

@@ -7,22 +7,26 @@ import ButtonGroup from './ButtonGroupHarness.test.svelte'
 import Selection from './ButtonGroupSelectionHarness.test.svelte'
 import IconButton from './IconButton.svelte'
 import SegmentedButton from './SegmentedButton.svelte'
+import SegmentedForm from './SegmentedFormHarness.test.svelte'
 
 const byId = (id: string) => document.getElementById(id)!
 const pressed = (id: string) => byId(id).getAttribute('aria-pressed')
 const value = () => JSON.parse(page.getByTestId('value').element().textContent!)
 
 describe('Button', async () => {
-	test('a selected square toggle turns round, a selected round one square', async () => {
-		await render(Button, { toggle: true, selected: true, shape: 'square', children: undefined })
-		expect(document.querySelector('.np-button')!.classList).toContain('round')
+	test.each([
+		{ shape: 'square', radius: '20px' },
+		{ shape: 'round', radius: '12px' },
+	])('a selected $shape toggle gets a $radius corner', async ({ shape, radius }) => {
+		await render(Button, { toggle: true, selected: true, shape, id: 'b' } as never)
+		expect(getComputedStyle(byId('b')).borderStartStartRadius).toBe(radius)
 	})
 
 	test('the visible label names the button, the title only describes it', async () => {
 		const children = createRawSnippet(() => ({ render: () => '<span>Save</span>' }))
 		await render(Button, { title: 'Save the file', id: 'b', children } as never)
 		await expect.element(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible()
-		expect(byId('b').getAttribute('aria-describedby')).toBe(byId('b').getAttribute('interestfor'))
+		await expect.element(byId('b')).toHaveAccessibleDescription('Save the file')
 	})
 
 	test('an extra small button keeps a 48px tall target', async () => {
@@ -31,11 +35,16 @@ describe('Button', async () => {
 		expect(touch.height).toBe(48)
 	})
 
-	test('keeps its label whole and centered when stretched', async () => {
-		await render(Button, { id: 'b', style: 'width: 400px' } as never)
-		expect(getComputedStyle(byId('b')).justifyContent).toBe('center')
-		await render(Button, { id: 'c', style: 'width: 10px' } as never)
-		expect(byId('c').getBoundingClientRect().width).toBeGreaterThan(10)
+	test('keeps its label whole when stretched narrower than the label', async () => {
+		const children = createRawSnippet(() => ({
+			render: () => '<span id="label">A rather long button label</span>',
+		}))
+		await render(Button, { id: 'b', style: 'width: 10px', children } as never)
+		const button = byId('b').getBoundingClientRect()
+		const label = byId('label').getBoundingClientRect()
+		expect(label.width).toBeGreaterThan(100)
+		expect(label.left).toBeGreaterThanOrEqual(button.left)
+		expect(label.right).toBeLessThanOrEqual(button.right)
 	})
 })
 
@@ -47,9 +56,12 @@ describe('IconButton', async () => {
 			.not.toHaveAttribute('aria-describedby')
 	})
 
-	test('a selected square toggle turns round', async () => {
-		await render(IconButton, { toggle: true, selected: true, shape: 'square', id: 'i' } as never)
-		expect(byId('i').classList).toContain('round')
+	test.each([
+		{ shape: 'square', radius: '20px' },
+		{ shape: 'round', radius: '12px' },
+	])('a selected $shape toggle gets a $radius corner', async ({ shape, radius }) => {
+		await render(IconButton, { toggle: true, selected: true, shape, id: 'i' } as never)
+		expect(getComputedStyle(byId('i')).borderStartStartRadius).toBe(radius)
 	})
 })
 
@@ -144,13 +156,15 @@ describe('SegmentedButton', async () => {
 	})
 
 	test('single-select is a radio group, Enter picks without submitting', async () => {
-		await render(SegmentedButton, { name: 'range', options, 'aria-label': 'Range' } as never)
+		const onsubmit = vi.fn()
+		await render(SegmentedForm, { onsubmit })
 		await expect.element(page.getByRole('radiogroup', { name: 'Range' })).toBeVisible()
 
 		const day = page.getByRole('radio', { name: 'Day' })
 		;(day.element() as HTMLElement).focus()
 		await userEvent.keyboard('{Enter}')
 		await expect.element(day).toBeChecked()
+		expect(onsubmit).not.toHaveBeenCalled()
 	})
 
 	test('multi-select moves between segments with the arrow keys', async () => {

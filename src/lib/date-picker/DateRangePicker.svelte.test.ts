@@ -51,14 +51,12 @@ test('fills the days between the two ends', async () => {
 		.toHaveTextContent('2025-08-05 to 2025-08-13')
 })
 
-test('holds the content through the fade and keeps the form value behind it', async () => {
+test('keeps the form values after it closes', async () => {
 	await setup({ value: { start: '2025-08-05' } })
 	await openRange()
-	const dialog = document.querySelector<HTMLDialogElement>('dialog.np-date-range-picker')!
 
 	await action('Save').click()
 	await expect.poll(() => count('.np-date-range-picker-content')).toBe(0)
-	expect(dialog.getAnimations()).toHaveLength(0)
 
 	const values = [...document.querySelectorAll<HTMLInputElement>('.np-date-range-picker-value')]
 	expect(values.map((input) => input.value)).toEqual(['2025-08-05', ''])

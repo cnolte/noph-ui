@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Harness from './ToolbarHarness.test.svelte'
 
@@ -30,11 +30,22 @@ describe('Toolbar', async () => {
 		expect(toolbar().getAttribute('aria-orientation')).toBe('horizontal')
 	})
 
-	test('is one tab stop, with the arrows moving between actions', async () => {
-		await render(Harness)
+	test.each([
+		{ orientation: 'horizontal', key: '{ArrowRight}' },
+		{ orientation: 'vertical', key: '{ArrowDown}' },
+	] as const)(
+		'is one tab stop, $key moves to the next action when $orientation',
+		async ({ orientation, key }) => {
+			await render(Harness, { variant: 'floating', orientation })
+			expect(items().filter((i) => i.tabIndex === 0)).toHaveLength(1)
+			items()[0].focus()
 
-		expect(items().filter((i) => i.tabIndex === 0)).toHaveLength(1)
-	})
+			await userEvent.keyboard(key)
+
+			expect(document.activeElement).toBe(items()[1])
+			expect(items().filter((i) => i.tabIndex === 0)).toEqual([items()[1]])
+		},
+	)
 
 	test('docked spans the full width of its container', async () => {
 		await render(Harness, { variant: 'docked' })
