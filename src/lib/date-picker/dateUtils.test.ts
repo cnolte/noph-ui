@@ -3,6 +3,7 @@ import {
 	addMonths,
 	clampMonthInYear,
 	createDate,
+	formatDate,
 	getCalendarDays,
 	getDatePattern,
 	getMonthNames,
@@ -166,6 +167,13 @@ describe('parseDateInput', () => {
 
 	it('reads a year-first locale', () => {
 		expect(toISODate(parseDateInput('2025/08/17', 'ja-JP')!)).toBe('2025-08-17')
+	})
+
+	it('reads back what it wrote in locales with another calendar or other digits', () => {
+		for (const locale of ['th-TH', 'ar-EG', 'fa-IR']) {
+			const text = formatDate(createDate(2024, 0, 2)!, locale)
+			expect(toISODate(parseDateInput(text, locale)!)).toBe('2024-01-02')
+		}
 	})
 })
 

@@ -71,7 +71,7 @@
 	let minMinutes = $derived(parseISOTime(min))
 	let maxMinutes = $derived(parseISOTime(max))
 
-	let committed = $derived(parseISOTime(value ?? defaultValue))
+	let committed = $derived(parseISOTime(value))
 	let current = $derived<ISOTime | undefined>(
 		committed === undefined ? undefined : toISOTime(committed),
 	)

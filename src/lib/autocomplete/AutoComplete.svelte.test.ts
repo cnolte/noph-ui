@@ -35,3 +35,13 @@ describe('AutoComplete Home and End', async () => {
 		expect(document.getElementById(active()!)?.textContent?.trim()).toBe('Apple')
 	})
 })
+
+test('is not expanded while no option matches', async () => {
+	await render(AutoComplete, { label: 'Fruit', options })
+
+	await userEvent.click(input())
+	await userEvent.keyboard('zz')
+	await expect.poll(() => input().getAttribute('aria-expanded')).toBe('false')
+	await userEvent.keyboard('{Backspace}{Backspace}a')
+	await expect.poll(() => input().getAttribute('aria-expanded')).toBe('true')
+})

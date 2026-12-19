@@ -5,6 +5,37 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.55.1]
+
+### Fixed
+
+- **Button**, **IconButton**: toggle buttons and buttons in a `ButtonGroup`
+  with `selection` no longer submit their form.
+- **Slider**: a `range` slider without `endValue` starts its end handle at
+  `max`.
+- **DockedDatePicker**, **DockedDateTimePicker**, **DockedTimePicker**:
+  clearing the field clears the value, also with `defaultValue`.
+- **DatePickerDialog**, **DateRangePicker**: the confirm button stays disabled
+  while a typed date is not usable, instead of dropping it.
+- **Select**: a `required` select shows the browser's message on submit, a
+  second click on the field closes the menu, and other attributes such as
+  `onfocus`, `title` or `aria-labelledby` reach the field.
+- **Search**: after Escape in the results, a click or typing in the field opens
+  the view again.
+- **NavigationBarItem**: with `labelBehavior="selected"`, unselected items keep
+  their label as accessible name.
+- **TimePicker**: a time that `isTimeEnabled` rejects no longer reaches `value`
+  or `onchange`, the picker shows `invalidTimeMessage` instead.
+- **Date and time pickers**: always use the Gregorian calendar and Latin
+  digits, so locales such as `th-TH`, `ar-EG` or `fa-IR` format and parse
+  correctly.
+- **Switch**: `style` applies to the switch, not to its hidden input.
+- **FilterChip**: a form reset restores `selected` and `group` from
+  `defaultSelected`.
+- **SegmentedButton**: `bind:group` works when the bound variable starts out
+  `undefined`.
+- **AutoComplete**: `aria-expanded` is `false` while no option matches.
+
 ## [0.55.0]
 
 ### Added

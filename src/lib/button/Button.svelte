@@ -121,7 +121,8 @@
 		disabled={disabled || loading}
 		aria-pressed={isToggle ? isSelected : undefined}
 		aria-busy={loading}
-		type={(attributes['type'] as 'button' | 'submit' | 'reset' | 'button') ?? undefined}
+		type={(attributes['type'] as 'button' | 'submit' | 'reset') ??
+			(isToggle ? 'button' : undefined)}
 		bind:this={element}
 		onclick={(event) => {
 			if (groupValue !== undefined) {

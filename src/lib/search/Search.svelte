@@ -181,6 +181,7 @@
 				)
 					return
 				inputElement?.focus()
+				expanded = true
 			}}
 		>
 			{#if !expanded}
@@ -228,6 +229,10 @@
 				onblur={(event) => {
 					focusRing = false
 					inputAttributes?.onblur?.(event)
+				}}
+				oninput={(event) => {
+					expanded = true
+					inputAttributes?.oninput?.(event)
 				}}
 				onkeydown={(event) => {
 					// A field with keys of its own, a combobox for instance, takes them first.

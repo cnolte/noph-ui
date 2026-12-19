@@ -258,6 +258,15 @@ test('leaves Shift+Y to a typed date', async () => {
 	expect(count('.np-date-picker-year')).toBe(0)
 })
 
+test('keeps OK off while the typed date is unusable', async () => {
+	await setup({ value: '2025-08-17', mode: 'input' })
+	await openDialog()
+
+	await page.getByRole('textbox').fill('13/45/2025')
+
+	await expect.element(action('OK')).toBeDisabled()
+})
+
 test('names the keys of its month arrows and year menu in their tooltips', async () => {
 	await setup({ value: '2025-09-15', shortcutLabels: { previousMonth: 'Bild ↑' } })
 	await openDialog()

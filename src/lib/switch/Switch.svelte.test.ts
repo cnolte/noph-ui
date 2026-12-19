@@ -138,6 +138,13 @@ describe('Switch', async () => {
 		await expect.poll(rippleHoverColor).toBe(resolve('--np-color-error'))
 	})
 
+	test('puts style on the switch, not on its hidden checkbox', async () => {
+		await render(Switch, { style: '--np-switch-selected-track-color: red', 'aria-label': 'Wifi' })
+
+		expect(document.querySelector('.np-switch')!.getAttribute('style')).toContain('red')
+		expect(input().hasAttribute('style')).toBe(false)
+	})
+
 	test('a themed handle and track keep their colors on hover', async () => {
 		const { container } = await render(Switch, { selected: true })
 		const root = container.querySelector<HTMLElement>('.np-switch')!

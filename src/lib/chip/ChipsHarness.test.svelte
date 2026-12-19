@@ -4,6 +4,7 @@
 	import InputChip from './InputChip.svelte'
 
 	let people = $state(['Ada', 'Grace', 'Linus'])
+	let diets = $state<string[]>([])
 	let { onsubmit = () => {} }: { onsubmit?: () => void } = $props()
 </script>
 
@@ -21,7 +22,9 @@
 		onsubmit()
 	}}
 >
-	<FilterChip label="Vegan" name="diet" value="vegan" />
+	<FilterChip label="Vegan" name="diet" value="vegan" bind:group={diets} />
 	<FilterChip label="Removable" removable onremove={() => {}} />
+	<button type="reset">Reset</button>
 </form>
 <output data-testid="people">{people.join(',')}</output>
+<output data-testid="diets">{diets.join(',')}</output>

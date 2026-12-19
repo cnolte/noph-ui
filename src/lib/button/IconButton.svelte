@@ -111,7 +111,8 @@
 		aria-label={name}
 		aria-pressed={isToggle ? isSelected : undefined}
 		aria-busy={loading}
-		type={(attributes['type'] as 'button' | 'submit' | 'reset' | 'button') ?? undefined}
+		type={(attributes['type'] as 'button' | 'submit' | 'reset') ??
+			(isToggle ? 'button' : undefined)}
 		disabled={disabled || loading}
 		bind:this={element}
 		onclick={(event) => {

@@ -11,11 +11,13 @@ const cached = <T>(cache: Map<string, T>, key: string, make: () => T): T => {
 
 const formatterCache = new Map<string, Intl.DateTimeFormat>()
 
+const READABLE = { calendar: 'gregory', numberingSystem: 'latn' } as const
+
 export const getFormatter = (locale: string | undefined, options: Intl.DateTimeFormatOptions) =>
 	cached(
 		formatterCache,
 		`${locale ?? ''}|${JSON.stringify(options)}`,
-		() => new Intl.DateTimeFormat(locale, options),
+		() => new Intl.DateTimeFormat(locale, { ...READABLE, ...options }),
 	)
 
 const numberFormatterCache = new Map<string, Intl.NumberFormat>()
@@ -24,7 +26,12 @@ export const formatTwoDigits = (value: number, locale?: string): string =>
 	cached(
 		numberFormatterCache,
 		locale ?? '',
-		() => new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false }),
+		() =>
+			new Intl.NumberFormat(locale, {
+				minimumIntegerDigits: 2,
+				useGrouping: false,
+				numberingSystem: READABLE.numberingSystem,
+			}),
 	).format(value)
 
 export const numericDateOptions: Intl.DateTimeFormatOptions = {

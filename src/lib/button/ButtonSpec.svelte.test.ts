@@ -127,6 +127,7 @@ describe('ButtonGroup selection', async () => {
 		await render(Selection, { selection: 'multiple', value: ['work'], name: 'place', onsubmit })
 
 		await userEvent.click(byId('home'))
+		expect(onsubmit).not.toHaveBeenCalled()
 		await userEvent.click(byId('submit'))
 		expect(onsubmit.mock.calls[0][0].getAll('place')).toEqual(['work', 'home'])
 
@@ -165,6 +166,16 @@ describe('SegmentedButton', async () => {
 		await userEvent.keyboard('{Enter}')
 		await expect.element(day).toBeChecked()
 		expect(onsubmit).not.toHaveBeenCalled()
+	})
+
+	test('bind:group fills a variable that starts out undefined', async () => {
+		await render(SegmentedForm)
+		const week = page.getByRole('radio', { name: 'Week' })
+		;(week.element() as HTMLElement).focus()
+
+		await userEvent.keyboard('{Enter}')
+
+		await expect.element(page.getByTestId('group')).toHaveTextContent('"Week"')
 	})
 
 	test('multi-select moves between segments with the arrow keys', async () => {

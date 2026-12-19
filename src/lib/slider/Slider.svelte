@@ -31,6 +31,10 @@
 	let hasError = $derived(!!issues?.length)
 	const uid = $props.id()
 
+	$effect.pre(() => {
+		if (range && endValue == null) endValue = max
+	})
+
 	const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
 	let span = $derived(max - min || 1)

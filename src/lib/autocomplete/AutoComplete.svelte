@@ -119,7 +119,7 @@
 	style="anchor-name:--{uid};{style ?? ''}"
 	role="combobox"
 	aria-controls="listbox-{uid}"
-	aria-expanded={open}
+	aria-expanded={open && displayOptions.length > 0}
 	aria-autocomplete="list"
 	aria-activedescendant={open && activeIndex >= 0 ? `${uid}-opt-${activeIndex}` : undefined}
 	aria-haspopup="listbox"

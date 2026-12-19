@@ -64,6 +64,19 @@ describe('TimePicker', () => {
 		await expect.element(boundValue()).toHaveTextContent('18:30')
 	})
 
+	test('keeps a time that isTimeEnabled turns down out of the value', async () => {
+		await setup({
+			hour12: false,
+			mode: 'input',
+			isTimeEnabled: (minutes: number) => minutes % 60 !== 7,
+		})
+		await page.getByRole('textbox', { name: 'Minute' }).fill('07')
+
+		await expect.element(page.getByRole('alert')).toHaveTextContent('Enter a valid time.')
+		await expect.element(boundValue()).toHaveTextContent('14:30')
+		await expect.element(page.getByTestId('changes')).toHaveTextContent('0')
+	})
+
 	test('leaves the toggle out on request', async () => {
 		await setup({ modeToggle: false, hour12: false })
 		await expect.element(action('Toggle input picker')).not.toBeInTheDocument()

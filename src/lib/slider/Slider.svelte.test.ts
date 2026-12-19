@@ -24,3 +24,9 @@ describe('Slider value label', async () => {
 		await expect.poll(labelOpen).toBe(false)
 	})
 })
+
+test('a range without endValue starts its end handle at max', async () => {
+	await render(Slider, { range: true, value: 20, 'aria-label': 'Price' })
+
+	expect(document.querySelector<HTMLInputElement>('.np-slider-input-end')!.value).toBe('100')
+})

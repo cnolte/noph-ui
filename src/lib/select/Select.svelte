@@ -8,6 +8,7 @@
 	import VirtualList from '#lib/select/VirtualList.svelte'
 	import { typeaheadBuffer, typeaheadMatch } from '#lib/keyboard-nav.js'
 	import { tick } from 'svelte'
+	import type { HTMLAttributes } from 'svelte/elements'
 	import type { SelectOption, SelectProps } from './types.js'
 
 	let {
@@ -37,8 +38,11 @@
 		'aria-invalid': ariaInvalid,
 		'aria-describedby': ariaDescribedby,
 		'aria-errormessage': ariaErrormessage,
+		class: className,
 		...attributes
 	}: SelectProps = $props()
+
+	let fieldAttributes = $derived(attributes as HTMLAttributes<HTMLDivElement>)
 
 	const uid = $props.id()
 	const supportingTextId = `supporting-text-${uid}`
@@ -79,6 +83,7 @@
 
 	let field = $state<HTMLDivElement>()
 	let menuOpen = $state(false)
+	let openOnPress = false
 	// Focus stays in the field. The active option is its aria-activedescendant, and shows as focused
 	// once the keys have moved to it.
 	let focusIndex = $state(-1)
@@ -187,9 +192,10 @@
 	</span>
 {/snippet}
 
-<div style={style ?? undefined} class={['np-text-field', attributes.class]} bind:this={element}>
+<div style={style ?? undefined} class={['np-text-field', className]} bind:this={element}>
 	<!-- svelte-ignore a11y_autofocus -->
 	<div
+		{...fieldAttributes}
 		{id}
 		class={[
 			'np-field',
@@ -206,24 +212,32 @@
 		tabindex={disabled ? -1 : tabindex}
 		aria-controls="listbox-{uid}"
 		aria-expanded={menuOpen}
-		aria-label={attributes['aria-label']}
-		aria-labelledby={attributes['aria-label'] || !label?.length ? undefined : labelId}
+		aria-labelledby={fieldAttributes['aria-labelledby'] ??
+			(fieldAttributes['aria-label'] || !label?.length ? undefined : labelId)}
 		aria-required={required || undefined}
 		aria-disabled={disabled}
 		aria-activedescendant={activeDescendantId}
 		{...ariaProps}
-		data-testid={attributes['data-testid']}
 		bind:this={field}
 		autofocus={disabled ? false : autofocus}
+		onpointerdown={(event) => {
+			fieldAttributes.onpointerdown?.(event)
+			openOnPress = !!menuElement?.matches(':popover-open')
+		}}
 		onclick={(event) => {
+			fieldAttributes.onclick?.(event)
 			const target = event.target as HTMLElement
 			const link = target.closest('a[href]')
 			if (!link) {
 				event.preventDefault()
-				menuElement?.showPopover()
+				if (!openOnPress) menuElement?.showPopover()
 			}
+			openOnPress = false
 		}}
-		onkeydown={handleKeydown}
+		onkeydown={(event) => {
+			fieldAttributes.onkeydown?.(event)
+			if (!event.defaultPrevented) handleKeydown(event)
+		}}
 	>
 		{#snippet labelText()}
 			<span id={labelId} class={['np-field-label', !noAsterisk && required && 'np-field-required']}>
@@ -261,6 +275,7 @@
 						<select
 							class="np-field-value"
 							tabindex="-1"
+							aria-hidden="true"
 							{disabled}
 							{required}
 							{name}
@@ -407,12 +422,12 @@
 		white-space: revert;
 	}
 
-	/* Holds the value for the form and its validation, never shown. */
 	.np-field-value {
 		position: absolute;
-		width: 0;
-		height: 0;
-		visibility: hidden;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	.np-select-text {

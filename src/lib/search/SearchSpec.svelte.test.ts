@@ -35,6 +35,19 @@ describe('Search spec', async () => {
 		expect(document.activeElement).toBe(input())
 	})
 
+	test('after Escape in the results, a click or typing in the field opens it again', async () => {
+		await render(Harness)
+		input().focus()
+		await userEvent.keyboard('{ArrowDown}{Escape}')
+		expect(isOpen()).toBe(false)
+		expect(document.activeElement).toBe(input())
+
+		await userEvent.click(input())
+		expect(isOpen()).toBe(true)
+		await userEvent.keyboard('{ArrowDown}{Escape}t')
+		expect(isOpen()).toBe(true)
+	})
+
 	test('announces how many results there are', async () => {
 		await render(Harness, { count: 3 })
 		input().focus()

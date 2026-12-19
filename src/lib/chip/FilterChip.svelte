@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
 	import IconButton from '#lib/button/IconButton.svelte'
+	import { formReset } from '#lib/form-reset.js'
 	import CheckIcon from '#lib/icons/CheckIcon.svelte'
 	import CloseIcon from '#lib/icons/CloseIcon.svelte'
 	import Ripple from '#lib/ripple/Ripple.svelte'
@@ -34,8 +35,7 @@
 		Array.isArray(group) && value !== undefined ? group.includes(value) : selected,
 	)
 
-	const onchange = (event: Event & { currentTarget: EventTarget & HTMLInputElement }) => {
-		const next = event.currentTarget.checked
+	const update = (next: boolean) => {
 		if (Array.isArray(group) && value !== undefined) {
 			group = next
 				? group.includes(value)
@@ -45,6 +45,9 @@
 		}
 		selected = next
 	}
+
+	const onchange = (event: Event & { currentTarget: EventTarget & HTMLInputElement }) =>
+		update(event.currentTarget.checked)
 </script>
 
 <div
@@ -91,6 +94,7 @@
 			{name}
 			{disabled}
 			defaultChecked={defaultSelected}
+			{@attach formReset(() => update(!!defaultSelected))}
 			aria-invalid={hasError ? 'true' : ariaInvalid}
 		/>
 	</label>

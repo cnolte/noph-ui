@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Harness from './MenuWidthHarness.test.svelte'
@@ -91,6 +91,34 @@ describe('select events', async () => {
 		await page.getByRole('option', { name: 'B' }).click()
 
 		await expect.poll(() => calls).toEqual(['input', 'change'])
+	})
+
+	test('the field takes the other attributes, focus handlers included', async () => {
+		const onfocus = vi.fn()
+		await render(Select, {
+			options: [{ value: 'a', label: 'A' }],
+			title: 'Plan',
+			'aria-labelledby': 'outside',
+			onfocus,
+		})
+		const field = document.querySelector<HTMLElement>('[role="combobox"]')!
+
+		field.focus()
+
+		expect(field.title).toBe('Plan')
+		expect(field.getAttribute('aria-labelledby')).toBe('outside')
+		expect(onfocus).toHaveBeenCalled()
+	})
+
+	test('a second click on the field closes the menu', async () => {
+		await render(Select, { label: 'Pick', options: [{ value: 'a', label: 'A' }] })
+		const field = page.getByRole('combobox')
+
+		await field.click()
+		await expect.element(field).toHaveAttribute('aria-expanded', 'true')
+		await field.click()
+
+		await expect.element(field).toHaveAttribute('aria-expanded', 'false')
 	})
 })
 

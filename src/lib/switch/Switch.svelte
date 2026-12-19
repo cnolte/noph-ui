@@ -12,6 +12,8 @@
 		onkeydown,
 		issues,
 		'aria-invalid': ariaInvalid,
+		class: className,
+		style,
 		...attributes
 	}: SwitchProps = $props()
 
@@ -20,12 +22,13 @@
 
 <div
 	bind:this={element}
+	{style}
 	class={[
 		'np-switch',
 		'np-focus-ring-within',
 		disabled && 'np-disabled',
 		hasError && !disabled && 'np-error',
-		attributes.class,
+		className,
 	]}
 >
 	<div class="np-track"></div>

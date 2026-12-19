@@ -3,7 +3,8 @@
 	import CheckIcon from '#lib/icons/CheckIcon.svelte'
 	import { arrowKeyNav, rovingTabindex } from '#lib/keyboard-nav.js'
 	import Ripple from '#lib/ripple/Ripple.svelte'
-	import type { SegmentedButtonProps } from './types.js'
+	import { untrack } from 'svelte'
+	import type { SegmentedButtonOption, SegmentedButtonProps } from './types.js'
 
 	let {
 		name,
@@ -16,6 +17,16 @@
 	}: SegmentedButtonProps = $props()
 
 	let hasError = $derived(!!issues?.length)
+
+	const labelOf = (option: SegmentedButtonOption, i: number) => option.label ?? `${name}-${i}`
+	const valueOf = (option: SegmentedButtonOption, i: number) => option.value ?? labelOf(option, i)
+
+	// A bound group may start out undefined, then the options say what is selected.
+	untrack(() => {
+		if (group !== undefined) return
+		const picked = options.flatMap((option, i) => (option.selected ? [valueOf(option, i)] : []))
+		group = multiSelect ? picked : (picked[0] ?? null)
+	})
 
 	// Radios already share one tab stop and move with the arrow keys. Checkboxes get the same.
 	const SEGMENTS = 'input'
@@ -43,8 +54,8 @@
 	style="{attributes.style};grid-template-columns: repeat({options.length}, minmax(max-content, 1fr));"
 >
 	{#each options as option, i (i)}
-		{let optionLabel = $derived(option.label ?? `${name}-${i}`)}
-		{let optionValue = $derived(option.value ?? optionLabel)}
+		{let optionLabel = $derived(labelOf(option, i))}
+		{let optionValue = $derived(valueOf(option, i))}
 		<label
 			class={[
 				'np-segmented-button',
@@ -76,34 +87,22 @@
 				<Ripple />
 				<span class="np-touch"></span>
 			{/if}
-			{#if group !== undefined}
-				{#if multiSelect}
-					<input
-						type="checkbox"
-						onclick={option.onclick}
-						bind:group
-						{name}
-						aria-label={optionLabel}
-						value={optionValue}
-						disabled={option.disabled}
-						checked={option.selected}
-					/>
-				{:else}
-					<input
-						type="radio"
-						onclick={option.onclick}
-						bind:group
-						{name}
-						aria-label={optionLabel}
-						value={optionValue}
-						disabled={option.disabled}
-						checked={option.selected}
-					/>
-				{/if}
+			{#if multiSelect}
+				<input
+					type="checkbox"
+					onclick={option.onclick}
+					bind:group
+					{name}
+					aria-label={optionLabel}
+					value={optionValue}
+					disabled={option.disabled}
+					checked={option.selected}
+				/>
 			{:else}
 				<input
-					type={multiSelect ? 'checkbox' : 'radio'}
+					type="radio"
 					onclick={option.onclick}
+					bind:group
 					{name}
 					aria-label={optionLabel}
 					value={optionValue}

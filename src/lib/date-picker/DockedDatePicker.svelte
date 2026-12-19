@@ -58,9 +58,7 @@
 	let pending = $state<ISODate | undefined>(undefined)
 	let monthBeforeOpen: ISODate | undefined
 
-	let current = $derived<ISODate | undefined>(
-		typeof value === 'string' ? value : typeof defaultValue === 'string' ? defaultValue : undefined,
-	)
+	let current = $derived<ISODate | undefined>(typeof value === 'string' ? value : undefined)
 
 	let todayValue = $derived(getToday())
 	let minDate = $derived(parseISODate(min))

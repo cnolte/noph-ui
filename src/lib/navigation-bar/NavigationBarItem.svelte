@@ -193,11 +193,11 @@
 	}
 
 	.np-navigation-bar-item-label-selected .np-navigation-bar-item-label {
-		visibility: hidden;
+		opacity: 0;
 	}
 	.np-navigation-bar-item-label-selected.np-navigation-bar-item-selected
 		.np-navigation-bar-item-label {
-		visibility: visible;
+		opacity: 1;
 	}
 
 	.np-navigation-bar-item-horizontal {

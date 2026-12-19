@@ -131,13 +131,14 @@ describe('NavigationBarItem', async () => {
 		expect(labels().every((l) => getComputedStyle(l).visibility === 'visible')).toBe(true)
 	})
 
-	test('labelBehavior="selected" shows only the selected label but keeps the layout', async () => {
+	test('labelBehavior="selected" shows only the selected label but keeps the layout and names', async () => {
 		await render(Harness, { selected: 'search', labelBehavior: 'selected' })
 
-		const visible = labels().filter((l) => getComputedStyle(l).visibility === 'visible')
+		const visible = labels().filter((l) => getComputedStyle(l).opacity === '1')
 		expect(visible).toHaveLength(1)
 		expect(visible[0].textContent).toContain('Search')
 		expect(labels().every((l) => l.getBoundingClientRect().height > 0)).toBe(true)
+		await expect.element(page.getByRole('button', { name: 'Mail' })).toBeInTheDocument()
 	})
 
 	test('the item is a link when given an href', async () => {

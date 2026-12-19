@@ -85,6 +85,19 @@ describe('FilterChip', async () => {
 		expect(onsubmit).not.toHaveBeenCalled()
 	})
 
+	test('a form reset unselects it and takes it out of its group', async () => {
+		await render(Harness)
+		const vegan = page.getByRole('checkbox', { name: 'Vegan' })
+		;(vegan.element() as HTMLElement).focus()
+		await userEvent.keyboard('{Enter}')
+		await expect.element(page.getByTestId('diets')).toHaveTextContent('vegan')
+
+		await page.getByRole('button', { name: 'Reset', exact: true }).click()
+
+		await expect.element(vegan).not.toBeChecked()
+		await expect.poll(() => page.getByTestId('diets').element().textContent).toBe('')
+	})
+
 	test('names its remove button after its label', async () => {
 		await render(Harness)
 		await expect.element(page.getByRole('button', { name: 'Remove Removable' })).toBeVisible()

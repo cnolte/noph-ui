@@ -74,14 +74,19 @@
 		}
 	})
 
-	// An inline picker has no confirm step, so every change is the value at once.
 	const commit = () => {
+		if (!shown.usable) return
 		const next = toISOTime(shown.minutes)
 		value = next
 		onchange?.(next)
 	}
 
 	let panel = $state<TimePickerPanel>()
+	let shownIssues = $derived(
+		shown.usable || issues?.some((issue) => issue.message === invalidTimeMessage)
+			? issues
+			: [...(issues ?? []), { message: invalidTimeMessage }],
+	)
 </script>
 
 <div
@@ -103,7 +108,7 @@
 		{locale}
 		{isTimeEnabled}
 		{disabled}
-		{issues}
+		issues={shownIssues}
 		{invalidTimeMessage}
 		{hourLabel}
 		{minuteLabel}
@@ -135,7 +140,7 @@
 <input
 	class="np-time-picker-value"
 	type="hidden"
-	value={committed === undefined ? '' : toISOTime(shown.minutes)}
+	value={committed === undefined ? '' : toISOTime(shown.usable ? shown.minutes : committed)}
 	{name}
 	{form}
 	{disabled}

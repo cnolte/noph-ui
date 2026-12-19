@@ -85,9 +85,7 @@
 	let todayValue = $derived(getToday())
 	let minDate = $derived(parseISODateTime(min))
 	let maxDate = $derived(parseISODateTime(max, MINUTES_IN_DAY - 1))
-	let current = $derived<string | undefined>(
-		typeof value === 'string' ? value : typeof defaultValue === 'string' ? defaultValue : undefined,
-	)
+	let current = $derived<string | undefined>(typeof value === 'string' ? value : undefined)
 
 	let committed = $derived(parseISODateTime(current))
 	let pendingDayDate = $derived(open ? parseISODate(pendingDay) : undefined)

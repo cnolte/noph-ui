@@ -176,13 +176,14 @@ describe('input mode', () => {
 		await expect.poll(() => count('.np-calendar')).toBeGreaterThan(0)
 	})
 
-	test('marks an end before the start once it is left', async () => {
+	test('marks an end before the start once it is left and keeps Save off', async () => {
 		await setup()
 		await action('Open the range picker').click()
 		await action('Switch to text input mode').click()
 
 		await field('Start date').fill('08/13/2025')
 		await field('End date').fill('08/05/2025')
+		await expect.element(action('Save')).toBeDisabled()
 		await userEvent.keyboard('{Enter}')
 
 		await expect.element(field('End date')).toHaveAttribute('aria-invalid', 'true')

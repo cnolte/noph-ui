@@ -89,10 +89,6 @@
 	const isSelectable = (date: Date) =>
 		isWithin(date, minDate, maxDate) && (isDateEnabled?.(date) ?? true)
 
-	let canConfirm = $derived(
-		!!startDate && isSelectable(startDate) && (!endDate || isSelectable(endDate)),
-	)
-
 	let firstMonth = $state(0)
 	let lastMonth = $state(-1)
 
@@ -181,6 +177,13 @@
 	let endText = $state('')
 	let startInvalid = $state(false)
 	let endInvalid = $state(false)
+
+	let canConfirm = $derived(
+		!!startDate &&
+			isSelectable(startDate) &&
+			(endDate ? isSelectable(endDate) : mode !== 'input' || !endText.trim()),
+	)
+
 	let pattern = $derived(getDatePattern(locale))
 
 	const usableDate = (typed: string) => {

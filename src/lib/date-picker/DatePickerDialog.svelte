@@ -116,11 +116,11 @@
 	let keys = $derived({ ...DEFAULT_SHORTCUT_LABELS, ...shortcutLabels })
 
 	let canConfirm = $derived(
-		!pendingDate ||
-			(isWithin(pendingDate, minDate, maxDate) && (isDateEnabled?.(pendingDate) ?? true)),
+		pendingDate
+			? isWithin(pendingDate, minDate, maxDate) && (isDateEnabled?.(pendingDate) ?? true)
+			: mode !== 'input' || !text.trim(),
 	)
 
-	// The view switched to slides in. Only a switch does, so opening in input mode stays still.
 	let modeEnter = $state<DatePickerMode>()
 	let cancelModeEnter: (() => void) | undefined
 

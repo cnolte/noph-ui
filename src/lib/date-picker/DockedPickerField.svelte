@@ -3,6 +3,7 @@
 	import { formReset } from '#lib/form-reset.js'
 	import Menu from '#lib/menu/Menu.svelte'
 	import TextField from '#lib/text-field/TextField.svelte'
+	import { untrack } from 'svelte'
 	import { ExitVisibility } from './exitVisibility.svelte.js'
 	import type { DockedPickerFieldProps } from './internalTypes.js'
 
@@ -40,6 +41,11 @@
 		onblur,
 		...attributes
 	}: DockedPickerFieldProps = $props()
+
+	// A field without a value starts out with the one a form reset brings back.
+	untrack(() => {
+		if (current === undefined && resetValue !== undefined) value = resetValue
+	})
 
 	const uid = $props.id()
 	const menuId = `${uid}-menu`
