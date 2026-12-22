@@ -20,6 +20,15 @@
 
 	let sections = $derived(tocSections[page.route.id ?? ''] ?? [])
 	let hasToc = $derived(sections.length > 0)
+
+	const route = $derived(page.route.id)
+	const pathname = $derived(page.url.pathname)
+	$effect(() => {
+		if (!route) return
+		window.va ??= (...params) => (window.vaq ??= []).push(params)
+		window.va('beforeSend', (event) => ({ ...event, url: event.url.replace(/[?#].*/, '') }))
+		window.va('pageview', { route, path: pathname })
+	})
 </script>
 
 <header class="layout-btn">

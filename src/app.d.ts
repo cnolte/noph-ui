@@ -8,6 +8,15 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
+
+	interface Window {
+		va?: (
+			...params:
+				| ['pageview', { route: string; path: string }]
+				| ['beforeSend', (event: { url: string }) => { url: string }]
+		) => void
+		vaq?: unknown[][]
+	}
 }
 
 export {}
