@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import IconButton from '#lib/button/IconButton.svelte'
 	import CloseIcon from '#lib/icons/CloseIcon.svelte'
 	import Ripple from '#lib/ripple/Ripple.svelte'
@@ -122,8 +123,7 @@
 		border-radius: var(--np-input-chip-container-shape, var(--np-shape-corner-small));
 		--np-icon-button-icon-color: var(--np-color-on-surface-variant);
 		--np-icon-size: 1.125rem;
-		--np-ripple-pressed-opacity: 0.1;
-		--_state-color: var(--np-color-on-surface-variant);
+		color: var(--np-color-on-surface-variant);
 		padding-inline-end: 1px;
 	}
 	/* With an action besides remove, both keep a 48px target side by side. */
@@ -133,8 +133,6 @@
 	.np-chip-error {
 		--np-input-chip-outline-color: var(--np-color-error);
 		--np-icon-button-icon-color: var(--np-color-error);
-		--np-ripple-hover-color: var(--np-color-error);
-		--np-ripple-pressed-color: var(--np-color-error);
 		color: var(--np-color-error);
 	}
 	.np-input-chip-label {
@@ -156,7 +154,6 @@
 		gap: 0.5rem;
 		z-index: 1;
 		padding-inline-start: 0.75rem;
-		overflow: hidden;
 		min-width: 0;
 	}
 	.np-input-chip-label:focus-visible {
@@ -191,13 +188,6 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-	}
-	.np-touch {
-		position: absolute;
-		inset-inline: 0;
-		top: 50%;
-		translate: 0 -50%;
-		height: 3rem;
 	}
 	.np-chip-label {
 		line-height: 1.25rem;
@@ -239,7 +229,7 @@
 	}
 	.np-input-chip-selected {
 		--np-icon-button-icon-color: var(--np-color-on-secondary-container);
-		--_state-color: var(--np-color-on-secondary-container);
+		color: var(--np-color-on-secondary-container);
 	}
 	.np-input-chip-selected .np-input-chip-label {
 		color: var(--np-color-on-secondary-container);
@@ -255,7 +245,7 @@
 		outline-width: 3px;
 		outline-offset: 2px;
 		&::before {
-			--_state-layer: color-mix(in srgb, var(--_state-color) 10%, transparent);
+			--_state-layer: color-mix(in srgb, currentColor 10%, transparent);
 			background-image: linear-gradient(var(--_state-layer), var(--_state-layer));
 		}
 		@media (prefers-reduced-motion: no-preference) {
@@ -264,10 +254,7 @@
 	}
 	.np-input-chip:not(.np-input-chip-action) {
 		--np-ripple-focus-opacity: 0;
-	}
-	.np-input-chip:not(.np-input-chip-action) :global(.np-icon-button:focus-visible) {
-		outline: none;
-		animation: none;
+		--_focus-ring-style: none;
 	}
 
 	.np-input-chip-disabled .np-input-chip-label {

@@ -1,3 +1,4 @@
+import type { MenuProps } from '#lib/menu/types.js'
 import type { BaseOption, Issue } from '#lib/shared/types.js'
 import type { Snippet } from 'svelte'
 import type { HTMLOptionAttributes, HTMLSelectAttributes } from 'svelte/elements'
@@ -18,6 +19,8 @@ export interface SelectProps extends Omit<HTMLSelectAttributes, 'size' | 'autoco
 	noAsterisk?: boolean
 	element?: HTMLSpanElement
 	options: SelectOption[]
+	/** The style of the menu, like `variant` on `Menu`. */
+	menuVariant?: MenuProps['variant']
 	clampMenuWidth?: boolean
 	virtualThreshold?: number
 }
@@ -28,6 +31,8 @@ export interface NativeSelectProps extends HTMLSelectAttributes {
 	supportingText?: string
 	issues?: Issue[]
 	variant?: 'outlined' | 'filled'
+	/** The style of the picker, like `variant` on `Menu`. Only where the browser lets it be styled. */
+	menuVariant?: MenuProps['variant']
 	element?: HTMLDivElement
 }
 

@@ -5,6 +5,81 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.56.0]
+
+### Changed (breaking)
+
+- **List**, **Menu**: the M3 Expressive style is the default. A list is a
+  rounded container whose items round off on hover and fully when focused,
+  pressed or selected. A menu has round corners, inset 44px items and a rounded
+  tertiary selection. Set `variant="baseline"` for the previous look.
+- **List**: an expressive list has a background of its own, which shows on a
+  card, dialog or sheet. Set `--np-list-container-color: transparent` to let the
+  surface below show through.
+- **Select**, **NativeSelect**, **AutoComplete**, **SplitButton**: their menu is
+  expressive as well. Set `menuVariant="baseline"` for the previous look.
+
+### Changed
+
+- **Dialog**: the close button of a full-screen dialog runs `oncancel` before
+  it closes, as Escape does. `event.preventDefault()` keeps the dialog open, for
+  example to ask whether to discard the changes.
+- **Toolbar**: a tonal toggle has no container until it is selected. Selected,
+  it is secondary container, or surface container with `color="vibrant"`, which
+  used to mark the unselected one.
+- **Toolbar**, **AppBar**: each icon button takes up a 48px cell, so targets no
+  longer overlap. The bars get a little wider for it.
+- **Toolbar**: text buttons have the color of the icons, on surface variant or
+  on primary container with `color="vibrant"`. They were primary.
+- **AppBar**: a small headline starts 4px after a leading icon button instead of
+  20px. With a subtitle, `medium` is 136px and `large` 152px tall.
+- **Ripple**: the state layer takes the text color of the element it is in
+  instead of always on surface. `--np-ripple-hover-color` and
+  `--np-ripple-pressed-color` still replace it, and now also reach **Button**,
+  **IconButton**, **SegmentedButton** and the FABs from an element around them.
+- **Tab**, **FilterChip**, **InputChip**, **NavigationBar**, **NavigationRail**:
+  the state layer has the color M3 defines, such as primary on the active tab.
+  The label and icon of an inactive tab are on surface on hover, focus and press.
+
+### Added
+
+- **List**: `variant`, and `segmented` to give each item its own container with
+  a 2px gap.
+- **Menu**: `variant`, and `color="vibrant"` for a tertiary-based color scheme.
+- **MenuGroup**: groups related menu items under an optional `label`. Groups are
+  separate surfaces with a gap between them. A divider separates them in a
+  baseline menu, and next to items outside of a group.
+- **Select**, **NativeSelect**, **AutoComplete**, **SplitButton**:
+  `menuVariant`.
+- **Item**: `--np-item-selected-container-color` and
+  `--np-item-selected-label-text-color` theme the selected item.
+- **NativeSelect**: the `--np-menu-*` tokens for color, shape and size apply to
+  the expressive picker.
+- **IconButton**: `--np-tonal-icon-button-selected-container-color` and
+  `--np-tonal-icon-button-selected-icon-color` theme a selected tonal toggle.
+
+### Fixed
+
+- **Dialog**: the scrolling content no longer cuts off the focus ring or state
+  layer of a control at its edge. With `divider`, the content keeps 8px from the
+  dividers for it.
+- **TextField**, **AutoComplete**: the chips of a `ChipSet` with a limited height
+  no longer scroll over the label. With `box-sizing: border-box`, its
+  `max-height` no longer includes the space above the chips.
+- **Toolbar**: in a compact window, docked actions move closer together, down to
+  4px, instead of getting narrower.
+- **Time pickers**: the 40px AM and PM buttons have a 48px target.
+- **InputChip**: the action of a chip has its full 48px target. It was cut off
+  at the 32px of the chip.
+- **Sheet**: in a right to left layout, a modal side sheet slides in from its
+  own edge instead of across the content.
+- **SplitButton**: both halves are at least 48px wide at `xs` and `s`, so each
+  is a full target. The menu half was as narrow as its height.
+- **Switch**: with a `box-sizing: border-box` reset such as Tailwind's, the track
+  and focus ring are no longer 4px off. The switch then takes up 60×40px instead
+  of 52×32px, as it does without the reset.
+- **Switch**: no longer shrinks next to long text in a flex row.
+
 ## [0.55.1]
 
 ### Fixed

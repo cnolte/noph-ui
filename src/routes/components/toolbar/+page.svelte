@@ -50,8 +50,9 @@
 
 <h3 id="vibrant">Vibrant<a href="#vibrant" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>
-	<code>color="vibrant"</code> gives a docked or floating toolbar the primary container colour. An unselected
-	tonal toggle then uses the surface container colour, so it stands out from the toolbar.
+	<code>color="vibrant"</code> gives a docked or floating toolbar the primary container colour. In both
+	colours a tonal toggle has no container until it is selected. Selected, it uses the surface container
+	in a vibrant toolbar and the secondary container in a standard one.
 </p>
 <DemoContainer>
 	<Vibrant />
@@ -76,12 +77,13 @@
 	</thead>
 	<tbody>
 		<tr><td><code>--np-toolbar-container-color</code></td><td>Background.</td></tr>
-		<tr><td><code>--np-toolbar-color</code></td><td>Icon and text color.</td></tr>
+		<tr><td><code>--np-toolbar-color</code></td><td>Color of icons, text buttons and text.</td></tr>
 		<tr><td><code>--np-toolbar-shape</code></td><td>Corner radius when floating.</td></tr>
 		<tr><td><code>--np-toolbar-elevation</code></td><td>Shadow when floating.</td></tr>
 		<tr>
 			<td><code>--np-toolbar-gap</code></td><td>
-				Space between actions, 32dp docked and 4dp floating.
+				Space between actions, 4dp floating and 32dp docked. In a compact window docked actions
+				spread evenly, with at least 4dp between them.
 			</td>
 		</tr>
 		<tr><td><code>--np-toolbar-inset</code></td><td>Distance from the edge when floating.</td></tr>

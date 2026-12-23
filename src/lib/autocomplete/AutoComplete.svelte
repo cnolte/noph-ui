@@ -13,6 +13,7 @@
 		open = $bindable(false),
 		populated,
 		clampMenuWidth = false,
+		menuVariant = 'expressive',
 		optionsFilter,
 		onoptionselect = (option, menuElement) => {
 			value = option.label
@@ -180,6 +181,7 @@
 	id="listbox-{uid}"
 	style="position-anchor:--{uid};{widthProp}:anchor-size(width)"
 	role="listbox"
+	variant={menuVariant}
 	class={[!displayOptions.length && 'np-auto-complete-empty']}
 	coverAnchor={false}
 	--np-menu-justify-self="none"

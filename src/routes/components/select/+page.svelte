@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths'
 	import Code from '../../Code.svelte'
 	import DemoContainer from '../../DemoContainer.svelte'
 	import FilledSelectExample from './demos/FilledSelectExample.svelte'
@@ -316,6 +317,15 @@
 			<td>Allows selecting more than one option.</td>
 		</tr>
 		<tr>
+			<td><code>menuVariant</code></td>
+			<td><code>'expressive' | 'baseline'</code></td>
+			<td><code>'expressive'</code></td>
+			<td>
+				The style of the menu, like <code>variant</code> on
+				<a class="link" href={resolve('/components/menu')}>Menu</a>.
+			</td>
+		</tr>
+		<tr>
 			<td><code>clampMenuWidth</code></td>
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>
@@ -432,6 +442,16 @@
 			<td><code>'outlined' | 'filled'</code></td>
 			<td><code>'outlined'</code></td>
 			<td>Visual style of the select.</td>
+		</tr>
+		<tr>
+			<td><code>menuVariant</code></td>
+			<td><code>'expressive' | 'baseline'</code></td>
+			<td><code>'expressive'</code></td>
+			<td>
+				The style of the picker, like <code>variant</code> on
+				<a class="link" href={resolve('/components/menu')}>Menu</a>. A browser without support for
+				<code>appearance: base-select</code> shows its own picker instead.
+			</td>
 		</tr>
 		<tr>
 			<td><code>label</code></td>

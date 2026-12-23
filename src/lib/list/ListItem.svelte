@@ -10,7 +10,10 @@
 	let option = $derived(!!list?.selection)
 </script>
 
-<li role={option ? 'none' : undefined}>
+<li
+	role={option ? 'none' : undefined}
+	class={[list?.variant === 'expressive' && 'np-list-item-expressive']}
+>
 	{#if option}
 		<Item
 			bind:element

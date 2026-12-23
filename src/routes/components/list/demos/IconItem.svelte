@@ -1,23 +1,21 @@
 <script lang="ts">
-	import { Divider, List, ListItem } from '#lib/index.js'
+	import { List, ListItem } from '#lib/index.js'
 	import { Icon } from '#lib/icons/index.js'
 </script>
 
-<List style="max-width:300px">
+<List style="width:300px;max-width:100%">
 	<ListItem>
 		Account
 		{#snippet start()}
 			<Icon>person</Icon>
 		{/snippet}
 	</ListItem>
-	<Divider />
 	<ListItem>
-		Setting
+		Settings
 		{#snippet start()}
 			<Icon>settings</Icon>
 		{/snippet}
 	</ListItem>
-	<Divider />
 	<ListItem>
 		Sign out
 		{#snippet start()}

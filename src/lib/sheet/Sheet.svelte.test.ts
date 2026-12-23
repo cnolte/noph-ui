@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 import { render } from 'vitest-browser-svelte'
 import Harness from './SheetHarness.test.svelte'
 
@@ -114,6 +114,26 @@ describe('Sheet', async () => {
 		const end = sheet().getBoundingClientRect()
 		expect(Math.round(end.right)).toBe(Math.round(window.innerWidth))
 		expect(Math.round(end.height)).toBe(Math.round(window.innerHeight))
+	})
+
+	test.each([
+		{ placement: 'end', dir: 'ltr', from: '100%' },
+		{ placement: 'start', dir: 'ltr', from: '-100%' },
+		{ placement: 'end', dir: 'rtl', from: '-100%' },
+		{ placement: 'start', dir: 'rtl', from: '100%' },
+	] as const)('at the $placement in $dir it slides in from $from', async (options) => {
+		document.documentElement.dir = options.dir
+		onTestFinished(() => document.documentElement.removeAttribute('dir'))
+		await render(Harness, { open: true, placement: options.placement })
+
+		expect(getComputedStyle(sheet()).getPropertyValue('--_away')).toBe(`${options.from} 0`)
+		const atRight = (options.placement === 'end') === (options.dir === 'ltr')
+		await expect
+			.poll(() => {
+				const box = sheet().getBoundingClientRect()
+				return Math.round(atRight ? window.innerWidth - box.right : box.left)
+			})
+			.toBe(0)
 	})
 
 	test('the drag handle is a labelled button with a 48px target', async () => {

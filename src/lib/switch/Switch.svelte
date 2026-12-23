@@ -86,12 +86,17 @@
 			var(--np-color-on-surface-variant)
 		);
 		position: relative;
+		/* The padding goes around the track, also under a border-box reset. */
+		box-sizing: content-box;
+		flex-shrink: 0;
 		width: 3.25rem;
 		height: 2rem;
 		padding: 0.25rem;
 		cursor: pointer;
 		border-radius: var(--np-shape-corner-full);
 		-webkit-tap-highlight-color: transparent;
+		/* The state layer. */
+		color: var(--np-color-on-surface);
 	}
 	:global(label) {
 		-webkit-tap-highlight-color: transparent;
@@ -210,8 +215,7 @@
 	}
 
 	.np-switch:not(.np-error):has(input:checked) {
-		--np-ripple-hover-color: var(--np-switch-selected-track-color, var(--np-color-primary));
-		--np-ripple-pressed-color: var(--np-switch-selected-track-color, var(--np-color-primary));
+		color: var(--np-switch-selected-track-color, var(--np-color-primary));
 	}
 
 	.np-disabled .np-handle {
@@ -246,8 +250,7 @@
 	}
 
 	.np-error {
-		--np-ripple-hover-color: var(--np-color-error);
-		--np-ripple-pressed-color: var(--np-color-error);
+		color: var(--np-color-error);
 	}
 
 	.np-disabled .np-track {

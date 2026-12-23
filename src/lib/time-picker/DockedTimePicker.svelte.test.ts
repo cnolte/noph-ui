@@ -31,6 +31,13 @@ describe('text field', async () => {
 		await expect.element(page.getByText('hh:mm AM/PM')).toBeInTheDocument()
 	})
 
+	test('has 36px tall action buttons', async () => {
+		await setup()
+		await openPicker()
+		const buttons = [...document.querySelectorAll('.np-docked-time-picker-actions .np-button')]
+		expect(buttons.map((button) => button.getBoundingClientRect().height)).toEqual([36, 36])
+	})
+
 	test('reads a 24 hour locale the way that locale writes it', async () => {
 		await setup({ locale: 'de-DE' })
 		await expect.element(page.getByRole('textbox', { name: /^Time\b/ })).toHaveValue('14:30')

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import { PressMorph } from '#lib/press.svelte.js'
 	import CircularProgress from '#lib/progress/CircularProgress.svelte'
 	import Ripple from '#lib/ripple/Ripple.svelte'
@@ -174,9 +175,6 @@
 		opacity: 0;
 	}
 	.np-button {
-		/* State layers take the content color of each variant and state. */
-		--np-ripple-hover-color: currentColor;
-		--np-ripple-pressed-color: currentColor;
 		box-sizing: border-box;
 		font: inherit;
 		background-color: transparent;
@@ -224,7 +222,7 @@
 	}
 	.s {
 		font-size: 0.875rem;
-		height: 2.5rem;
+		height: var(--_button-height, 2.5rem);
 		padding-inline: var(--np-button-padding, 1rem);
 		gap: var(--np-button-gap, 0.5rem);
 		--_icon-size: var(--np-button-icon-size, 1.25rem);
@@ -296,14 +294,6 @@
 	}
 	.outlined-disabled {
 		--_outlined-border-color: color-mix(in srgb, var(--np-color-on-surface) 12%, transparent);
-	}
-	/* Extra small and small buttons keep a 48px tall target around them. */
-	.np-touch {
-		position: absolute;
-		inset-inline: 0;
-		top: 50%;
-		translate: 0 -50%;
-		height: max(3rem, 100%);
 	}
 	.text {
 		color: var(--np-text-button-label-text-color, var(--np-color-primary));

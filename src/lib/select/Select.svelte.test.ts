@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import AutoComplete from '#lib/autocomplete/AutoComplete.svelte'
 import Harness from './MenuWidthHarness.test.svelte'
 import Select from './Select.svelte'
 import MultiHarness from './SelectOptionsHarness.test.svelte'
@@ -19,6 +20,37 @@ describe.each(['select', 'autocomplete'] as const)('%s menu width', async (which
 		expect(fieldWidth).toBe(Number.parseInt(width, 10))
 
 		await expect.poll(() => Math.round(menu.getBoundingClientRect().width)).toBe(fieldWidth)
+	})
+})
+
+describe('menuVariant', async () => {
+	const options = ['a', 'b', 'c'].map((value) => ({ value, label: value }))
+
+	test.each([Select, AutoComplete])('the options are expressive by default', async (Component) => {
+		await render(Component as typeof Select, { label: 'Letter', options })
+		const menu = document.querySelector<HTMLElement>('.np-menu-container')!
+		menu.showPopover()
+
+		expect(getComputedStyle(menu).borderTopLeftRadius).toBe('16px')
+		const items = [...menu.querySelectorAll<HTMLElement>('.np-item')]
+		expect(items.map((item) => item.offsetHeight)).toEqual([44, 44, 44])
+		expect(items.map((item) => getComputedStyle(item).borderStartStartRadius)).toEqual([
+			'12px',
+			'4px',
+			'4px',
+		])
+		expect(getComputedStyle(items[2]).borderEndEndRadius).toBe('12px')
+	})
+
+	test.each([Select, AutoComplete])('baseline goes back to square options', async (Component) => {
+		await render(Component as typeof Select, { label: 'Letter', options, menuVariant: 'baseline' })
+		const menu = document.querySelector<HTMLElement>('.np-menu-container')!
+		menu.showPopover()
+
+		expect(getComputedStyle(menu).borderTopLeftRadius).toBe('4px')
+		const item = menu.querySelector<HTMLElement>('.np-item')!
+		expect(item.offsetHeight).toBe(48)
+		expect(getComputedStyle(item).borderStartStartRadius).toBe('0px')
 	})
 })
 

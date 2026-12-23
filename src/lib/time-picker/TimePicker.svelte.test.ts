@@ -1,6 +1,7 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { targetSize } from '#lib/internal/target.test.helpers.js'
 import Harness from './TimePickerHarness.test.svelte'
 
 const setup = (props: Record<string, unknown> = {}) =>
@@ -88,6 +89,19 @@ describe('TimePicker', () => {
 		expect(box('.np-time-scroll').height).toBe(140)
 		expect(box('.np-period-option').height).toBe(40)
 		expect(box('.np-time-picker-mode-toggle').height).toBeGreaterThanOrEqual(40)
+	})
+
+	test('gives its period buttons a 48px target, side by side', async () => {
+		document.body.style.padding = '16px'
+		onTestFinished(() => {
+			document.body.style.removeProperty('padding')
+		})
+		await setup({ hour12: true })
+		for (const name of ['AM', 'PM'])
+			expect(targetSize(page.getByRole('radio', { name, exact: true }).element())).toEqual({
+				width: 48,
+				height: 48,
+			})
 	})
 
 	test('keeps the mode toggle at the bottom of its column, also without the day period', async () => {

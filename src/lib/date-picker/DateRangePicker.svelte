@@ -390,10 +390,12 @@
 
 	{#snippet actions()}
 		{#if exit.visible}
-			<Button type="button" variant="text" onclick={close}>{cancelLabel}</Button>
-			<Button type="button" variant="text" disabled={!canConfirm} onclick={confirm}>
-				{confirmLabel}
-			</Button>
+			<div class="np-date-range-picker-actions">
+				<Button type="button" variant="text" onclick={close}>{cancelLabel}</Button>
+				<Button type="button" variant="text" disabled={!canConfirm} onclick={confirm}>
+					{confirmLabel}
+				</Button>
+			</div>
 		{/if}
 	{/snippet}
 </Dialog>
@@ -406,6 +408,8 @@
 		--np-dialog-padding: 0;
 		--np-dialog-max-height: 100dvh;
 		--np-dialog-elevation: none;
+		--_actions-space: 0;
+		--_surface-height: 100dvh;
 		--np-dialog-container-color: var(
 			--np-date-range-picker-container-color,
 			var(--np-color-surface-container-high)
@@ -416,15 +420,7 @@
 		);
 	}
 
-	:global(.np-date-range-picker .np-dialog) {
-		height: 100dvh;
-	}
-
-	:global(.np-date-range-picker .np-dialog-scroller) {
-		overflow: hidden;
-	}
-
-	:global(.np-date-range-picker .np-dialog .np-dialog-actions) {
+	.np-date-range-picker-actions {
 		display: none;
 	}
 
@@ -432,7 +428,9 @@
 		display: flex;
 		flex-direction: column;
 		height: 100%;
+		/* It shrinks to the dialog, and the months in it scroll instead. */
 		min-height: 0;
+		overflow: hidden;
 	}
 
 	.np-date-range-picker-header,
@@ -568,19 +566,16 @@
 			--np-dialog-container-width: fit-content;
 			--np-dialog-inset: 2rem 1rem;
 			--np-dialog-max-height: calc(100dvh - 3rem);
+			--_surface-height: auto;
 			--np-dialog-container-shape: var(
 				--np-date-range-picker-container-shape,
 				var(--np-shape-corner-extra-large)
 			);
 		}
 
-		:global(.np-date-range-picker .np-dialog) {
-			height: auto;
-		}
-
-		:global(.np-date-range-picker .np-dialog .np-dialog-actions) {
+		.np-date-range-picker-actions {
 			display: flex;
-			margin-top: 0;
+			gap: 0.5rem;
 			padding: 0.5rem 0.75rem 0.75rem;
 		}
 

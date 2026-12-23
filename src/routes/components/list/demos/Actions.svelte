@@ -5,7 +5,7 @@
 	let last = $state('nothing yet')
 </script>
 
-<div style="width:100%;max-width:340px">
+<div style="width:340px;max-width:100%">
 	<List aria-label="Account">
 		<ListItem onclick={() => (last = 'Profile')}>
 			Profile

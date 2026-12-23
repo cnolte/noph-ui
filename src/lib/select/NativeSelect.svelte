@@ -8,6 +8,7 @@
 		supportingText,
 		issues,
 		variant = 'outlined',
+		menuVariant = 'expressive',
 		value = $bindable(),
 		label,
 		disabled,
@@ -74,7 +75,11 @@
 				]
 					.filter(Boolean)
 					.join(' ') || undefined}
-				class="np-select np-field-value"
+				class={[
+					'np-select',
+					'np-field-value',
+					menuVariant === 'expressive' && 'np-select-expressive',
+				]}
 			>
 				{@render children?.()}
 			</select>
@@ -218,7 +223,67 @@
 		color: var(--np-color-on-surface-variant);
 	}
 
+	/* The picker as an expressive Menu, with the same sizes, colors and tokens. */
+	.np-select-expressive::picker(select) {
+		background-color: var(--np-menu-container-color, var(--np-color-surface-container-low));
+		border-radius: var(--np-menu-container-shape, var(--np-shape-corner-large));
+		padding: var(--np-menu-inset, 0.25rem);
+	}
+	.np-select.np-select-expressive :global(option) {
+		--_icon-size: 1.25rem;
+		--_radius: var(--np-menu-item-shape, var(--np-shape-corner-extra-small));
+		--_start: var(--_radius);
+		--_end: var(--_radius);
+		height: auto;
+		min-height: var(--np-menu-item-container-height, 2.75rem);
+		margin: 0;
+		padding-block: 0.5rem;
+		padding-inline: var(--np-menu-item-padding-inline, 1rem);
+		gap: var(--np-menu-item-gap, 0.75rem);
+		border-start-start-radius: var(--_start);
+		border-start-end-radius: var(--_start);
+		border-end-start-radius: var(--_end);
+		border-end-end-radius: var(--_end);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 500;
+		letter-spacing: 0;
+	}
+	.np-select.np-select-expressive > :global(option:where(:first-child)) {
+		--_start: var(--np-menu-item-end-shape, var(--np-shape-corner-medium));
+	}
+	.np-select.np-select-expressive > :global(option:where(:last-child)) {
+		--_end: var(--np-menu-item-end-shape, var(--np-shape-corner-medium));
+	}
+	.np-select.np-select-expressive :global(option:checked) {
+		--_radius: var(--np-menu-item-selected-shape, var(--np-shape-corner-medium));
+		--_start: var(--_radius);
+		--_end: var(--_radius);
+		--_container: var(--np-menu-item-selected-container-color, var(--np-color-tertiary-container));
+		--_label: var(--np-menu-item-selected-label-text-color, var(--np-color-on-tertiary-container));
+		background-color: var(--_container);
+		color: var(--_label);
+	}
+	.np-select.np-select-expressive :global(option:checked:hover) {
+		background-color: color-mix(in srgb, var(--_label) 8%, var(--_container));
+	}
+	.np-select.np-select-expressive :global(option:checked:disabled) {
+		color: color-mix(in srgb, var(--_label) 38%, transparent);
+	}
+	.np-select.np-select-expressive :global(optgroup > legend) {
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 500;
+		letter-spacing: 0.031rem;
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
+		.np-select.np-select-expressive :global(option) {
+			transition:
+				border-radius var(--np-motion-expressive-fast-spatial),
+				background-color var(--np-motion-expressive-fast-effects);
+		}
+
 		/* Closes like Menu: a fade and a slight shrink on the default effects curve. */
 		::picker(select) {
 			transition:

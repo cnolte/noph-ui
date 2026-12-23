@@ -49,8 +49,10 @@
 <style>
 	.np-chip-set-wrapper {
 		overflow: auto;
-		padding: 0.5rem;
-		margin: -0.5rem;
+		--_room: 0.5rem;
+		padding: var(--_room);
+		margin: calc(-1 * var(--_room));
+		margin-block-start: calc(var(--_chip-set-space, 0px) - var(--_room));
 	}
 	.np-chip-set-wrapper:has(.np-chip-set > :global(*)) {
 		margin-inline-end: 0;

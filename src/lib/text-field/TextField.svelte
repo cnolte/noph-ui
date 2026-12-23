@@ -237,6 +237,7 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		min-width: 0;
+		--_chip-set-space: calc(var(--top-space) - 3px);
 	}
 
 	.input-wrapper > * {
@@ -292,10 +293,6 @@
 	}
 	.input-wrapper .np-field-input {
 		min-width: 20px;
-	}
-	.input-wrapper :global(.np-chip-set-wrapper) {
-		padding-top: calc(var(--top-space) - 3px);
-		margin-top: 0;
 	}
 
 	.prefix {

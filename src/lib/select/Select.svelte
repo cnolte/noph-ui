@@ -35,6 +35,7 @@
 		multiple,
 		virtualThreshold = 300,
 		clampMenuWidth = false,
+		menuVariant = 'expressive',
 		'aria-invalid': ariaInvalid,
 		'aria-describedby': ariaDescribedby,
 		'aria-errormessage': ariaErrormessage,
@@ -350,6 +351,7 @@
 	id="listbox-{uid}"
 	style={`position-anchor:--${uid};${widthProp}:anchor-size(width)`}
 	role="listbox"
+	variant={menuVariant}
 	aria-multiselectable={multiple}
 	--np-menu-justify-self="none"
 	--np-menu-position-area="bottom span-right"

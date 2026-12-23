@@ -2,8 +2,16 @@
 	import { resolve } from '$app/paths'
 	import Code from '../../Code.svelte'
 	import DemoContainer from '../../DemoContainer.svelte'
+	import Baseline from './demos/Baseline.svelte'
+	import BaselineSource from './demos/Baseline.svelte?raw'
+	import Choice from './demos/Choice.svelte'
+	import ChoiceSource from './demos/Choice.svelte?raw'
+	import Groups from './demos/Groups.svelte'
+	import GroupsSource from './demos/Groups.svelte?raw'
 	import MenuUsage from './demos/MenuUsage.svelte'
 	import MenuUsageSource from './demos/MenuUsage.svelte?raw'
+	import Vibrant from './demos/Vibrant.svelte'
+	import VibrantSource from './demos/Vibrant.svelte?raw'
 </script>
 
 <svelte:head>
@@ -28,10 +36,40 @@
 </p>
 
 <h2 id="usage">Usage<a href="#usage" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>
+	The menu has large corners and its items are inset from the edge. The selected one stands out by
+	shape and color.
+</p>
 <DemoContainer>
 	<MenuUsage />
 </DemoContainer>
 <Code value={MenuUsageSource} />
+
+<h2 id="variants">Variants<a href="#variants" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="vibrant">Vibrant<a href="#vibrant" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>
+	<code>color="vibrant"</code> puts the menu on a tertiary container, with a solid tertiary
+	selection. It draws more attention than the default <code>standard</code> colors, so save it for menus
+	that are central to the task.
+</p>
+<DemoContainer>
+	<Vibrant />
+</DemoContainer>
+<Code value={VibrantSource} />
+
+<h3 id="baseline">Baseline<a href="#baseline" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>
+	<code>variant="baseline"</code> is the earlier Material 3 style, with small corners and items of
+	48px that reach the edge. A <code>Divider</code> separates the items, and groups get one
+	automatically.
+	<code>color</code> has no effect here. <code>Select</code>, <code>NativeSelect</code>,
+	<code>AutoComplete</code>
+	and <code>SplitButton</code> switch their menu with <code>menuVariant="baseline"</code>.
+</p>
+<DemoContainer>
+	<Baseline />
+</DemoContainer>
+<Code value={BaselineSource} />
 
 <h2 id="methods">Methods<a href="#methods" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
@@ -86,21 +124,11 @@
 	<code>role="menuitemcheckbox"</code>
 	when each option toggles on its own. Both announce <code>selected</code> as checked.
 </p>
-<Code
-	value={`<Menu anchor={sortBtn} id="sort-menu">
-	{#each ['Name', 'Date', 'Size'] as option (option)}
-		<MenuItem
-			role="menuitemradio"
-			selected={sort === option}
-			command="hide-popover"
-			commandfor="sort-menu"
-			onclick={() => (sort = option)}
-		>
-			{option}
-		</MenuItem>
-	{/each}
-</Menu>`}
-/>
+<DemoContainer>
+	<Choice />
+</DemoContainer>
+<Code value={ChoiceSource} />
+<p>A <code>Divider</code> sets items apart within one surface.</p>
 <Code
 	value={`<Menu anchor={menuBtn} id="account-menu">
 	<MenuItem>
@@ -112,6 +140,23 @@
 	<MenuItem disabled>Sign out</MenuItem>
 </Menu>`}
 />
+
+<h2 id="groups">Groups<a href="#groups" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>
+	<code>MenuGroup</code> bundles related items on a surface of their own, with a 2px gap to the next
+	group. A <code>label</code> puts a small heading above the items and names the group for screen
+	readers. Keep it to two or three groups, and prefer a <code>Divider</code> in long menus that scroll.
+</p>
+<p>
+	The gaps need every item to be in a group. With loose items next to the groups, the menu stays one
+	surface: a line separates two groups, and you set the loose items apart with a <code>
+		Divider
+	</code>.
+</p>
+<DemoContainer>
+	<Groups />
+</DemoContainer>
+<Code value={GroupsSource} />
 
 <h2 id="placement">Placement<a href="#placement" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>
@@ -148,6 +193,7 @@
 </p>
 
 <h2 id="theming">Theming<a href="#theming" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Values in brackets are those of <code>color="vibrant"</code>.</p>
 <table>
 	<thead>
 		<tr>
@@ -158,7 +204,9 @@
 	<tbody>
 		<tr>
 			<td><code>--np-menu-container-color</code></td>
-			<td><code>--np-color-surface-container</code></td>
+			<td>
+				<code>--np-color-surface-container-low</code> (<code>--np-color-tertiary-container</code>)
+			</td>
 		</tr>
 		<tr>
 			<td><code>--np-menu-text-color</code></td>
@@ -166,7 +214,7 @@
 		</tr>
 		<tr>
 			<td><code>--np-menu-container-shape</code></td>
-			<td><code>--np-shape-corner-extra-small</code></td>
+			<td><code>--np-shape-corner-large</code></td>
 		</tr>
 		<tr>
 			<td><code>--np-menu-elevation</code></td>
@@ -198,11 +246,53 @@
 		</tr>
 		<tr>
 			<td><code>--np-menu-item-container-height</code></td>
-			<td><code>3rem</code></td>
+			<td><code>2.75rem</code></td>
 		</tr>
 		<tr>
 			<td><code>--np-menu-item-padding-inline</code></td>
-			<td><code>0.75rem</code></td>
+			<td><code>1rem</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-inset</code></td>
+			<td><code>0.25rem</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-item-shape</code></td>
+			<td><code>--np-shape-corner-extra-small</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-item-end-shape</code></td>
+			<td><code>--np-shape-corner-medium</code>, at the top and bottom of a menu or group</td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-item-selected-shape</code></td>
+			<td><code>--np-shape-corner-medium</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-item-selected-container-color</code></td>
+			<td>
+				<code>--np-color-tertiary-container</code> (<code>--np-color-tertiary</code>)
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-item-selected-label-text-color</code></td>
+			<td>
+				<code>--np-color-on-tertiary-container</code> (<code>--np-color-on-tertiary</code>)
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-group-gap</code></td>
+			<td><code>2px</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-group-shape</code></td>
+			<td><code>--np-shape-corner-small</code>, where groups meet</td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-group-label-color</code></td>
+			<td>
+				<code>--np-color-on-surface-variant</code> (<code>--np-color-on-tertiary-container</code>)
+			</td>
 		</tr>
 	</tbody>
 </table>
@@ -216,13 +306,46 @@
 	the items with the
 	<a class="link" href={resolve('/components/list')}>list tokens</a>.
 </p>
+<h3 id="baseline-tokens">
+	Baseline tokens<a href="#baseline-tokens" aria-hidden="true" tabindex="-1">#</a>
+</h3>
+<p>
+	A baseline menu has other defaults for these tokens. The tokens for the inset, the item shapes,
+	the selected item and the gap and shape of groups have no effect on it.
+</p>
+<table>
+	<thead>
+		<tr>
+			<th>Token</th>
+			<th>Default value</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><code>--np-menu-container-color</code></td>
+			<td><code>--np-color-surface-container</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-container-shape</code></td>
+			<td><code>--np-shape-corner-extra-small</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-item-container-height</code></td>
+			<td><code>3rem</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-menu-item-padding-inline</code></td>
+			<td><code>0.75rem</code></td>
+		</tr>
+	</tbody>
+</table>
 <h3 id="example">Example<a href="#example" aria-hidden="true" tabindex="-1">#</a></h3>
 <Code
 	value={`<Menu
 	anchor={menuBtn}
 	id="themed-menu"
 	--np-menu-container-color="var(--np-color-surface-container-highest)"
-	--np-menu-container-shape="1rem"
+	--np-menu-container-shape="1.5rem"
 	--np-menu-position-area="top"
 >
 	<MenuItem>New York</MenuItem>
@@ -285,6 +408,54 @@
 			<td><code>HTMLDivElement | undefined</code></td>
 			<td><code>undefined</code></td>
 			<td>Bindable reference to the menu element.</td>
+		</tr>
+		<tr>
+			<td><code>variant</code></td>
+			<td><code>'expressive' | 'baseline'</code></td>
+			<td><code>'expressive'</code></td>
+			<td>
+				<code>expressive</code> gives the menu round corners, inset items whose shape follows their
+				state, and gaps between groups. <code>baseline</code> is the earlier style with small corners.
+			</td>
+		</tr>
+		<tr>
+			<td><code>color</code></td>
+			<td><code>'standard' | 'vibrant'</code></td>
+			<td><code>'standard'</code></td>
+			<td>
+				The colors of the menu: surface based or tertiary based. No effect on a baseline menu.
+			</td>
+		</tr>
+	</tbody>
+</table>
+<h3 id="menugroup-attributes">
+	MenuGroup attributes<a href="#menugroup-attributes" aria-hidden="true" tabindex="-1">#</a>
+</h3>
+<p>
+	Other attributes go to the <code>role="group"</code> element. Without a <code>label</code>, pass
+	an <code>aria-label</code> when the group needs a name.
+</p>
+<table>
+	<thead>
+		<tr>
+			<th>Attribute</th>
+			<th>Type</th>
+			<th>Default</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><code>label</code></td>
+			<td><code>string | undefined</code></td>
+			<td><code>undefined</code></td>
+			<td>A heading above the items, which also names the group for assistive technology.</td>
+		</tr>
+		<tr>
+			<td><code>element</code></td>
+			<td><code>HTMLDivElement | undefined</code></td>
+			<td><code>undefined</code></td>
+			<td>Bindable reference to the group element.</td>
 		</tr>
 	</tbody>
 </table>

@@ -27,5 +27,16 @@ export interface ListProps extends HTMLAttributes<HTMLUListElement> {
 	 * The selection itself stays with you, through `selected` and `onclick` on the items.
 	 */
 	selection?: 'single' | 'multiple'
+	/**
+	 * `expressive`, the default, gives the list round corners and items whose shape follows their
+	 * state: they round off further on hover, focus and press, and fully when selected. `baseline`
+	 * is the earlier style with square items and no container.
+	 */
+	variant?: 'baseline' | 'expressive'
+	/**
+	 * Gives each item of an expressive list its own container, with a small gap between items.
+	 * Has no effect on a baseline list.
+	 */
+	segmented?: boolean
 	element?: HTMLUListElement
 }

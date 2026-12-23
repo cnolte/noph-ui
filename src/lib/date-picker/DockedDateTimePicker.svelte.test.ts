@@ -231,6 +231,13 @@ describe('month and year menus', async () => {
 			.toBe('August')
 	})
 
+	test('has 36px tall action buttons', async () => {
+		await setup()
+		await openPicker()
+		const buttons = [...document.querySelectorAll('.np-docked-date-time-picker-actions .np-button')]
+		expect(buttons.map((button) => button.getBoundingClientRect().height)).toEqual([36, 36])
+	})
+
 	test('the panel keeps its height through every view, so the time columns hold still', async () => {
 		await setup()
 		await openPicker()

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { targetSize } from '#lib/internal/target.test.helpers.js'
 import Form from './DockedDatePickerForm.test.svelte'
 import Harness from './DockedDatePickerHarness.test.svelte'
 import Layout from './DockedDatePickerLayout.test.svelte'
@@ -279,6 +280,13 @@ describe('month and year menus', async () => {
 		const header = document.querySelector('.np-date-picker-menu-button')!.getBoundingClientRect()
 		const covered = document.querySelector('.np-month-panel-views')!.getBoundingClientRect()
 		expect(covered.top).toBeGreaterThanOrEqual(header.bottom + 5)
+	})
+
+	test('has 36px tall action buttons', async () => {
+		await setup()
+		await openCalendar()
+		const buttons = [...document.querySelectorAll('.np-docked-date-picker-actions .np-button')]
+		expect(buttons.map((button) => button.getBoundingClientRect().height)).toEqual([36, 36])
 	})
 
 	test('the panel keeps its height through every view, so nothing jumps', async () => {
@@ -643,6 +651,15 @@ describe('keyboard and targets of the spec', async () => {
 		expect([Math.round(touch.width), Math.round(touch.height)]).toEqual([48, 48])
 		const tip = document.getElementById(arrow.getAttribute('aria-describedby')!)
 		expect(tip?.textContent?.trim()).toBe('Previous year (Shift+Page up)')
+	})
+
+	test('gives its month and year buttons a 48dp tall target', async () => {
+		await setup()
+		await openCalendar()
+
+		const buttons = document.querySelectorAll('.np-date-picker-menu-button')
+		expect(buttons).toHaveLength(2)
+		for (const button of buttons) expect(targetSize(button).height).toBe(48)
 	})
 
 	test('shows the full weekday on hover', async () => {

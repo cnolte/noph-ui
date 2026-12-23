@@ -148,7 +148,7 @@
 	--np-dialog-elevation="none"
 	--np-dialog-container-color="var(--np-time-picker-container-color, var(--np-color-surface-container))"
 	--np-dialog-padding={wide ? '1.5rem' : '0.75rem'}
-	--_actions-gap={actionsGap}
+	--_actions-space={actionsGap}
 	--_panel-width={panelWidth}
 	ontoggle={(event) => {
 		if (event.newState === 'open') {
@@ -191,23 +191,26 @@
 	{/if}
 
 	{#snippet actions()}
-		{#if modeToggle}
-			<ModeToggle
-				mode={shown}
-				home={shownHome}
-				{inputModeLabel}
-				{dialModeLabel}
-				{scrollModeLabel}
-				ontoggle={() => panel?.switchMode(() => (mode = mode === 'input' ? home.current : 'input'))}
-			/>
-		{:else}
-			<span></span>
-		{/if}
-		<div class="np-time-picker-confirm">
-			<Button type="button" variant="text" onclick={close}>{cancelLabel}</Button>
-			<Button type="button" variant="text" disabled={!pending.usable} onclick={confirm}>
-				{confirmLabel}
-			</Button>
+		<div class="np-time-picker-actions">
+			{#if modeToggle}
+				<ModeToggle
+					mode={shown}
+					home={shownHome}
+					{inputModeLabel}
+					{dialModeLabel}
+					{scrollModeLabel}
+					ontoggle={() =>
+						panel?.switchMode(() => (mode = mode === 'input' ? home.current : 'input'))}
+				/>
+			{:else}
+				<span></span>
+			{/if}
+			<div class="np-time-picker-confirm">
+				<Button type="button" variant="text" onclick={close}>{cancelLabel}</Button>
+				<Button type="button" variant="text" disabled={!pending.usable} onclick={confirm}>
+					{confirmLabel}
+				</Button>
+			</div>
 		</div>
 	{/snippet}
 </Dialog>
@@ -221,21 +224,13 @@
 />
 
 <style>
-	/* The 48dp action row, as far under the fields or the dial as the layout asks. */
-	:global(dialog.np-time-picker-dialog .np-dialog-actions) {
+	.np-time-picker-actions {
+		display: flex;
+		flex-grow: 1;
 		justify-content: space-between;
 		align-items: center;
+		gap: 0.5rem;
 		min-height: 3rem;
-		margin-top: var(--_actions-gap);
-	}
-
-	/*
-	 * The fields reach the edge of the scrolling area, which would cut off their focus ring (3dp, 2dp
-	 * out, growing to 6dp as it comes in). Room for it inside, taken back from the padding outside.
-	 */
-	:global(.np-time-picker-dialog .np-dialog-scroller) {
-		margin: -0.5rem;
-		padding: 0.5rem;
 	}
 
 	:global(.np-time-picker-dialog .np-time-picker) {

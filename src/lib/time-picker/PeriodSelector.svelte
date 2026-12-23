@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import Ripple from '#lib/ripple/Ripple.svelte'
 	import type { PeriodSelectorProps } from './internalTypes.js'
 
@@ -64,6 +65,7 @@
 			{period.text}
 			{#if !disabled && !period.unreachable}
 				<Ripple />
+				<span class="np-touch"></span>
 			{/if}
 		</button>
 	{/each}
@@ -115,7 +117,6 @@
 		padding: 0;
 		border: 0;
 		min-width: 0;
-		overflow: hidden;
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
 		border-radius: var(
@@ -137,6 +138,10 @@
 		);
 	}
 
+	.np-period-option:not(.selected) > :global(.np-ripple-surface) {
+		color: var(--np-color-on-surface);
+	}
+
 	.np-period-option.selected {
 		font-weight: 600;
 		border-radius: var(
@@ -148,14 +153,6 @@
 			var(--np-color-primary-container)
 		);
 		color: var(
-			--np-time-picker-period-selector-selected-label-color,
-			var(--np-color-on-primary-container)
-		);
-		--np-ripple-hover-color: var(
-			--np-time-picker-period-selector-selected-label-color,
-			var(--np-color-on-primary-container)
-		);
-		--np-ripple-pressed-color: var(
 			--np-time-picker-period-selector-selected-label-color,
 			var(--np-color-on-primary-container)
 		);

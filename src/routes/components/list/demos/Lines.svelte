@@ -2,7 +2,7 @@
 	import { List, ListItem } from '#lib/index.js'
 </script>
 
-<List style="max-width:340px">
+<List style="width:340px;max-width:100%">
 	<ListItem>One line</ListItem>
 	<ListItem supportingText="Supporting text">Two lines</ListItem>
 	<ListItem

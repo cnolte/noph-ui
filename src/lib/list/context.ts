@@ -1,8 +1,9 @@
 import { getContext, setContext } from 'svelte'
 
-/** Tells the items of a `List` with `selection` to be options of a listbox. */
+/** Tells the items of a `List` to be options of a listbox, and which style they take. */
 export interface ListContext {
 	readonly selection: 'single' | 'multiple' | undefined
+	readonly variant: 'baseline' | 'expressive'
 }
 
 const key = Symbol('np-list')

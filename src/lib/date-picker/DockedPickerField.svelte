@@ -181,16 +181,18 @@
 
 <Menu
 	bind:this={menu}
+	variant="baseline"
 	id={menuId}
 	role="dialog"
 	aria-label={label}
 	aria-modal="false"
 	class={['np-docked-picker-menu', `np-docked-${kind}-menu`]}
-	style={`position-anchor:--${uid};`}
+	style={`position-anchor:--${uid};outline:none;`}
 	--np-menu-justify-self="none"
 	--np-menu-position-area="bottom span-right"
 	--np-menu-over-anchor-position-area="span-all span-right"
 	--np-menu-margin="0"
+	--_menu-padding="0"
 	--np-menu-elevation="none"
 	--np-menu-container-color={`var(--np-docked-${kind}-container-color, var(--np-color-surface-container-high))`}
 	--np-menu-container-shape={`var(--np-docked-${kind}-container-shape, var(--np-shape-corner-large))`}
@@ -213,14 +215,3 @@
 		{@render children()}
 	{/if}
 </Menu>
-
-<style>
-	:global(.np-docked-picker-menu .np-menu) {
-		padding: 0;
-	}
-
-	/* The menu takes focus only after a click on a bare part of it, so its keys keep working. */
-	:global(.np-docked-picker-menu:focus) {
-		outline: none;
-	}
-</style>

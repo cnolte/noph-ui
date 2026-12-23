@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import CheckIcon from '#lib/icons/CheckIcon.svelte'
 	import { arrowKeyNav, rovingTabindex } from '#lib/keyboard-nav.js'
 	import Ripple from '#lib/ripple/Ripple.svelte'
@@ -116,9 +117,6 @@
 
 <style>
 	.np-segmented-buttons {
-		/* State layers take the content color of each variant and state. */
-		--np-ripple-hover-color: currentColor;
-		--np-ripple-pressed-color: currentColor;
 		/* As wide as its labels need, every segment as wide as the widest. */
 		display: inline-grid;
 		box-sizing: border-box;
@@ -201,14 +199,6 @@
 	.np-segmented-button:last-child {
 		border-start-end-radius: var(--np-shape-corner-full);
 		border-end-end-radius: var(--np-shape-corner-full);
-	}
-	/* Each segment keeps a 48px tall target. */
-	.np-touch {
-		position: absolute;
-		inset-inline: 0;
-		top: 50%;
-		translate: 0 -50%;
-		height: max(3rem, 100%);
 	}
 	.np-segmented-button:has(input:checked) {
 		color: var(--np-color-on-secondary-container);

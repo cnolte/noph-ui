@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { resolve } from '#lib/internal/colors.test.helpers.js'
 import Harness from './NavigationBarHarness.test.svelte'
 
 const items = () => [...document.querySelectorAll<HTMLElement>('.np-navigation-bar-item')]
@@ -93,6 +94,15 @@ describe('NavigationBar', async () => {
 		await expect
 			.poll(() => item.querySelector('.np-ripple-surface')!.classList.contains('np-ripple-hovered'))
 			.toBe(true)
+	})
+
+	test('the state layer is on secondary container, selected or not', async () => {
+		await render(Harness)
+
+		for (const item of items())
+			expect(
+				getComputedStyle(item.querySelector('.np-ripple-surface')!, '::before').backgroundColor,
+			).toBe(resolve('--np-color-on-secondary-container'))
 	})
 
 	test('a focused item shows a 10% state layer', async () => {

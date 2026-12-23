@@ -169,6 +169,15 @@
 			<td>Bindable. Whether the suggestion menu is open. Set it to open or close the menu.</td>
 		</tr>
 		<tr>
+			<td><code>menuVariant</code></td>
+			<td><code>'expressive' | 'baseline'</code></td>
+			<td><code>'expressive'</code></td>
+			<td>
+				The style of the menu, like <code>variant</code> on
+				<a class="link" href={resolve('/components/menu')}>Menu</a>.
+			</td>
+		</tr>
+		<tr>
 			<td><code>clampMenuWidth</code></td>
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>

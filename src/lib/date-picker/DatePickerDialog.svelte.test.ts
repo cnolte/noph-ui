@@ -1,6 +1,8 @@
 import { expect, onTestFinished, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { resolve } from '#lib/internal/colors.test.helpers.js'
+import { targetSize } from '#lib/internal/target.test.helpers.js'
 import Harness from './DatePickerDialogHarness.test.svelte'
 
 const setup = (props: Record<string, unknown> = {}) =>
@@ -300,6 +302,23 @@ test('heads with the weekday, month and day, as M3 shows it', async () => {
 	await expect.element(page.getByRole('heading', { level: 2 })).toHaveTextContent('Sun, Aug 17')
 })
 
+test('keeps the actions 4px below the calendar and 8px below the years and the input', async () => {
+	await setup({ value: '2025-09-15', modeToggle: true })
+	await openDialog()
+	const gap = () =>
+		action('Cancel').element().getBoundingClientRect().top -
+		document.querySelector('.np-date-picker-dialog-content')!.getBoundingClientRect().bottom
+
+	await expect.poll(gap).toBe(4)
+	const years = document.querySelector<HTMLElement>('.np-date-picker-dialog-year-button')!
+	years.click()
+	await expect.poll(gap).toBe(8)
+	years.click()
+	await expect.poll(gap).toBe(4)
+	await action('Switch to text input mode').click()
+	await expect.poll(gap).toBe(8)
+})
+
 test('casts no shadow, as M3 date pickers do not', async () => {
 	await setup({ value: '2025-09-15' })
 	await openDialog()
@@ -307,4 +326,20 @@ test('casts no shadow, as M3 date pickers do not', async () => {
 	expect(
 		getComputedStyle(document.querySelector('.np-date-picker-dialog .np-dialog')!).boxShadow,
 	).toBe('none')
+})
+
+test('gives the month and year button a 48dp tall target', async () => {
+	await setup({ value: '2025-09-15' })
+	await openDialog()
+
+	const button = document.querySelector('.np-date-picker-dialog-year-button')!
+	expect(targetSize(button).height).toBeGreaterThanOrEqual(48)
+})
+
+test('the state layer of a day takes the color of its number', async () => {
+	await setup({ value: '2025-09-15' })
+	await openDialog()
+
+	const layer = document.querySelector('.np-calendar-day.selected .np-ripple-surface')!
+	expect(getComputedStyle(layer, '::before').backgroundColor).toBe(resolve('--np-color-on-primary'))
 })

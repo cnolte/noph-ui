@@ -1,6 +1,7 @@
 import { describe, expect, onTestFinished, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { targetSize } from '#lib/internal/target.test.helpers.js'
 import Harness from './TimePickerDialogHarness.test.svelte'
 
 const VALUE = '14:30'
@@ -113,6 +114,8 @@ describe('layout and geometry', async () => {
 		expect(panel()!.classList.contains('np-horizontal')).toBe(true)
 		expect(box('.np-period-selector')).toEqual({ width: 216, height: 40 })
 		expect(box('.np-period-option')).toEqual({ width: 100, height: 40 })
+		for (const option of document.querySelectorAll('.np-period-option'))
+			expect(targetSize(option)).toEqual({ width: 100, height: 48 })
 	})
 
 	test('fits its panel, so nothing scrolls', async () => {

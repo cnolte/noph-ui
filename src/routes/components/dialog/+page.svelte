@@ -104,6 +104,11 @@
 	id="discard-dialog"
 />`}
 />
+<p>
+	<kbd>Escape</kbd> and the close button of a full-screen dialog run <code>oncancel</code> first.
+	Call <code>event.preventDefault()</code> in it to keep the dialog open, for example to ask in a second
+	dialog whether to discard the changes. The full-screen demo above does this once a field has text.
+</p>
 
 <h2 id="without-animation">
 	Without animation<a href="#without-animation" aria-hidden="true" tabindex="-1">#</a>
@@ -309,6 +314,15 @@
 			<td><code>'any'</code></td>
 			<td>
 				What closes the dialog: the scrim and <kbd>Escape</kbd>, only <kbd>Escape</kbd>, or neither.
+			</td>
+		</tr>
+		<tr>
+			<td><code>oncancel</code></td>
+			<td><code>(event: Event) =&gt; void</code></td>
+			<td><code>undefined</code></td>
+			<td>
+				Runs before <kbd>Escape</kbd> or the close button of a full-screen dialog closes it.
+				<code>event.preventDefault()</code> keeps it open.
 			</td>
 		</tr>
 		<tr>

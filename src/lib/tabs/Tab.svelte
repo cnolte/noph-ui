@@ -159,6 +159,14 @@
 		height: 3rem;
 		transition: color var(--np-motion-expressive-fast-effects);
 	}
+	.np-tab:is(:focus-visible, :active) {
+		color: var(--np-color-on-surface);
+	}
+	@media (hover: hover) {
+		.np-tab:hover {
+			color: var(--np-color-on-surface);
+		}
+	}
 	.np-tab-content-active {
 		--_focus-bottom: 4px;
 		transition: color var(--np-motion-expressive-default-effects);

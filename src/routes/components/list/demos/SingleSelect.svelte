@@ -6,7 +6,7 @@
 	let place = $state('Work')
 </script>
 
-<List selection="single" aria-label="Pick a place" style="max-width:340px">
+<List selection="single" aria-label="Pick a place" style="width:340px;max-width:100%">
 	{#each places as option (option)}
 		<ListItem selected={place === option} onclick={() => (place = option)}>
 			{option}

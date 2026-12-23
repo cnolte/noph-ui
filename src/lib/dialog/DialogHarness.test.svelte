@@ -10,6 +10,9 @@
 		role,
 		supportingText,
 		long = false,
+		divider,
+		padding,
+		oncancel,
 	}: {
 		open?: boolean
 		headlineLevel?: DialogProps['headlineLevel']
@@ -18,6 +21,9 @@
 		role?: DialogProps['role']
 		supportingText?: string
 		long?: boolean
+		divider?: boolean
+		padding?: string
+		oncancel?: DialogProps['oncancel']
 	} = $props()
 </script>
 
@@ -28,6 +34,9 @@
 	{closedby}
 	{role}
 	{supportingText}
+	{oncancel}
+	{divider}
+	--np-dialog-padding={padding}
 	headline="Reset settings?"
 	quick
 >

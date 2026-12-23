@@ -7,7 +7,7 @@
 	)}`
 </script>
 
-<List style="max-width:340px">
+<List style="width:340px;max-width:100%">
 	<ListItem supportingText="Leading icon">
 		Inbox
 		{#snippet start()}<Icon>mail</Icon>{/snippet}

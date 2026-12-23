@@ -3,6 +3,8 @@
 	import DemoContainer from '../../DemoContainer.svelte'
 	import Actions from './demos/Actions.svelte'
 	import ActionsSource from './demos/Actions.svelte?raw'
+	import Baseline from './demos/Baseline.svelte'
+	import BaselineSource from './demos/Baseline.svelte?raw'
 	import IconItem from './demos/IconItem.svelte'
 	import IconItemSource from './demos/IconItem.svelte?raw'
 	import LeadingTrailing from './demos/LeadingTrailing.svelte'
@@ -11,12 +13,17 @@
 	import LinesSource from './demos/Lines.svelte?raw'
 	import MultiSelect from './demos/MultiSelect.svelte'
 	import MultiSelectSource from './demos/MultiSelect.svelte?raw'
+	import Segmented from './demos/Segmented.svelte'
+	import SegmentedSource from './demos/Segmented.svelte?raw'
 	import SingleSelect from './demos/SingleSelect.svelte'
 	import SingleSelectSource from './demos/SingleSelect.svelte?raw'
 	import ThemingExample from './demos/ThemingExample.svelte'
 	import ThemingExampleSource from './demos/ThemingExample.svelte?raw'
 	import Usage from './demos/Usage.svelte'
 	import UsageSource from './demos/Usage.svelte?raw'
+
+	// Sets the container of a list apart from the page.
+	const surface = 'background-color: var(--np-color-surface-container)'
 </script>
 
 <svelte:head>
@@ -33,12 +40,40 @@
 	read only, act on the page or navigate. What you pass decides which element is rendered.
 </p>
 <h2 id="usage">Usage<a href="#usage" aria-hidden="true" tabindex="-1">#</a></h2>
-<DemoContainer>
+<p>
+	The list is a rounded container, and the corners of an item follow its state: they round off a
+	little on hover, and fully when the item is focused, pressed or selected.
+</p>
+<DemoContainer style={surface}>
 	<Usage />
 </DemoContainer>
 <Code value={UsageSource} />
-<h2 id="icon-item">Icon item<a href="#icon-item" aria-hidden="true" tabindex="-1">#</a></h2>
+
+<h2 id="variants">Variants<a href="#variants" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="segmented">Segmented<a href="#segmented" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>
+	Add <code>segmented</code> to give every item a container of its own, 2px apart. The gap shows
+	what is behind the list, so place it on a surface in another color than the items, such as
+	<code>--np-color-surface-container</code>. It only changes the look, not the behavior.
+</p>
+<DemoContainer style={surface}>
+	<Segmented />
+</DemoContainer>
+<Code value={SegmentedSource} />
+
+<h3 id="baseline">Baseline<a href="#baseline" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>
+	<code>variant="baseline"</code> is the earlier Material 3 style, with square items and no
+	container. Separate groups of items with a <code>Divider</code>. Selection, roles and keyboard
+	support are the same.
+</p>
 <DemoContainer>
+	<Baseline />
+</DemoContainer>
+<Code value={BaselineSource} />
+
+<h2 id="icon-item">Icon item<a href="#icon-item" aria-hidden="true" tabindex="-1">#</a></h2>
+<DemoContainer style={surface}>
 	<IconItem />
 </DemoContainer>
 
@@ -52,7 +87,7 @@
 	string, or a snippet with an image. <code>end</code> adds a trailing icon, or a short text such as a
 	count in a small label style.
 </p>
-<DemoContainer>
+<DemoContainer style={surface}>
 	<LeadingTrailing />
 </DemoContainer>
 <Code value={LeadingTrailingSource} />
@@ -62,7 +97,7 @@
 	An item takes one line, or two with <code>supportingText</code>: 56px and 72px high. Supporting
 	text long enough to wrap makes it a three-line item of 88px.
 </p>
-<DemoContainer>
+<DemoContainer style={surface}>
 	<Lines />
 </DemoContainer>
 <Code value={LinesSource} />
@@ -73,7 +108,7 @@
 	<code>href</code> is a link and navigates. The actions of a list share one tab stop.
 	<kbd>Tab</kbd> moves to the first one, and the arrow keys move between them.
 </p>
-<DemoContainer>
+<DemoContainer style={surface}>
 	<Actions />
 </DemoContainer>
 <Code value={ActionsSource} />
@@ -87,7 +122,7 @@
 	<code>selected</code> on the items and change it in their <code>onclick</code>. Show the selection
 	with more than color, for example a check.
 </p>
-<DemoContainer>
+<DemoContainer style={surface}>
 	<SingleSelect />
 </DemoContainer>
 <Code value={SingleSelectSource} />
@@ -98,7 +133,7 @@
 <p>
 	<code>selection="multiple"</code> works the same way, but any number of items can be selected.
 </p>
-<DemoContainer>
+<DemoContainer style={surface}>
 	<MultiSelect />
 </DemoContainer>
 <Code value={MultiSelectSource} />
@@ -119,7 +154,7 @@
 		</tr>
 		<tr>
 			<td><code>--np-item-gap</code></td>
-			<td><code>1rem</code></td>
+			<td><code>0.75rem</code></td>
 		</tr>
 		<tr>
 			<td><code>--np-item-avatar-container-color</code></td>
@@ -145,14 +180,64 @@
 			<td><code>--np-item-trailing-icon-color</code></td>
 			<td><code>--np-color-on-surface-variant</code></td>
 		</tr>
+		<tr>
+			<td><code>--np-item-selected-container-color</code></td>
+			<td><code>--np-color-secondary-container</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-item-selected-label-text-color</code></td>
+			<td><code>--np-color-on-secondary-container</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-list-container-color</code></td>
+			<td><code>--np-color-surface</code>, <code>transparent</code> when segmented</td>
+		</tr>
+		<tr>
+			<td><code>--np-list-container-shape</code></td>
+			<td><code>--np-shape-corner-large</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-item-container-color</code></td>
+			<td>
+				<code>transparent</code>, or <code>--np-color-surface</code> in a segmented list
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-list-item-shape</code></td>
+			<td><code>--np-shape-corner-extra-small</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-list-item-hover-shape</code></td>
+			<td><code>--np-shape-corner-medium</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-list-item-active-shape</code></td>
+			<td>
+				<code>--np-shape-corner-large</code>, for focused, pressed and selected items
+			</td>
+		</tr>
+		<tr>
+			<td><code>--np-list-item-padding-block</code></td>
+			<td><code>0.625rem</code>, or <code>0.75rem</code> with supporting text</td>
+		</tr>
+		<tr>
+			<td><code>--np-list-segmented-gap</code></td>
+			<td><code>2px</code></td>
+		</tr>
 	</tbody>
 </table>
 <p>
 	<code>--np-item-container-height</code> sets the minimum height of an item. An item with taller content
 	grows past it.
 </p>
+<p>
+	A baseline list uses the <code>--np-item-*</code> tokens except
+	<code>--np-item-container-color</code>, with a <code>--np-item-gap</code> of <code>1rem</code>.
+	The
+	<code>--np-list-*</code> tokens have no effect on it. Set those on the list.
+</p>
 <h3 id="example">Example<a href="#example" aria-hidden="true" tabindex="-1">#</a></h3>
-<DemoContainer>
+<DemoContainer style={surface}>
 	<ThemingExample />
 </DemoContainer>
 <Code value={ThemingExampleSource} />
@@ -213,6 +298,23 @@
 			<td><code>undefined</code></td>
 			<td>
 				Makes the list a listbox of options that announce their <code>selected</code> state.
+			</td>
+		</tr>
+		<tr>
+			<td><code>variant</code></td>
+			<td><code>'expressive' | 'baseline'</code></td>
+			<td><code>'expressive'</code></td>
+			<td>
+				<code>expressive</code> rounds the list and lets the shape of each item follow its state.
+				<code>baseline</code> is the earlier style with square items.
+			</td>
+		</tr>
+		<tr>
+			<td><code>segmented</code></td>
+			<td><code>boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Gives each item its own container, with a gap between items. No effect on a baseline list.
 			</td>
 		</tr>
 	</tbody>

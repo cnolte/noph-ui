@@ -9,6 +9,12 @@ const isOpen = () => root().classList.contains('np-search-expanded')
 const focusedText = () => document.activeElement?.textContent?.trim()
 
 describe('Search spec', async () => {
+	test('a list shows on the surface of the results, without one of its own', async () => {
+		await render(Harness, { expanded: true })
+		const list = document.querySelector('.np-search-results ul')!
+		expect(getComputedStyle(list).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+	})
+
 	test('is named by its hinted text', async () => {
 		await render(Harness)
 		await expect.element(page.getByRole('searchbox', { name: 'Search recipes' })).toBeVisible()

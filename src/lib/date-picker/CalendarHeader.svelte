@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import IconButton from '#lib/button/IconButton.svelte'
 	import ArrowDropDownIcon from '#lib/icons/ArrowDropDownIcon.svelte'
 	import ChevronLeftIcon from '#lib/icons/ChevronLeftIcon.svelte'
@@ -118,6 +119,7 @@
 		</span>
 		{#if !disabled}
 			<Ripple />
+			<span class="np-touch"></span>
 		{/if}
 	</button>
 	{#if !disabled}
@@ -221,13 +223,6 @@
 		height: 1.5rem;
 		padding: 0 0.5rem;
 		border-radius: var(--np-shape-corner-full);
-	}
-
-	.np-date-picker-menu-button::before {
-		content: '';
-		position: absolute;
-		inset-block: -0.75rem;
-		inset-inline: 0;
 	}
 
 	.np-date-picker-menu-button-label {

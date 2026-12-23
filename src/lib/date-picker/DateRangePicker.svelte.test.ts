@@ -115,7 +115,7 @@ test('is full screen on a compact window', async () => {
 	expect(style('.np-date-range-picker .np-dialog').borderTopLeftRadius).toBe('0px')
 
 	expect(style('.np-date-range-picker-top-bar').display).not.toBe('none')
-	expect(style('.np-date-range-picker .np-dialog-actions').display).toBe('none')
+	expect(style('.np-date-range-picker-actions').display).toBe('none')
 	await action('Save').click()
 	await expect.element(page.getByTestId('bound-value')).toHaveTextContent('2025-08-17 to undefined')
 })

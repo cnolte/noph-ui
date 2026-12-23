@@ -282,6 +282,14 @@
 			<td><code>--np-color-secondary-container</code></td>
 		</tr>
 		<tr>
+			<td><code>--np-tonal-icon-button-selected-icon-color</code></td>
+			<td><code>--np-color-on-secondary</code></td>
+		</tr>
+		<tr>
+			<td><code>--np-tonal-icon-button-selected-container-color</code></td>
+			<td><code>--np-color-secondary</code></td>
+		</tr>
+		<tr>
 			<td><code>--np-icon-button-icon-size</code></td>
 			<td><code>1.5rem</code></td>
 		</tr>

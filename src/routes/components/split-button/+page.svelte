@@ -28,7 +28,7 @@
 <p>
 	The action half runs <code>onclick</code>. The trailing half opens the menu and never triggers the
 	action. Give it a <code>menuLabel</code>, because it shows only a caret. While the menu is open,
-	the caret turns upside down and its half becomes a circle.
+	the caret turns upside down and its half rounds out fully.
 </p>
 <DemoContainer>
 	<Usage />
@@ -143,6 +143,15 @@
 			<td><code>boolean</code></td>
 			<td><code>false</code></td>
 			<td>Bindable. Whether the menu is open.</td>
+		</tr>
+		<tr>
+			<td><code>menuVariant</code></td>
+			<td><code>'expressive' | 'baseline'</code></td>
+			<td><code>'expressive'</code></td>
+			<td>
+				The style of the menu, like <code>variant</code> on
+				<a class="link" href={resolve('/components/menu')}>Menu</a>.
+			</td>
 		</tr>
 		<tr>
 			<td><code>menuLabel</code></td>

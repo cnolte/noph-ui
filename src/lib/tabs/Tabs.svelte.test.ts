@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { resolve } from '#lib/internal/colors.test.helpers.js'
 import Harness from './TabsHarness.test.svelte'
 
 const tabs = () => [...document.querySelectorAll<HTMLElement>('.np-tab')]
@@ -124,5 +125,17 @@ describe('Tab badge', async () => {
 		const tab = page.getByRole('tab', { name: 'two', exact: true })
 		await expect.element(tab).toHaveAccessibleDescription('5')
 		expect(document.querySelector('.np-badge-container')!.getAttribute('aria-hidden')).toBe('true')
+	})
+
+	test('its state layer takes the label color: primary when active, on surface on hover', async () => {
+		await render(Harness, { value: 'one' })
+		const layer = (tab: HTMLElement) =>
+			getComputedStyle(tab.querySelector('.np-ripple-surface')!, '::before').backgroundColor
+
+		await userEvent.hover(tabs()[0])
+		await expect.poll(() => layer(tabs()[0])).toBe(resolve('--np-color-primary'))
+		await userEvent.hover(tabs()[1])
+		await expect.poll(() => layer(tabs()[1])).toBe(resolve('--np-color-on-surface'))
+		expect(getComputedStyle(tabs()[1]).color).toBe(resolve('--np-color-on-surface'))
 	})
 })

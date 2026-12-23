@@ -30,6 +30,11 @@
 
 <h2 id="theming">Theming<a href="#theming" aria-hidden="true" tabindex="-1">#</a></h2>
 <h3 id="tokens">Tokens<a href="#tokens" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>
+	The state layer takes the text color of the element the ripple is in, so it fits any surface. Set
+	the color tokens only where it should differ. They inherit, also to components inside that
+	element.
+</p>
 <table>
 	<thead>
 		<tr>
@@ -40,7 +45,7 @@
 	<tbody>
 		<tr>
 			<td><code>--np-ripple-hover-color</code></td>
-			<td><code>--np-color-on-surface</code></td>
+			<td><code>currentColor</code></td>
 		</tr>
 		<tr>
 			<td><code>--np-ripple-hover-opacity</code></td>
@@ -48,7 +53,7 @@
 		</tr>
 		<tr>
 			<td><code>--np-ripple-pressed-color</code></td>
-			<td><code>--np-color-on-surface</code></td>
+			<td><code>currentColor</code></td>
 		</tr>
 		<tr>
 			<td><code>--np-ripple-pressed-opacity</code></td>

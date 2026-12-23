@@ -1,0 +1,12 @@
+/*
+ * A 48px target around a control that is smaller. Put the empty element inside the control, which has
+ * to be positioned and must not clip its overflow.
+ */
+.np-touch {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	translate: -50% -50%;
+	width: max(3rem, 100%);
+	height: max(3rem, 100%);
+}

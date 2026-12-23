@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import IconButton from '#lib/button/IconButton.svelte'
 	import { formReset } from '#lib/form-reset.js'
 	import CheckIcon from '#lib/icons/CheckIcon.svelte'
@@ -125,7 +126,7 @@
 		border-radius: var(--np-filter-chip-container-shape, var(--np-shape-corner-small));
 		--np-icon-button-icon-color: var(--np-color-on-surface-variant);
 		--np-icon-size: 1.125rem;
-		--np-ripple-pressed-opacity: 0.1;
+		color: var(--np-color-on-surface-variant);
 		transition: box-shadow var(--np-motion-expressive-slow-effects);
 	}
 	.np-filter-chip-label input {
@@ -150,13 +151,7 @@
 		display: flex;
 		margin-inline-end: -0.5rem;
 	}
-	/* The chip keeps a 48px tall target. */
 	.np-touch {
-		position: absolute;
-		inset-inline: 0;
-		top: 50%;
-		translate: 0 -50%;
-		height: 3rem;
 		z-index: -1;
 	}
 	.np-chip-icon-checked {
@@ -220,8 +215,6 @@
 	}
 	.np-chip-error {
 		--np-filter-chip-outline-color: var(--np-color-error);
-		--np-ripple-hover-color: var(--np-color-error);
-		--np-ripple-pressed-color: var(--np-color-error);
 		color: var(--np-color-error);
 	}
 	.np-chip-error:has(input:checked)::before {
@@ -257,6 +250,7 @@
 		box-shadow: none;
 	}
 	.np-filter-chip:has(input:checked) {
+		color: var(--np-color-on-secondary-container);
 		--np-icon-button-icon-color: var(--np-color-on-secondary-container);
 	}
 	.np-filter-chip:has(input:checked) .np-filter-chip-label {

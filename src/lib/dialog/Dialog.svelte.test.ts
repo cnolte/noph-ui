@@ -75,6 +75,43 @@ describe('Dialog', () => {
 		const actions = document.querySelector('.np-dialog-actions')!.getBoundingClientRect()
 		expect(actions.bottom).toBeLessThanOrEqual(window.innerHeight)
 	})
+
+	test.each([{ divider: false }, { divider: true }])(
+		'the scrolling content has room for a focus ring at its edge, divider: $divider',
+		async ({ divider }) => {
+			await render(Harness, { open: true, supportingText: 'Text', divider })
+
+			const scroller = document.querySelector<HTMLElement>('.np-dialog-scroller')!
+			const outer = scroller.getBoundingClientRect()
+			const text = scroller.querySelector('.np-dialog-supporting-text')!.getBoundingClientRect()
+			expect(text.left - outer.left).toBeGreaterThanOrEqual(8)
+			expect(outer.right - text.right).toBeGreaterThanOrEqual(8)
+			expect(text.top - outer.top).toBeGreaterThanOrEqual(8)
+
+			expect(text.left).toBe(headline().getBoundingClientRect().left)
+			expect(text.right).toBe(headline().getBoundingClientRect().right)
+		},
+	)
+
+	test('content does not scroll over the dividers', async () => {
+		await render(Harness, { open: true, long: true, divider: true })
+
+		const scroller = document.querySelector('.np-dialog-scroller')!.getBoundingClientRect()
+		const [above, below] = [...document.querySelectorAll('.np-dialog .np-divider')].map((divider) =>
+			divider.getBoundingClientRect(),
+		)
+		expect(scroller.top).toBeGreaterThanOrEqual(above.bottom)
+		expect(scroller.bottom).toBeLessThanOrEqual(below.top)
+	})
+
+	test('content without a dialog padding stays edge to edge', async () => {
+		await render(Harness, { open: true, supportingText: 'Text', padding: '0' })
+
+		const surface = document.querySelector('.np-dialog')!.getBoundingClientRect()
+		const text = document.querySelector('.np-dialog-supporting-text')!.getBoundingClientRect()
+		expect(text.left).toBe(surface.left)
+		expect(text.right).toBe(surface.right)
+	})
 })
 
 describe('Full-screen dialog', () => {
@@ -95,6 +132,34 @@ describe('Full-screen dialog', () => {
 
 		document.querySelector<HTMLElement>('[aria-label="Close"]')!.click()
 		await expect.poll(() => dialog().open).toBe(false)
+	})
+
+	test('preventing oncancel keeps it open when the close button is pressed', async () => {
+		let asked = 0
+		const { rerender } = await render(Harness, {
+			open: true,
+			variant: 'full-screen',
+			oncancel: (event: Event) => {
+				asked += 1
+				event.preventDefault()
+			},
+		})
+		const closeButton = document.querySelector<HTMLElement>('[aria-label="Close"]')!
+
+		closeButton.click()
+		expect(asked).toBe(1)
+		expect(dialog().open).toBe(true)
+
+		await rerender({ oncancel: undefined })
+		closeButton.click()
+		expect(dialog().open).toBe(false)
+	})
+
+	test('the close button also works with closedby="none"', async () => {
+		await render(Harness, { open: true, variant: 'full-screen', closedby: 'none' })
+
+		document.querySelector<HTMLElement>('[aria-label="Close"]')!.click()
+		expect(dialog().open).toBe(false)
 	})
 
 	test('fills a compact window without rounded corners', async () => {

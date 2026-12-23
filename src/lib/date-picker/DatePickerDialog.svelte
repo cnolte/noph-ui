@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import { afterTwoFrames, morphSize } from '#lib/animation.js'
 	import Button from '#lib/button/Button.svelte'
 	import IconButton from '#lib/button/IconButton.svelte'
@@ -239,6 +240,7 @@
 	--np-dialog-container-min-width="0"
 	--np-dialog-padding="0"
 	--np-dialog-elevation="none"
+	--_actions-space="0"
 	tabindex={-1}
 	--np-dialog-container-color="var(--np-date-picker-dialog-container-color, var(--np-color-surface-container-high))"
 	--np-dialog-container-shape="var(--np-date-picker-dialog-container-shape, var(--np-shape-corner-extra-large))"
@@ -321,6 +323,7 @@
 							<ArrowDropDownIcon />
 						</span>
 						<Ripple />
+						<span class="np-touch"></span>
 					</button>
 					<Tooltip id="{uid}-year-tip">{withShortcut(selectYearLabel, keys.yearList)}</Tooltip>
 					{#if !yearPickerVisible}
@@ -402,10 +405,17 @@
 	{/if}
 
 	{#snippet actions()}
-		<Button type="button" variant="text" onclick={close}>{cancelLabel}</Button>
-		<Button type="button" variant="text" disabled={!canConfirm} onclick={confirm}>
-			{confirmLabel}
-		</Button>
+		<div
+			class={[
+				'np-date-picker-dialog-actions',
+				mode === 'calendar' && !yearPickerVisible && 'np-below-calendar',
+			]}
+		>
+			<Button type="button" variant="text" onclick={close}>{cancelLabel}</Button>
+			<Button type="button" variant="text" disabled={!canConfirm} onclick={confirm}>
+				{confirmLabel}
+			</Button>
+		</div>
 	{/snippet}
 </Dialog>
 
@@ -415,12 +425,13 @@
 		max-width: 100%;
 	}
 
-	:global(.np-date-picker-dialog .np-dialog-actions) {
-		margin-top: 0;
+	.np-date-picker-dialog-actions {
+		display: flex;
+		gap: 0.5rem;
 		padding: 0.5rem 0.75rem 0.75rem;
 	}
 
-	:global(.np-date-picker-dialog:has(.np-date-picker-dialog-calendar) .np-dialog-actions) {
+	.np-below-calendar {
 		padding-top: 0.25rem;
 	}
 
@@ -488,13 +499,6 @@
 		border-radius: var(--np-shape-corner-full);
 		font-size: 0.875rem;
 		line-height: 1.25rem;
-	}
-
-	.np-date-picker-dialog-year-button::before {
-		content: '';
-		position: absolute;
-		inset-block: -0.375rem;
-		inset-inline: 0;
 	}
 
 	.np-date-picker-dialog-caret {

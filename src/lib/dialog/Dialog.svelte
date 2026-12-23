@@ -40,6 +40,15 @@
 		element?.close()
 	}
 
+	// The close button asks first, as Escape does: preventing the cancel event keeps the dialog open.
+	let requested = false
+	const requestClose = () => {
+		requested = true
+		const confirmed = element?.dispatchEvent(new Event('cancel', { cancelable: true }))
+		requested = false
+		if (confirmed) close()
+	}
+
 	syncOpenEffect(
 		() => element,
 		() => open,
@@ -76,7 +85,7 @@
 	}}
 	oncancel={(event) => {
 		// Browsers without closedby still close on Escape.
-		if (closedby === 'none') event.preventDefault()
+		if (closedby === 'none' && !requested) event.preventDefault()
 		oncancel?.(event)
 	}}
 	onclick={(event) => {
@@ -87,7 +96,7 @@
 	<div class="np-dialog">
 		{#if fullScreen}
 			<div class="np-dialog-header">
-				<IconButton type="button" aria-label={closeLabel} onclick={close}>
+				<IconButton type="button" aria-label={closeLabel} onclick={requestClose}>
 					<CloseIcon />
 				</IconButton>
 				{#if headline}
@@ -115,7 +124,7 @@
 		{/if}
 		<!-- Headline and actions stay put; everything between them scrolls. -->
 		{#if supportingText || children}
-			<div class="np-dialog-scroller">
+			<div class={['np-dialog-scroller', divider && 'np-dialog-scroller-divided']}>
 				{#if supportingText}
 					<p id="{uid}-dialog-supporting-text" class="np-dialog-supporting-text">
 						{supportingText}
@@ -168,8 +177,8 @@
 		padding: var(--np-dialog-padding, 1.5rem);
 		border-radius: var(--np-dialog-container-shape, var(--np-shape-corner-extra-large));
 		box-shadow: var(--np-dialog-elevation, var(--np-elevation-3));
-		/* Its padding included, so it fits the window inside the container's own inset. */
 		box-sizing: border-box;
+		height: var(--_surface-height, auto);
 		max-height: var(--np-dialog-max-height, calc(100dvh - 4rem));
 		scrollbar-color: var(--np-color-on-surface-variant) transparent;
 		scrollbar-width: thin;
@@ -184,6 +193,13 @@
 		display: flex;
 		flex: 1 1 0%;
 		flex-direction: column;
+		--_room: min(0.5rem, var(--np-dialog-padding, 1.5rem));
+		margin: calc(-1 * var(--_room));
+		padding: var(--_room);
+	}
+
+	.np-dialog-scroller-divided {
+		margin-block: 0;
 	}
 
 	.np-dialog-container::backdrop {
@@ -275,6 +291,7 @@
 		margin-inline-start: auto;
 	}
 	.np-dialog-full-screen .np-dialog-scroller {
+		margin: 0;
 		padding: 1.5rem 1.5rem;
 	}
 	.np-dialog-action-bar {
@@ -321,7 +338,8 @@
 		justify-content: flex-end;
 		gap: 0.5rem;
 		box-sizing: border-box;
-		margin-top: 1.5rem;
+		/* The pickers set the space above their actions. */
+		margin-top: var(--_actions-space, 1.5rem);
 	}
 	.np-dialog-supporting-text {
 		margin: 0;

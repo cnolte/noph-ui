@@ -6,6 +6,23 @@ export interface MenuProps extends HTMLAttributes<HTMLDivElement> {
 	element?: HTMLDivElement
 	open?: boolean
 	coverAnchor?: boolean
+	/**
+	 * `expressive`, the default, gives the menu round corners, inset items whose shape follows
+	 * their state, and separates `MenuGroup`s with a gap. `baseline` is the earlier style with small
+	 * corners and dividers between groups.
+	 */
+	variant?: 'baseline' | 'expressive'
+	/**
+	 * The colors of an expressive menu: `standard` is surface based, `vibrant` is tertiary based and
+	 * stands out more. Has no effect on a baseline menu.
+	 */
+	color?: 'standard' | 'vibrant'
+}
+
+export interface MenuGroupProps extends HTMLAttributes<HTMLDivElement> {
+	/** A heading above the items, which also names the group for assistive technology. */
+	label?: string
+	element?: HTMLDivElement
 }
 
 export interface MenuItemProps extends Omit<ItemProps, 'variant' | 'softFocus' | 'role'> {

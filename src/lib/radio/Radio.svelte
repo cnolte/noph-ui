@@ -83,6 +83,8 @@
 
 	.np-radio-container {
 		margin: max(0px, (48px - var(--np-radio-icon-size, 20px))/2);
+		/* The state layer. A press takes the color of the state it leads to. */
+		color: var(--np-color-on-surface);
 		--np-ripple-pressed-color: var(--np-color-primary);
 		display: inline-flex;
 		vertical-align: top;
@@ -144,12 +146,12 @@
 	}
 
 	.np-radio-container:not(.np-error):has(input:checked) {
-		--np-ripple-hover-color: var(--np-color-primary);
+		color: var(--np-color-primary);
 		--np-ripple-pressed-color: var(--np-color-on-surface);
 	}
 
 	.np-error {
-		--np-ripple-hover-color: var(--np-color-error);
+		color: var(--np-color-error);
 		--np-ripple-pressed-color: var(--np-color-error);
 	}
 </style>

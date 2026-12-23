@@ -96,6 +96,33 @@ describe('Switch', async () => {
 		expect(rect.width).toBeGreaterThanOrEqual(48)
 	})
 
+	test('the track sits in the middle of the box under a border-box reset', async () => {
+		const reset = document.createElement('style')
+		reset.textContent = '@layer base { *, ::before, ::after { box-sizing: border-box } }'
+		document.head.append(reset)
+		try {
+			await render(Switch)
+
+			const box = document.querySelector('.np-switch')!.getBoundingClientRect()
+			const inner = track().getBoundingClientRect()
+			expect([box.width, box.height]).toEqual([60, 40])
+			expect([inner.width, inner.height]).toEqual([52, 32])
+			expect([inner.left - box.left, inner.top - box.top]).toEqual([4, 4])
+		} finally {
+			reset.remove()
+		}
+	})
+
+	test('keeps its width next to long text in a flex row', async () => {
+		const { container } = await render(Switch)
+		container.style.cssText = 'display: flex; width: 200px'
+		const text = document.createElement('span')
+		text.textContent = 'A long label that wraps over several lines '.repeat(5)
+		container.prepend(text)
+
+		expect(document.querySelector('.np-switch')!.getBoundingClientRect().width).toBe(60)
+	})
+
 	test('the state layer is primary when selected and on-surface when not', async () => {
 		await render(Switch, { selected: false })
 		await expect.poll(rippleHoverColor).toBe(resolve('--np-color-on-surface'))

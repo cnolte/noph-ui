@@ -201,6 +201,7 @@
 	}
 
 	.np-docked-time-picker-actions {
+		--_button-height: 2.25rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -212,9 +213,5 @@
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-	}
-
-	:global(.np-docked-time-picker-actions .np-button) {
-		height: 2.25rem;
 	}
 </style>

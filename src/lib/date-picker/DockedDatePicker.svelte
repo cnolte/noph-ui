@@ -177,6 +177,7 @@
 	}
 
 	.np-docked-date-picker-actions {
+		--_button-height: 2.25rem;
 		display: flex;
 		justify-content: flex-end;
 		align-items: center;
@@ -185,9 +186,5 @@
 		margin-inline: 0.75rem;
 		padding-top: 0.5rem;
 		padding-bottom: 0.75rem;
-	}
-
-	:global(.np-docked-date-picker-actions .np-button) {
-		height: 2.25rem;
 	}
 </style>

@@ -3,8 +3,8 @@ import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Harness from './MenuPlacementHarness.test.svelte'
 
-const ITEM_HEIGHT = 48
-const MENU_PADDING = 16
+const ITEM_HEIGHT = 44
+const MENU_PADDING = 8
 const heightOf = (items: number) => items * ITEM_HEIGHT + MENU_PADDING
 const GAP = 4
 
@@ -61,23 +61,23 @@ describe('placement', async () => {
 	})
 
 	test('spans the height over the anchor when neither side can hold it whole', async () => {
-		const { element, menu, anchor } = await openMenu({ top: 400, items: 10 })
+		const { element, menu, anchor } = await openMenu({ top: 400, items: 11 })
 
 		expect(menu.top).toBeLessThan(anchor.top)
 		expect(menu.bottom).toBeGreaterThan(anchor.bottom)
-		expect(menu.height).toBeCloseTo(heightOf(10), 0)
+		expect(menu.height).toBeCloseTo(heightOf(11), 0)
 		expect(element.scrollHeight).toBeLessThanOrEqual(element.clientHeight)
 	})
 
 	test('leaves the anchor uncovered when coverAnchor is off', async () => {
-		const { element, menu, anchor } = await openMenu({ top: 400, items: 10, coverAnchor: false })
+		const { element, menu, anchor } = await openMenu({ top: 400, items: 11, coverAnchor: false })
 
 		expect(menu.top).toBeGreaterThanOrEqual(anchor.bottom)
 		expect(element.scrollHeight).toBeGreaterThan(element.clientHeight)
 	})
 
 	test('stays on the roomier side when it is longer than the viewport', async () => {
-		const { element, menu, anchor } = await openMenu({ top: 400, items: 20 })
+		const { element, menu, anchor } = await openMenu({ top: 400, items: 22 })
 
 		expect(menu.top).toBeGreaterThanOrEqual(anchor.bottom)
 		expect(menu.bottom).toBeLessThanOrEqual(window.innerHeight)

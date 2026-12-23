@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import Badge from '#lib/badge/Badge.svelte'
 	import { badgeDescription } from '#lib/badge/description.js'
 	import Ripple from '#lib/ripple/Ripple.svelte'
@@ -135,6 +136,8 @@
 		margin-inline-start: 50%;
 		inset-inline-start: -1.75rem;
 		border-radius: var(--np-shape-corner-full);
+		/* The state layer. */
+		color: var(--np-color-on-secondary-container);
 	}
 	.np-navigation-bar-item-indicator::before {
 		content: '';
@@ -235,21 +238,12 @@
 		pointer-events: none;
 	}
 
-	/* Centred with left and translate, so it stays centred on an item narrower than itself. */
-	.np-touch {
-		position: absolute;
-		inset-block-start: 0;
-		left: 50%;
+	/* 64 by 56 from the top of the item. */
+	.np-navigation-bar-item:not(.np-navigation-bar-item-horizontal) .np-touch {
+		top: 0;
 		translate: -50% 0;
 		height: 3.5rem;
 		width: 4rem;
-	}
-	.np-navigation-bar-item-horizontal .np-touch {
-		inset-inline: 0;
-		inset-block-start: 50%;
-		translate: 0 -50%;
-		width: 100%;
-		height: max(3rem, 100%);
 	}
 
 	.np-navigation-bar-item:focus-visible {

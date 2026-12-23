@@ -93,14 +93,6 @@
 			var(--np-color-secondary-container)
 		);
 		color: var(--np-date-picker-time-selected-label-color, var(--np-color-on-secondary-container));
-		--np-ripple-hover-color: var(
-			--np-date-picker-time-selected-label-color,
-			var(--np-color-on-secondary-container)
-		);
-		--np-ripple-pressed-color: var(
-			--np-date-picker-time-selected-label-color,
-			var(--np-color-on-secondary-container)
-		);
 	}
 
 	.np-time-option[aria-disabled='true'] {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '#lib/internal/icon-cells.css'
 	import type { AppBarProps } from './types.js'
 
 	let {
@@ -48,6 +49,7 @@
 	class={[
 		'np-app-bar',
 		`np-app-bar-${variant}`,
+		subtitle && 'np-app-bar-with-subtitle',
 		collapses && 'np-app-bar-collapsible',
 		alignment === 'center' && 'np-app-bar-center',
 		scroller === 'nearest' && 'np-app-bar-scroller-nearest',
@@ -56,7 +58,7 @@
 >
 	<div class="np-app-bar-row">
 		{#if leading}
-			<div class="np-app-bar-leading">{@render leading()}</div>
+			<div class="np-app-bar-leading np-icon-cells">{@render leading()}</div>
 		{/if}
 		{#if isSearch}
 			<div class="np-app-bar-search-field">{@render search?.()}</div>
@@ -69,7 +71,7 @@
 			{@render titles(false)}
 		{/if}
 		{#if trailing}
-			<div class="np-app-bar-trailing">{@render trailing()}</div>
+			<div class="np-app-bar-trailing np-icon-cells">{@render trailing()}</div>
 		{/if}
 	</div>
 	{#if twoLine}
@@ -108,10 +110,13 @@
 	.np-app-bar-row {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.25rem;
 		flex: none;
 		min-height: 4rem;
 		padding-inline: 0.25rem;
+	}
+	.np-app-bar-search .np-app-bar-row {
+		gap: 0.5rem;
 	}
 
 	.np-app-bar-leading,
@@ -123,6 +128,10 @@
 	}
 	.np-app-bar-trailing {
 		margin-inline-start: auto;
+	}
+
+	.np-icon-cells > :global(.np-icon-button ~ .np-icon-button) {
+		--_cell-gap: 0.25rem;
 	}
 	/* The leading button is on surface, the trailing ones on surface variant. In a search app bar
 	   they are all on surface variant. */
@@ -200,6 +209,11 @@
 		flex: 1;
 	}
 
+	/* An icon button brings enough space of its own. */
+	.np-app-bar-leading:has(:global(.np-icon-button)) + :is(.np-app-bar-titles, .np-app-bar-inline) {
+		padding-inline-start: 0;
+	}
+
 	.np-app-bar-medium {
 		--_headline-size: 1.75rem;
 		--_headline-line-height: 2.25rem;
@@ -213,6 +227,12 @@
 		--_subtitle-size: 1rem;
 		--_subtitle-line-height: 1.5rem;
 		--_second-row-height: 3.5rem;
+	}
+	.np-app-bar-medium.np-app-bar-with-subtitle {
+		--_second-row-height: 4.5rem;
+	}
+	.np-app-bar-large.np-app-bar-with-subtitle {
+		--_second-row-height: 5.5rem;
 	}
 
 	.np-app-bar-second-row {

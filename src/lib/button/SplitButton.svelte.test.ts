@@ -16,6 +16,14 @@ describe('SplitButton', async () => {
 		expect(halves()[0].textContent).toContain('Save')
 	})
 
+	test('the menu is expressive, or baseline with menuVariant', async () => {
+		const { rerender } = await render(Harness)
+		expect(menu().classList.contains('np-menu-expressive')).toBe(true)
+
+		await rerender({ menuVariant: 'baseline' })
+		expect(menu().classList.contains('np-menu-expressive')).toBe(false)
+	})
+
 	test('the trailing half is named, since it shows only a caret', async () => {
 		await render(Harness)
 
@@ -43,10 +51,9 @@ describe('SplitButton', async () => {
 		await expect.poll(() => trigger().getAttribute('aria-expanded')).toBe('true')
 	})
 
-	test('the trailing half rounds out into a circle while its menu is open', async () => {
+	test('the trailing half rounds out fully while its menu is open', async () => {
 		await render(Harness)
-		const { width, height } = trigger().getBoundingClientRect()
-		expect(width).toBe(height)
+		const { height } = trigger().getBoundingClientRect()
 
 		await page.getByRole('button', { name: 'More options' }).click()
 
@@ -89,6 +96,25 @@ describe('SplitButton spec', async () => {
 			window.innerWidth / 2,
 		)
 	})
+
+	test.each([
+		{ size: 'xs', width: 48, height: 32 },
+		{ size: 's', width: 48, height: 40 },
+		{ size: 'm', width: 56, height: 56 },
+		{ size: 'l', width: 96, height: 96 },
+	] as const)(
+		'the trailing half is $width by $height at $size, with a 48px target',
+		async ({ size, width, height }) => {
+			await render(Harness, { size })
+
+			const box = trigger().getBoundingClientRect()
+			expect(box.width).toBe(width)
+			expect(box.height).toBe(height)
+			const target = trigger().querySelector('.np-touch')!.getBoundingClientRect()
+			expect(target.width).toBeGreaterThanOrEqual(48)
+			expect(target.height).toBeGreaterThanOrEqual(48)
+		},
+	)
 
 	test('Tab moves from the leading to the trailing button', async () => {
 		await render(Harness)

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
+	import '#lib/internal/touch-target.css'
 	import { PressMorph } from '#lib/press.svelte.js'
 	import CircularProgress from '#lib/progress/CircularProgress.svelte'
 	import Ripple from '#lib/ripple/Ripple.svelte'
@@ -148,9 +149,6 @@
 
 <style>
 	.np-icon-button {
-		/* State layers take the content color of each variant and state. */
-		--np-ripple-hover-color: currentColor;
-		--np-ripple-pressed-color: currentColor;
 		font: inherit;
 		box-sizing: border-box;
 		-webkit-tap-highlight-color: transparent;
@@ -159,6 +157,8 @@
 		position: relative;
 		cursor: pointer;
 		display: flex;
+		width: var(--_width);
+		height: var(--_height);
 		padding: 0;
 		user-select: none;
 		text-decoration: none;
@@ -186,8 +186,8 @@
 	}
 	.xs {
 		--_icon-size: var(--np-icon-button-icon-size, 1.25rem);
-		height: 2rem;
-		width: 2rem;
+		--_height: 2rem;
+		--_width: 2rem;
 		--np-circular-progress-size: 1.75rem;
 		--_round-radius: 1rem;
 		--_pressed-radius: 0.5rem;
@@ -196,15 +196,15 @@
 		border-radius: var(--np-icon-button-shape, 0.75rem);
 	}
 	.xs.narrow {
-		width: 1.75rem;
+		--_width: 1.75rem;
 	}
 	.xs.wide {
-		width: 2.5rem;
+		--_width: 2.5rem;
 	}
 	.s {
 		--_icon-size: var(--np-icon-button-icon-size, 1.5rem);
-		height: 2.5rem;
-		width: 2.5rem;
+		--_height: 2.5rem;
+		--_width: 2.5rem;
 		--np-circular-progress-size: 2rem;
 		--_round-radius: 1.25rem;
 		--_pressed-radius: 0.5rem;
@@ -213,15 +213,15 @@
 		border-radius: var(--np-icon-button-shape, 0.75rem);
 	}
 	.s.narrow {
-		width: 2rem;
+		--_width: 2rem;
 	}
 	.s.wide {
-		width: 3.25rem;
+		--_width: 3.25rem;
 	}
 	.m {
 		--_icon-size: var(--np-icon-button-icon-size, 1.5rem);
-		height: 3.5rem;
-		width: 3.5rem;
+		--_height: 3.5rem;
+		--_width: 3.5rem;
 		--np-circular-progress-size: 3rem;
 		--_round-radius: 1.75rem;
 		--_pressed-radius: 0.75rem;
@@ -230,15 +230,15 @@
 		border-radius: var(--np-icon-button-shape, 1rem);
 	}
 	.m.narrow {
-		width: 3rem;
+		--_width: 3rem;
 	}
 	.m.wide {
-		width: 4.5rem;
+		--_width: 4.5rem;
 	}
 	.l {
 		--_icon-size: var(--np-icon-button-icon-size, 2rem);
-		height: 6rem;
-		width: 6rem;
+		--_height: 6rem;
+		--_width: 6rem;
 		--np-circular-progress-size: 5rem;
 		--_round-radius: 3rem;
 		--_pressed-radius: 1rem;
@@ -247,15 +247,15 @@
 		border-radius: var(--np-icon-button-shape, 1.75rem);
 	}
 	.l.narrow {
-		width: 4rem;
+		--_width: 4rem;
 	}
 	.l.wide {
-		width: 8rem;
+		--_width: 8rem;
 	}
 	.xl {
 		--_icon-size: var(--np-icon-button-icon-size, 2.5rem);
-		height: 8.5rem;
-		width: 8.5rem;
+		--_height: 8.5rem;
+		--_width: 8.5rem;
 		--np-circular-progress-size: 7rem;
 		--_round-radius: 4.25rem;
 		--_pressed-radius: 1rem;
@@ -264,10 +264,10 @@
 		border-radius: var(--np-icon-button-shape, 1.75rem);
 	}
 	.xl.narrow {
-		width: 6.5rem;
+		--_width: 6.5rem;
 	}
 	.xl.wide {
-		width: 11.5rem;
+		--_width: 11.5rem;
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.np-icon-button:is(:active, .pressed) {
@@ -340,8 +340,11 @@
 		);
 	}
 	.tonal.selected {
-		color: var(--np-color-on-secondary);
-		background-color: var(--np-color-secondary);
+		color: var(--np-tonal-icon-button-selected-icon-color, var(--np-color-on-secondary));
+		background-color: var(
+			--np-tonal-icon-button-selected-container-color,
+			var(--np-color-secondary)
+		);
 	}
 
 	.outlined {
@@ -364,11 +367,6 @@
 	.outlined.selected {
 		color: var(--np-color-inverse-on-surface);
 		background-color: var(--np-color-inverse-surface);
-	}
-	.np-touch {
-		position: absolute;
-		height: max(3rem, 100%);
-		width: max(3rem, 100%);
 	}
 
 	.np-icon-button-circular-progress {

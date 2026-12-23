@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { resolve, rippleHoverColor } from '#lib/internal/colors.test.helpers.js'
 import Harness from './NavigationRailItemHarness.test.svelte'
 
 const link = () => document.querySelector('a')
@@ -59,5 +60,10 @@ describe('NavigationRailItem', async () => {
 				document.querySelector('.np-ripple-surface')!.classList.contains('np-ripple-hovered'),
 			)
 			.toBe(true)
+	})
+
+	test('the state layer is on secondary container', async () => {
+		await render(Harness)
+		expect(rippleHoverColor()).toBe(resolve('--np-color-on-secondary-container'))
 	})
 })

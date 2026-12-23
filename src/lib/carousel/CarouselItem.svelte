@@ -166,11 +166,6 @@
 		border-radius: var(--_carousel-item-corner);
 		box-shadow: var(--np-carousel-item-elevation, none);
 		background-color: var(--np-carousel-item-container-color, transparent);
-		--np-ripple-hover-color: var(--np-carousel-item-state-layer-color, var(--np-color-on-surface));
-		--np-ripple-pressed-color: var(
-			--np-carousel-item-state-layer-color,
-			var(--np-color-on-surface)
-		);
 	}
 
 	.np-carousel-item-aspect {
@@ -274,6 +269,10 @@
 		.np-carousel-item:focus-visible::after {
 			animation: focusAnimationInset var(--np-motion-expressive-slow-effects) forwards;
 		}
+	}
+
+	.np-carousel-item > :global(.np-ripple-surface) {
+		color: var(--np-carousel-item-state-layer-color, var(--np-color-on-surface));
 	}
 
 	.np-carousel-item:focus-visible :global(.np-ripple-surface)::before {

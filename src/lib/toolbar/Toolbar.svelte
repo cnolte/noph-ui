@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '#lib/internal/icon-cells.css'
 	import { arrowKeyNav, rovingTabindex } from '#lib/keyboard-nav.js'
 	import type { ToolbarProps } from './types.js'
 
@@ -33,6 +34,7 @@
 	aria-orientation={direction}
 	class={[
 		'np-toolbar',
+		'np-icon-cells',
 		`np-toolbar-${variant}`,
 		variant === 'floating' && `np-toolbar-${placement}`,
 		color === 'vibrant' && 'np-toolbar-vibrant',
@@ -54,6 +56,12 @@
 		gap: var(--np-toolbar-gap, var(--_gap));
 		color: var(--np-toolbar-color, var(--np-color-on-surface));
 		--np-icon-button-icon-color: var(--np-toolbar-color, var(--np-color-on-surface-variant));
+		--np-text-button-label-text-color: var(--np-icon-button-icon-color);
+		/* A tonal toggle looks like the other icon buttons until it is selected. */
+		--np-tonal-icon-button-unselected-container-color: transparent;
+		--np-tonal-icon-button-unselected-icon-color: var(--np-icon-button-icon-color);
+		--np-tonal-icon-button-selected-container-color: var(--np-color-secondary-container);
+		--np-tonal-icon-button-selected-icon-color: var(--np-color-on-secondary-container);
 	}
 
 	.np-toolbar-vertical {
@@ -73,7 +81,8 @@
 		--np-rich-tooltip-position-try-fallbacks: flip-inline;
 	}
 
-	/* 16dp at the edges and 32dp between items; in a compact window the items spread evenly. */
+	/* 16dp at the edges and 32dp between items. In a compact window the items spread evenly, and may
+	   come as close as 4dp. */
 	.np-toolbar-docked {
 		--_gap: 2rem;
 		width: 100%;
@@ -83,6 +92,7 @@
 	}
 	@media (width < 600px) {
 		.np-toolbar-docked {
+			--_gap: 0.25rem;
 			justify-content: space-between;
 		}
 	}
@@ -124,8 +134,7 @@
 		background-color: var(--np-toolbar-container-color, var(--np-color-primary-container));
 		--np-toolbar-color: var(--np-color-on-primary-container);
 		color: var(--np-toolbar-color);
-		/* A tonal toggle would blend into the primary container. */
-		--np-tonal-icon-button-unselected-container-color: var(--np-color-surface-container);
-		--np-tonal-icon-button-unselected-icon-color: var(--np-color-on-surface);
+		--np-tonal-icon-button-selected-container-color: var(--np-color-surface-container);
+		--np-tonal-icon-button-selected-icon-color: var(--np-color-on-surface);
 	}
 </style>

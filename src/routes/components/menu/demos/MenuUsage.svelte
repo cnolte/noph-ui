@@ -11,7 +11,7 @@
 >
 	Open menu
 </Button>
-<Menu anchor={menuBtn} id="browser-menu" style="position-anchor:--city-menu;max-width: 300px">
+<Menu anchor={menuBtn} id="browser-menu" style="position-anchor:--city-menu">
 	<MenuItem>New York</MenuItem>
 	<MenuItem>Los Angeles</MenuItem>
 	<MenuItem>Berlin</MenuItem>

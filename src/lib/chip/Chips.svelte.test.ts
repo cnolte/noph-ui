@@ -1,7 +1,9 @@
 import { createRawSnippet } from 'svelte'
-import { describe, expect, test, vi } from 'vitest'
+import { describe, expect, onTestFinished, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import { resolve } from '#lib/internal/colors.test.helpers.js'
+import { targetSize } from '#lib/internal/target.test.helpers.js'
 import AssistChip from './AssistChip.svelte'
 import ChipSet from './ChipSet.svelte'
 import Harness from './ChipsHarness.test.svelte'
@@ -23,6 +25,16 @@ describe('InputChip', async () => {
 		await render(Harness)
 		await expect.element(page.getByRole('button', { name: 'Editable', exact: true })).toBeVisible()
 		await expect.element(page.getByRole('button', { name: 'Remove Editable' })).toBeVisible()
+	})
+
+	test('its action keeps a 48px tall target', async () => {
+		document.body.style.padding = '16px'
+		onTestFinished(() => {
+			document.body.style.removeProperty('padding')
+		})
+		await render(InputChip, { label: 'Editable', onclick: () => {} })
+		const action = page.getByRole('button', { name: 'Editable', exact: true }).element()
+		expect(targetSize(action).height).toBe(48)
 	})
 
 	test('Delete and Backspace remove the focused chip and move focus on', async () => {
@@ -101,6 +113,17 @@ describe('FilterChip', async () => {
 	test('names its remove button after its label', async () => {
 		await render(Harness)
 		await expect.element(page.getByRole('button', { name: 'Remove Removable' })).toBeVisible()
+	})
+
+	test('its state layer takes the color of its content', async () => {
+		await render(Harness)
+		const layer = () =>
+			getComputedStyle(document.querySelector('.np-filter-chip > .np-ripple-surface')!, '::before')
+				.backgroundColor
+		expect(layer()).toBe(resolve('--np-color-on-surface-variant'))
+
+		await page.getByRole('checkbox', { name: 'Vegan' }).click({ force: true })
+		await expect.poll(layer).toBe(resolve('--np-color-on-secondary-container'))
 	})
 
 	test('keeps a 48px tall target', async () => {

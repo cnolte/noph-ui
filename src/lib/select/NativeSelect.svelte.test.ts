@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'vitest'
 import { createRawSnippet } from 'svelte'
+import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import NativeSelect from './NativeSelect.svelte'
+import Harness from './NativeSelectHarness.test.svelte'
 
 const select = () => document.querySelector<HTMLSelectElement>('select')!
 
@@ -57,5 +59,46 @@ describe('NativeSelect filled', async () => {
 		const box = select().getBoundingClientRect()
 		const top = document.elementFromPoint(box.left + 24, box.top + box.height * 0.7)
 		expect(top === select() || select().contains(top)).toBe(true)
+	})
+})
+
+describe('NativeSelect menuVariant', async () => {
+	const open = async (menuVariant?: 'baseline') => {
+		await render(Harness, { menuVariant })
+		await userEvent.click(select())
+		await expect.poll(() => select().matches(':open')).toBe(true)
+		const picker = getComputedStyle(select(), '::picker(select)')
+		return { picker, options: [...select().options] }
+	}
+	const corners = (option: HTMLOptionElement) => {
+		const style = getComputedStyle(option)
+		return [style.borderStartStartRadius, style.borderEndStartRadius]
+	}
+	const colorOf = (token: string) => {
+		const probe = document.createElement('div')
+		probe.style.color = `var(${token})`
+		document.body.append(probe)
+		const { color } = getComputedStyle(probe)
+		probe.remove()
+		return color
+	}
+
+	test('the picker looks like an expressive menu by default', async () => {
+		const { picker, options } = await open()
+
+		expect(picker.borderTopLeftRadius).toBe('16px')
+		expect(options.map((option) => option.offsetHeight)).toEqual([44, 44, 44])
+		await expect.poll(() => corners(options[1])).toEqual(['12px', '12px'])
+		expect(corners(options[0])).toEqual(['12px', '4px'])
+		expect(corners(options[2])).toEqual(['4px', '12px'])
+		expect(getComputedStyle(options[1]).color).toBe(colorOf('--np-color-on-tertiary-container'))
+	})
+
+	test('baseline goes back to square options', async () => {
+		const { picker, options } = await open('baseline')
+
+		expect(picker.borderTopLeftRadius).toBe('4px')
+		expect(options.map((option) => option.offsetHeight)).toEqual([48, 48, 48])
+		expect(getComputedStyle(options[1]).color).toBe(colorOf('--np-color-on-secondary-container'))
 	})
 })

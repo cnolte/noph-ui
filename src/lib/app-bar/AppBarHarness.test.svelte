@@ -14,6 +14,7 @@
 		headlineLevel,
 		image = false,
 		width,
+		actions = 1,
 	}: {
 		variant?: AppBarProps['variant']
 		collapsible?: boolean
@@ -23,6 +24,7 @@
 		headlineLevel?: AppBarProps['headlineLevel']
 		image?: boolean
 		width?: string
+		actions?: number
 	} = $props()
 </script>
 
@@ -49,9 +51,11 @@
 			<Search placeholder="Search" />
 		{/snippet}
 		{#snippet trailing()}
-			<IconButton title="Search">
-				<Icon>search</Icon>
-			</IconButton>
+			{#each { length: actions }, index (index)}
+				<IconButton title="Search">
+					<Icon>search</Icon>
+				</IconButton>
+			{/each}
 		{/snippet}
 	</AppBar>
 </div>

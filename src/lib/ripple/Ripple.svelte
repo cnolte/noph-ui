@@ -324,7 +324,7 @@
 		}
 
 		&::before {
-			background-color: var(--np-ripple-hover-color, var(--np-color-on-surface));
+			background-color: var(--np-ripple-hover-color, currentColor);
 			inset: 0;
 			transition: opacity 15ms linear;
 		}
@@ -332,7 +332,7 @@
 		&::after {
 			background: radial-gradient(
 				closest-side,
-				var(--np-ripple-pressed-color, var(--np-color-on-surface)) max(calc(100% - 70px), 65%),
+				var(--np-ripple-pressed-color, currentColor) max(calc(100% - 70px), 65%),
 				transparent 100%
 			);
 			transition: opacity var(--np-motion-expressive-slow-effects);

@@ -1,0 +1,10 @@
+/*
+ * In a bar, an icon button takes up as much room as its 48px target, so targets never overlap. The
+ * class is for the element that holds the buttons. The wrapper is there when a custom property is set
+ * on the component. Without specificity, any margin set on a button wins. `--_cell-gap` takes back the gap of the
+ * container.
+ */
+:where(.np-icon-cells > .np-icon-button, .np-icon-cells > svelte-css-wrapper > .np-icon-button) {
+	margin: max(0px, (3rem - var(--_height)) / 2) max(0px, (3rem - var(--_width)) / 2);
+	margin-inline-start: calc(max(0px, (3rem - var(--_width)) / 2) - var(--_cell-gap, 0px));
+}

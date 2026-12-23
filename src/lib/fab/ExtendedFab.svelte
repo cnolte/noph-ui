@@ -94,8 +94,6 @@
 		box-shadow: var(--np-fab-elevation, var(--np-elevation-3));
 		background-color: var(--np-fab-container-color, var(--_container-color));
 		color: var(--np-fab-icon-color, var(--_icon-color));
-		--np-ripple-hover-color: var(--np-fab-icon-color, var(--_icon-color));
-		--np-ripple-pressed-color: var(--np-fab-icon-color, var(--_icon-color));
 		width: auto;
 		min-width: var(--_height);
 		height: var(--_height);

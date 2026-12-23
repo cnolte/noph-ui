@@ -15,6 +15,7 @@
 		disabled = false,
 		open = $bindable(false),
 		menuLabel = 'More options',
+		menuVariant = 'expressive',
 		onclick,
 		element = $bindable(),
 		...attributes
@@ -56,7 +57,14 @@
 		aria-label={menuLabel}
 		start={caret}
 	/>
-	<Menu id={menuId} anchor={trigger} bind:open coverAnchor={false} style="--np-menu-margin: 4px">
+	<Menu
+		id={menuId}
+		variant={menuVariant}
+		anchor={trigger}
+		bind:open
+		coverAnchor={false}
+		style="--np-menu-margin: 4px"
+	>
 		{@render menu?.(menuId)}
 	</Menu>
 </ButtonGroup>
@@ -69,6 +77,9 @@
 	}
 	:global(.np-split-button > .np-button) {
 		flex: none;
+	}
+	:global(.np-split-button > .np-button:is(.xs, .s)) {
+		min-width: 3rem;
 	}
 
 	/* The inner corners per size, rounder while hovered, focused or pressed. */

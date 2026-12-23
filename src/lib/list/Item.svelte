@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '#lib/internal/focus-ring.css'
 	import { buttonType, elementTag } from '#lib/internal/elementTag.js'
+	import { getMenuContext } from '#lib/menu/context.js'
 	import Ripple from '#lib/ripple/Ripple.svelte'
 	import type { ItemProps } from './types.js'
 
@@ -21,6 +22,14 @@
 	}: ItemProps = $props()
 
 	let tag = $derived(elementTag(attributes, type ?? variant))
+
+	const menu = getMenuContext()
+	let menuClass = $derived(
+		menu?.variant === 'expressive' && [
+			'np-menu-expressive-item',
+			menu.color === 'vibrant' && 'np-menu-vibrant-item',
+		],
+	)
 </script>
 
 {#snippet content()}
@@ -83,6 +92,7 @@
 			'np-focus-ring',
 			'np-focus-ring-inset',
 			lazy && 'np-item-lazy',
+			menuClass,
 			attributes.class,
 		]}
 	>
@@ -98,6 +108,7 @@
 			'np-focus-ring-inset',
 			selected && 'selected',
 			lazy && 'np-item-lazy',
+			menuClass,
 			attributes.class,
 		]}
 	>
@@ -114,6 +125,7 @@
 			'np-focus-ring-inset',
 			selected && 'selected',
 			lazy && 'np-item-lazy',
+			menuClass,
 			attributes.class,
 		]}
 	>
@@ -130,6 +142,7 @@
 			'np-focus-ring-inset',
 			selected && 'selected',
 			lazy && 'np-item-lazy',
+			menuClass,
 			attributes.class,
 		]}
 	>
@@ -144,10 +157,16 @@
 		display: flex;
 	}
 	.np-item-start {
-		color: var(--np-item-leading-icon-color, var(--np-color-on-surface-variant));
+		color: var(
+			--np-item-leading-icon-color,
+			var(--_item-variant-color, var(--np-color-on-surface-variant))
+		);
 	}
 	.np-item-end {
-		color: var(--np-item-trailing-icon-color, var(--np-color-on-surface-variant));
+		color: var(
+			--np-item-trailing-icon-color,
+			var(--_item-variant-color, var(--np-color-on-surface-variant))
+		);
 	}
 
 	.np-item-end.selected,
@@ -184,7 +203,7 @@
 		gap: var(--np-item-gap, 1rem);
 		text-decoration: none;
 		-webkit-tap-highlight-color: transparent;
-		color: var(--np-item-label-text-color, var(--np-color-on-surface));
+		color: var(--np-item-label-text-color, var(--_item-color, var(--np-color-on-surface)));
 		box-sizing: border-box;
 	}
 
@@ -239,8 +258,13 @@
 	}
 
 	.np-item.selected {
-		background-color: var(--np-color-secondary-container);
-		color: var(--np-color-on-secondary-container);
+		background-color: var(--np-item-selected-container-color, var(--np-color-secondary-container));
+		color: var(--np-item-selected-label-text-color, var(--np-color-on-secondary-container));
+	}
+
+	/* On surface as in a list, where an expressive menu takes the label color. */
+	.np-item.selected:not(:global(.np-menu-expressive-item)) > :global(.np-ripple-surface) {
+		color: var(--np-color-on-surface);
 	}
 
 	.np-item-text {
@@ -259,7 +283,10 @@
 		letter-spacing: 0.031rem;
 	}
 	.np-item-supporting-text {
-		color: var(--np-item-supporting-text-color, var(--np-color-on-surface-variant));
+		color: var(
+			--np-item-supporting-text-color,
+			var(--_item-variant-color, var(--np-color-on-surface-variant))
+		);
 		font-size: 0.875rem;
 		line-height: 1.25rem;
 		letter-spacing: 0.016rem;

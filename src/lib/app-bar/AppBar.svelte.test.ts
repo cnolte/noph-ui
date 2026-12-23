@@ -60,6 +60,33 @@ describe('AppBar', async () => {
 		expect(Math.round(bar().getBoundingClientRect().height)).toBe(120)
 	})
 
+	test('a subtitle makes medium 136px and large 152px tall', async () => {
+		const { rerender } = await render(Harness, { variant: 'medium', subtitle: 'Subtitle' })
+		expect(bar().getBoundingClientRect().height).toBe(136)
+		await rerender({ variant: 'large', subtitle: 'Subtitle' })
+		expect(bar().getBoundingClientRect().height).toBe(152)
+	})
+
+	test('icon buttons take up 48px each, 4px from the edge and the headline', async () => {
+		await render(Harness, { variant: 'small', width: '400px', actions: 2 })
+
+		const { left, right } = bar().getBoundingClientRect()
+		const [menu, first, second] = [...bar().querySelectorAll('.np-icon-button')].map((button) =>
+			button.getBoundingClientRect(),
+		)
+		expect(menu.left - left).toBe(8)
+		expect(headlines()[0].getBoundingClientRect().left - left).toBe(56)
+		expect(second.left - first.left).toBe(48)
+		expect(right - second.right).toBe(8)
+	})
+
+	test('without a leading button the headline starts at 16px', async () => {
+		await render(AppBar, { headline: 'Inbox' })
+		expect(headlines()[0].getBoundingClientRect().left - bar().getBoundingClientRect().left).toBe(
+			16,
+		)
+	})
+
 	test('the headline is announced once, even though it is rendered twice', async () => {
 		await render(Harness, { variant: 'large' })
 

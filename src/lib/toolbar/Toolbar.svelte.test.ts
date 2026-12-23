@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Harness from './ToolbarHarness.test.svelte'
@@ -126,22 +126,72 @@ describe('Toolbar', async () => {
 		expect(style.maxWidth).toBe('calc(100% - 32px)')
 	})
 
+	test.each(['docked', 'floating'] as const)(
+		'gives each icon button of a %s toolbar a 48px cell',
+		async (variant) => {
+			await render(Harness, { variant })
+
+			const gap = Number.parseFloat(getComputedStyle(toolbar()).columnGap)
+			const [first, second] = items().map((i) => i.getBoundingClientRect())
+			expect(first.width).toBe(40)
+			expect(Math.round(second.left - first.left)).toBe(48 + gap)
+			expect(toolbar().getBoundingClientRect().height).toBe(64)
+		},
+	)
+
+	test('in a compact window docked items move together before they shrink', async () => {
+		const { innerWidth, innerHeight } = window
+		onTestFinished(() => page.viewport(innerWidth, innerHeight))
+		await page.viewport(360, 640)
+		// Four 48px cells, 4px between them and 16px at the edges.
+		await render(Harness, { variant: 'docked', width: '236px' })
+
+		const boxes = items().map((i) => i.getBoundingClientRect())
+		expect(boxes.map((b) => b.width)).toEqual([40, 40, 40, 40])
+		expect(Math.round(boxes[1].left - boxes[0].left)).toBe(52)
+	})
+
 	test('vibrant colours a docked toolbar too', async () => {
 		await render(Harness, { variant: 'docked', color: 'vibrant' })
 
 		expect(toolbar().classList.contains('np-toolbar-vibrant')).toBe(true)
 	})
 
-	test('vibrant gives an unselected tonal toggle the surface container', async () => {
-		await render(Harness, { variant: 'floating', color: 'vibrant' })
+	test.each([
+		{
+			color: 'standard',
+			icon: '--np-color-on-surface-variant',
+			selected: ['--np-color-secondary-container', '--np-color-on-secondary-container'],
+		},
+		{
+			color: 'vibrant',
+			icon: '--np-color-on-primary-container',
+			selected: ['--np-color-surface-container', '--np-color-on-surface'],
+		},
+	] as const)(
+		'$color colors icons and labels alike, and gives a tonal toggle a container once selected',
+		async ({ color, icon, selected }) => {
+			await render(Harness, { variant: 'floating', color, label: 'Back' })
+			const colorOf = (token: string) => {
+				const probe = document.createElement('div')
+				probe.style.color = `var(${token})`
+				toolbar().append(probe)
+				const value = getComputedStyle(probe).color
+				probe.remove()
+				return value
+			}
+			const label = page.getByRole('button', { name: 'Back' }).element()
+			expect(getComputedStyle(label).color).toBe(colorOf(icon))
+			const toggle = items()[0]
+			expect(getComputedStyle(toggle).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+			expect(getComputedStyle(toggle).color).toBe(colorOf(icon))
 
-		const probe = document.createElement('div')
-		probe.style.backgroundColor = 'var(--np-color-surface-container)'
-		toolbar().append(probe)
-		expect(getComputedStyle(items()[0]).backgroundColor).toBe(
-			getComputedStyle(probe).backgroundColor,
-		)
-	})
+			await page.elementLocator(toggle).click()
+
+			await expect.poll(() => getComputedStyle(toggle).backgroundColor).toBe(colorOf(selected[0]))
+			expect(getComputedStyle(toggle).color).toBe(colorOf(selected[1]))
+		},
+	)
 
 	test('horizontal leaves the tooltip on the block axis, centered on its action', async () => {
 		await render(Harness, { orientation: 'horizontal' })

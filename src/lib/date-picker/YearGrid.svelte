@@ -171,14 +171,6 @@
 	.np-date-picker-year.selected {
 		background-color: var(--np-date-picker-year-selected-container-color, var(--np-color-primary));
 		color: var(--np-date-picker-year-selected-label-color, var(--np-color-on-primary));
-		--np-ripple-hover-color: var(
-			--np-date-picker-year-selected-label-color,
-			var(--np-color-on-primary)
-		);
-		--np-ripple-pressed-color: var(
-			--np-date-picker-year-selected-label-color,
-			var(--np-color-on-primary)
-		);
 	}
 
 	.np-date-picker-year[aria-disabled='true'] {

@@ -386,6 +386,27 @@
 		opacity: 0.32;
 	}
 
+	/* Closed, the sheet waits just past its edge, and it opens from there. */
+	.np-sheet-bottom {
+		--_away: 0 100%;
+	}
+	.np-sheet-top {
+		--_away: 0 -100%;
+	}
+	.np-sheet-start {
+		--_away: -100% 0;
+	}
+	.np-sheet-end {
+		--_away: 100% 0;
+	}
+	/* translate is physical, the edges are not. */
+	.np-sheet-start:dir(rtl) {
+		--_away: 100% 0;
+	}
+	.np-sheet-end:dir(rtl) {
+		--_away: -100% 0;
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
 		.np-sheet {
 			transition:
@@ -421,19 +442,6 @@
 				overlay var(--np-motion-expressive-fast-effects) allow-discrete;
 		}
 
-		/* Closed, the sheet waits just past its edge, and it opens from there. */
-		.np-sheet-bottom {
-			--_away: 0 100%;
-		}
-		.np-sheet-top {
-			--_away: 0 -100%;
-		}
-		.np-sheet-start {
-			--_away: -100% 0;
-		}
-		.np-sheet-end {
-			--_away: 100% 0;
-		}
 		.np-sheet {
 			translate: var(--_away);
 		}

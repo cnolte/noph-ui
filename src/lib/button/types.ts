@@ -1,3 +1,4 @@
+import type { MenuProps } from '#lib/menu/types.js'
 import type { Issue } from '#lib/shared/types.js'
 import type { Snippet } from 'svelte'
 import type {
@@ -72,6 +73,7 @@ export interface SplitButtonProps extends Omit<HTMLAttributes<HTMLDivElement>, '
 	disabled?: boolean | null
 	open?: boolean
 	menuLabel?: string
+	menuVariant?: MenuProps['variant']
 	onclick?: MouseEventHandler<ButtonElement>
 	element?: HTMLElement
 }

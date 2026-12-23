@@ -511,6 +511,8 @@
 	}
 
 	.np-search-results {
+		/* The results are the container of a list in them. */
+		--_list-container-color: transparent;
 		display: none;
 		box-sizing: border-box;
 		overflow-y: auto;

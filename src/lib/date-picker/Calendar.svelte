@@ -435,20 +435,10 @@
 
 	.np-calendar-day.between:not([aria-disabled='true']) {
 		color: var(--np-color-on-secondary-container);
-		--np-ripple-hover-color: var(--np-color-on-secondary-container);
-		--np-ripple-pressed-color: var(--np-color-on-secondary-container);
 	}
 
 	.np-calendar-day.selected {
 		color: var(--np-date-picker-date-selected-label-color, var(--np-color-on-primary));
-		--np-ripple-hover-color: var(
-			--np-date-picker-date-selected-label-color,
-			var(--np-color-on-primary)
-		);
-		--np-ripple-pressed-color: var(
-			--np-date-picker-date-selected-label-color,
-			var(--np-color-on-primary)
-		);
 	}
 
 	.np-calendar-day.selected .np-calendar-day-container {

@@ -31,11 +31,10 @@
 	initial-value: 2px;
 }
 
-/* A part draws the ring of the focused element around it, for a shape smaller than its target. */
 .np-focus-ring:is(:focus-visible, .np-focus-ring-shown),
 .np-focus-ring-within:has(input:focus-visible),
 :focus-visible > .np-focus-ring-part {
-	outline: 3px solid var(--np-color-secondary);
+	outline: 3px var(--_focus-ring-style, solid) var(--np-color-secondary);
 	outline-offset: var(--np-focus-ring-offset);
 }
 .np-focus-ring-inset:is(:focus-visible, .np-focus-ring-shown, :has(input:focus-visible)) {

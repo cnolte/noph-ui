@@ -34,14 +34,6 @@
 .np-time-field:has(input:focus) {
 	border-color: var(--np-time-picker-time-selector-selected-outline-color, var(--np-color-primary));
 	color: var(--np-time-picker-time-selector-selected-label-color, var(--np-color-primary));
-	--np-ripple-hover-color: var(
-		--np-time-picker-time-selector-selected-label-color,
-		var(--np-color-primary)
-	);
-	--np-ripple-pressed-color: var(
-		--np-time-picker-time-selector-selected-label-color,
-		var(--np-color-primary)
-	);
 }
 
 .np-time-field.np-invalid {

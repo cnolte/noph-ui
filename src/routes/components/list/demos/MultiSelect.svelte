@@ -9,7 +9,7 @@
 		(chosen = chosen.includes(topic) ? chosen.filter((t) => t !== topic) : [...chosen, topic])
 </script>
 
-<List selection="multiple" aria-label="Notify me about" style="max-width:340px">
+<List selection="multiple" aria-label="Notify me about" style="width:340px;max-width:100%">
 	{#each topics as topic (topic)}
 		<ListItem selected={chosen.includes(topic)} onclick={() => toggle(topic)}>
 			{topic}

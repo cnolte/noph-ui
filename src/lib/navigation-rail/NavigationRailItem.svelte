@@ -150,6 +150,8 @@
 		width: var(--_indicator-width);
 		height: var(--_indicator-height);
 		border-radius: var(--np-shape-corner-full);
+		/* The state layer. */
+		color: var(--np-color-on-secondary-container);
 	}
 	.np-navigation-action-expanded .np-navigation-action-indicator {
 		grid-area: 1 / 1 / 2 / 3;
